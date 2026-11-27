@@ -102,6 +102,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
 .liqfill{fill:var(--accent);opacity:.16}
 .st{fill:var(--ink);font:600 12px "Barlow",sans-serif}
 .sv{fill:var(--accent);font:700 12px "JetBrains Mono",monospace}
+.sva{fill:#e8870c;font:700 12px "JetBrains Mono",monospace}
 .sv2{fill:var(--accent);font:700 11px "JetBrains Mono",monospace}
 .ss{fill:var(--muted);font:600 10.5px "Barlow",sans-serif;letter-spacing:.04em}
 .sa{fill:var(--accent);font:700 9.5px "Barlow",sans-serif;letter-spacing:.03em}
@@ -293,6 +294,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
       <div class="dwrap">
         <div id="s1Diagram"></div>
         <div class="chip" style="left:22.73%;top:8.52%"><label for="s1Box" data-es="Cámara °F">Box &#176;F</label><input type="number" id="s1Box" step="1" value="-10"></div>
+        <div class="chip col" style="left:22.73%;top:21.8%"><label for="s1Evap" data-es="Evaporación °F">Evap &#176;F</label><input type="number" id="s1Evap" step="1" value="-20"></div>
         <div class="chip col" style="left:22.73%;top:35.08%"><label for="s1TD" data-es="TD evap °F">Evap TD &#176;F</label><input type="number" id="s1TD" step="1" min="0" value="10"></div>
         <div class="chip col sh-chip" style="left:52.73%;top:41.64%"><label for="s1SH" data-es="Sobrecalent. °F">Superheat &#176;F</label><input type="number" id="s1SH" step="1" min="0" value="10"></div>
         <div class="chip col cond-chip" style="left:73.18%;top:25.9%">
@@ -310,11 +312,13 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
         </div>
         <div class="chip diff-chip" style="left:52.27%;top:61.97%"><label for="s1Diff" data-es="Dif. LP psi">LP diff psi</label><input type="number" id="s1Diff" step="1" min="0" value="8"></div>
         <div class="chip col drop-chip" style="left:51.14%;top:83.93%"><label for="s1Drop" data-es="Caída succión psi">Suction drop psi</label><input type="number" id="s1Drop" step="0.5" min="0" value="2"></div>
+        <div class="chip col" style="left:78%;top:83.93%"><label for="s1CompSuctP" data-es="Succión comp. psig">Comp suction psig</label><input type="number" id="s1CompSuctP" step="0.5"></div>
         <div class="chip col reading read-suctt" style="left:24%;top:60%"><label for="s1ReadSuctT" data-es="Lectura temp succión °F">Reading suct temp &#176;F</label><input type="number" id="s1ReadSuctT" step="1" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s1ReadSHOut"></span></div>
         <div class="chip col reading read-disch" style="left:64%;top:58%"><label for="s1ReadDischP" data-es="Lectura descarga psig">Reading discharge psig</label><input type="number" id="s1ReadDischP" step="0.5" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s1ReadDischSat"></span></div>
         <div class="chip col reading read-suctp" style="left:24%;top:86%"><label for="s1ReadSuctP" data-es="Lectura succión psig">Reading suction psig</label><input type="number" id="s1ReadSuctP" step="0.5" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s1ReadSuctSat"></span></div>
       </div>
       <p class="read-note" data-es="<strong>Lecturas de campo:</strong> las casillas naranjas son LECTURAS, lo que realmente lees en los manómetros y el termómetro. Las casillas verde azuladas son OBJETIVOS, lo que te propusiste mantener. Ingresar una lectura nunca cambia tus ajustes objetivo, solo muestra lo que la lectura significa junto a ellos."><strong>Field readings:</strong> the orange boxes are READINGS, what you actually read on the gauges and thermometer. The teal boxes are TARGETS, what you set out to hold. Entering a reading never changes your target setpoints, it shows what the reading means next to them.</p>
+      <div class="chip-row" style="margin:6px 0"><div class="field"><label for="s1DisP" data-es="Descarga psig">Discharge psig</label><input type="number" id="s1DisP" step="0.5"></div></div>
       <p class="guidance" id="s1CondOut" style="margin-bottom:0"></p>
       <div class="blend-note" id="s1Blend"></div>
       <div class="blend-note" id="s1Crit"></div>
@@ -428,11 +432,16 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
       <div class="dwrap">
         <div id="s3Diagram"></div>
         <div class="chip col" style="left:17.27%;top:37.89%"><label for="s3VesselT" data-es="Recipiente °F">Vessel &#176;F</label><input type="number" id="s3VesselT" step="1" value="-20"></div>
+        <div class="chip col" style="left:17.27%;top:56%"><label for="s3Evap" data-es="Evaporación °F">Evap &#176;F</label><input type="number" id="s3Evap" step="1" value="-20"></div>
         <div class="chip" style="left:80.91%;top:26.32%"><label for="s3Cond" data-es="Cond °F">Cond &#176;F</label><input type="number" id="s3Cond" step="1" value="95"></div>
+        <div class="chip col" style="left:80.91%;top:45%"><label for="s3DisP" data-es="Descarga psig">Discharge psig</label><input type="number" id="s3DisP" step="0.5"></div>
         <div class="chip" style="left:20%;top:7.72%"><label for="s3SuctT" data-es="Succión °F">Suct &#176;F</label><input type="number" id="s3SuctT" step="1" value="-18"></div>
         <div class="chip col" style="left:51.82%;top:35.09%"><label for="s3SprSet" data-es="Ajuste reg. psig">Reg set psig</label><input type="number" id="s3SprSet" step="0.5"><span class="chip-out" id="s3SprSat"></span></div>
-        <div class="chip col hxv-chip" style="left:82.95%;top:63.16%"><label for="s3Hxv" data-es="HXV vueltas abierto">HXV turns open</label><input type="number" id="s3Hxv" step="0.25" min="0" value="1.5"></div>
+        <div class="chip col hxv-chip" style="left:82.95%;top:63.16%"><label for="s3Hxv" data-es="HXV vueltas abierto">HXV turns open</label><input type="number" id="s3Hxv" step="0.25" min="0" value="1.5"><span class="chip-out" id="s3HxvDp"></span></div>
+        <div class="chip col reading" style="left:63%;top:52%"><label for="s3HxvInT" data-es="Entrada HXV °F">HXV in &#176;F</label><input type="number" id="s3HxvInT" step="0.5" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s3HxvInP"></span></div>
+        <div class="chip col reading" style="left:82.95%;top:76%"><label for="s3HxvOutT" data-es="Salida HXV °F">HXV out &#176;F</label><input type="number" id="s3HxvOutT" step="0.5" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s3HxvOutP"></span></div>
         <div class="chip col drop3-chip" style="left:80%;top:91.23%"><label for="s3Drop" data-es="Caída succión psi">Suction drop psi</label><input type="number" id="s3Drop" step="0.5" min="0" value="2"></div>
+        <div class="chip col" style="left:55%;top:91.23%"><label for="s3CompSuctP" data-es="Succión comp. psig">Comp suction psig</label><input type="number" id="s3CompSuctP" step="0.5"></div>
         <div class="chip col reading read-vessel" style="left:17%;top:77%"><label for="s3ReadVesselP" data-es="Lectura recipiente psig">Reading vessel psig</label><input type="number" id="s3ReadVesselP" step="0.5" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s3ReadVesselSat"></span></div>
         <div class="chip col reading read-suct3" style="left:51.82%;top:64%"><label for="s3ReadSuctP" data-es="Lectura succión psig">Reading suct psig</label><input type="number" id="s3ReadSuctP" step="0.5" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s3ReadSuctSat"></span></div>
       </div>
@@ -515,11 +524,13 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
           </div>
         </div>
         <div class="chip col" style="left:56.82%;top:86%"><label for="s4Drop" data-es="Caída succión psi">Suction drop psi</label><input type="number" id="s4Drop" step="0.5" min="0" value="2"></div>
+        <div class="chip col" style="left:78%;top:86%"><label for="s4CompSuctP" data-es="Succión comp. psig">Comp suction psig</label><input type="number" id="s4CompSuctP" step="0.5"></div>
         <div class="chip col reading" style="left:25.23%;top:37.1%"><label for="s4ReadDrumP" data-es="Lectura tanque psig">Reading drum psig</label><input type="number" id="s4ReadDrumP" step="0.5" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s4ReadSat"></span></div>
         <div class="chip col reading read-lvl4" style="left:25.23%;top:46.8%"><label for="s4ReadLevel" data-es="Lectura nivel %">Reading level %</label><input type="number" id="s4ReadLevel" step="1" min="0" max="100" placeholder="gauge" data-es-ph="lectura"></div>
         <div class="chip col reading" style="left:56.82%;top:48.4%"><label for="s4ReadSuctT" data-es="Lectura temp succión °F">Reading suct temp &#176;F</label><input type="number" id="s4ReadSuctT" step="1" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s4ReadSHOut"></span></div>
       </div>
       <p class="read-note" data-es="<strong>Lecturas de campo:</strong> las casillas naranjas son LECTURAS: la presión del tanque que realmente lees, el nivel del tanque que ves en la mirilla y la temperatura de succión. Las casillas verde azuladas son OBJETIVOS. En un sistema inundado juzgas el serpentín por el nivel y la presión del tanque, no persiguiendo sobrecalentamiento: cerca de cero es lo correcto aquí por diseño."><strong>Field readings:</strong> the orange boxes are READINGS: the drum pressure you actually read, the drum level you see in the sight glass, and the suction temperature. The teal boxes are TARGETS. On a flooded system you judge the coil by drum level and drum pressure, not by chasing superheat: near zero is correct here by design.</p>
+      <div class="chip-row" style="margin:6px 0"><div class="field"><label for="s4DisP" data-es="Descarga psig">Discharge psig</label><input type="number" id="s4DisP" step="0.5"></div></div>
       <p class="guidance" id="s4CondOut" style="margin-bottom:0"></p>
       <div class="blend-note" id="s4Blend"></div>
       <div class="blend-note" id="s4Crit"></div>
@@ -587,6 +598,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
         <div class="chip col reading read-trans5" style="left:68.18%;top:47%"><label for="s5ReadTransP" data-es="Lectura transf. psig">Reading transfer psig</label><input type="number" id="s5ReadTransP" step="0.5" placeholder="gauge" data-es-ph="lectura"></div>
       </div>
       <p class="read-note" data-es="<strong>Lecturas de campo:</strong> las casillas naranjas son LECTURAS: la presión del tambor que realmente lees y la presión de gas regulada que alimenta el tambor en transferencia. Los veredictos dependen de la fase: la misma presión del tambor es correcta en una fase y una falla en la otra, así que pon el interruptor de fase donde el tambor está realmente trabajando."><strong>Field readings:</strong> the orange boxes are READINGS: the drum pressure you actually read and the regulated gas pressure feeding the drum in transfer. The verdicts depend on the phase: the same drum pressure is correct in one phase and a fault in the other, so set the phase switch to where the drum is actually working.</p>
+      <div class="chip-row" style="margin:6px 0"><div class="field"><label for="s5DisP" data-es="Descarga psig">Discharge psig</label><input type="number" id="s5DisP" step="0.5"></div></div>
       <p class="guidance" id="s5CondOut" style="margin-bottom:0"></p>
       <div id="s5Warn"></div>
       <div class="legend"><span><i style="background:#d92d20"></i><span data-es="Descarga de gas caliente">Hot gas discharge</span></span><span><i style="background:#e8870c"></i><span data-es="Amoníaco líquido">Liquid ammonia</span></span><span><i style="background:#1d7fd1"></i><span data-es="Vapor de succión">Suction vapor</span></span></div>
@@ -647,6 +659,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
         <div class="chip col reading" style="left:55.45%;top:41.9%"><label for="s6ReadLevel" data-es="Lectura nivel interenfr. %">Reading intercooler level %</label><input type="number" id="s6ReadLevel" step="1" min="0" max="100" placeholder="gauge" data-es-ph="lectura"></div>
       </div>
       <p class="read-note" data-es="<strong>Lecturas de campo:</strong> las casillas naranjas son LECTURAS: la presión intermedia que realmente lees, la temperatura de descarga de la etapa baja si la tienes (opcional, puede quedar vacía), y el nivel del interenfriador que ves en su mirilla. El veredicto compara tu presión intermedia contra el objetivo de la media geométrica calculado desde tus propios objetivos de evaporación y condensación."><strong>Field readings:</strong> the orange boxes are READINGS: the interstage pressure you actually read, the low stage discharge temperature if you have it (optional, it may be left blank), and the intercooler level you see in its sight glass. The verdict compares your interstage pressure against the geometric mean target worked out from your own evaporating and condensing targets.</p>
+      <div class="chip-row" style="margin:6px 0"><div class="field"><label for="s6DisP" data-es="Descarga psig">Discharge psig</label><input type="number" id="s6DisP" step="0.5"></div></div>
       <p class="guidance" id="s6CondOut" style="margin-bottom:0"></p>
       <div class="legend"><span><i style="background:#d92d20"></i><span data-es="Descarga de gas caliente">Hot gas discharge</span></span><span><i style="background:#e8870c"></i><span data-es="Amoníaco líquido">Liquid ammonia</span></span><span><i style="background:#1d7fd1"></i><span data-es="Vapor de succión">Suction vapor</span></span></div>
       <p class="tap-hint" data-es="Toca el interenfriador flash, el compresor de etapa baja, el compresor de etapa alta, el serpentín o el condensador en el dibujo para abrir su lección. El nivel del interenfriador en el dibujo sigue tu lectura de nivel.">Tap the flash intercooler, low stage compressor, high stage compressor, coil or condenser on the drawing to open its lesson. The intercooler level in the drawing follows your level reading.</p>
@@ -717,6 +730,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
         <div class="chip col reading" style="left:22.73%;top:62.9%"><label for="s7ReadSuctP" data-es="Lectura succión psig">Reading suction psig</label><input type="number" id="s7ReadSuctP" step="0.5" placeholder="gauge" data-es-ph="lectura"><span class="chip-out" id="s7ReadSat"></span></div>
       </div>
       <p class="read-note" data-es="<strong>Lecturas de campo:</strong> las casillas naranjas son LECTURAS: la temperatura de suministro de salmuera que realmente lees, la temperatura de retorno y la presión de succión del paquete. Desde esas tres, la app calcula tu acercamiento real y tu TD real de salmuera y los compara con tus objetivos."><strong>Field readings:</strong> the orange boxes are READINGS: the brine supply temperature you actually read, the return temperature, and the package suction pressure. From those three the app works out your actual approach and your actual brine TD and compares them against your targets.</p>
+      <div class="chip-row" style="margin:6px 0"><div class="field"><label for="s7DisP" data-es="Descarga psig">Discharge psig</label><input type="number" id="s7DisP" step="0.5"></div></div>
       <p class="guidance" id="s7CondOut" style="margin-bottom:0"></p>
       <div class="blend-note" id="s7Blend"></div>
       <div class="blend-note" id="s7Crit"></div>
@@ -976,11 +990,18 @@ function buildS1Diagram(box, evap, pCoil, pComp, cutIn, cutOut, pDis, condT, sh,
   s += '<rect class="comp" x="172" y="412" width="116" height="52" rx="6"/>';
   s += '<rect class="comp" x="300" y="448" width="118" height="44" rx="8"/>';
   s += '<text class="ss" x="194" y="30">' + dl("COIL OUTLET") + '</text>';
-  s += '<text class="sv" x="194" y="50">' + fmtT(evap) + '</text>';
-  s += '<text class="sv" x="194" y="68">' + fmtP(pCoil) + '</text>';
+  if(rd && !isNaN(rd.suctSat)){
+    s += '<text class="sva" x="194" y="50">' + fmtT(rd.suctSat) + '</text>';
+    s += '<text class="sva" x="194" y="68">' + fmtP(rd.suctP) + '</text>';
+    s += '<text class="ss" x="194" y="86">TGT ' + fmtT(evap) + ' \u00B7 ' + fmtP(pCoil) + '</text>';
+  } else {
+    s += '<text class="sv" x="194" y="50">' + fmtT(evap) + '</text>';
+    s += '<text class="sv" x="194" y="68">' + fmtP(pCoil) + '</text>';
+  }
   s += '<text class="ss" x="194" y="104">' + dl("SUPERHEAT") + ' ' + fmtT(sh) + '</text>';
   s += '<text class="st" x="330" y="44">' + dl("CONDENSER") + '</text>';
   s += '<text class="sv" x="330" y="64">' + fmtT(condT) + '</text>';
+  s += '<text class="sv" x="330" y="82">' + fmtP(pDis) + '</text>';
   s += '<text class="ss" x="404" y="418" text-anchor="end">' + dl("DISCHARGE") + '</text>';
   s += '<text class="sv" x="404" y="436" text-anchor="end">' + fmtP(pDis) + '</text>';
   s += '<text class="ss" x="308" y="238" text-anchor="end">' + dl("RECEIVER") + '</text>';
@@ -1066,12 +1087,23 @@ function buildS3Diagram(vesselT, pVessel, pComp, pDis, condT, sh, hxv, rd3){
   s += '<circle class="comp" cx="312" cy="228" r="14"/>';
   s += '<path class="stem" d="M 312 217 L 312 239 M 303 222 L 321 234 M 321 222 L 303 234"/>';
   s += '<text class="st" x="186" y="44">' + dl("EVAPORATOR") + '</text>';
-  s += '<text class="sv" x="358" y="44" text-anchor="end">' + fmtT(vesselT) + '</text>';
+  var actEvap3 = (rd3 && !isNaN(rd3.suctSat)) ? rd3.suctSat : ((rd3 && !isNaN(rd3.vesselSat)) ? rd3.vesselSat : NaN);
+  if(!isNaN(actEvap3)){
+    s += '<text class="sva" x="358" y="44" text-anchor="end">' + fmtT(actEvap3) + '</text>';
+    s += '<text class="ss" x="358" y="62" text-anchor="end">TGT ' + fmtT(vesselT) + '</text>';
+  } else {
+    s += '<text class="sv" x="358" y="44" text-anchor="end">' + fmtT(vesselT) + '</text>';
+  }
   s += '<text class="ss" x="88" y="100" text-anchor="middle">' + dl("SUCTION AT OUTLET") + '</text>';
   s += '<text class="sv" x="88" y="120" text-anchor="middle">' + (sh <= 0.5 ? dl("WET") + ", ~0 °F" : dl("SH") + " " + fmtT(sh)) + '</text>';
   s += '<text class="st" x="76" y="158" text-anchor="middle">' + dl("VESSEL") + '</text>';
   s += '<text class="ss" x="76" y="282" text-anchor="middle">' + dl("VESSEL PRESS") + '</text>';
-  s += '<text class="sv" x="76" y="300" text-anchor="middle">' + fmtP(pVessel) + '</text>';
+  if(rd3 && !isNaN(rd3.vesselP)){
+    s += '<text class="sva" x="76" y="300" text-anchor="middle">' + fmtP(rd3.vesselP) + '</text>';
+    s += '<text class="ss" x="76" y="318" text-anchor="middle">TGT ' + fmtP(pVessel) + '</text>';
+  } else {
+    s += '<text class="sv" x="76" y="300" text-anchor="middle">' + fmtP(pVessel) + '</text>';
+  }
   s += '<text class="ss" x="210" y="292" text-anchor="middle">' + dl("SPR SET") + '</text>';
   s += '<text class="sv" x="210" y="310" text-anchor="middle">' + fmtP(pVessel) + '</text>';
   s += '<text class="ss" x="288" y="304" text-anchor="end">HXV</text>';
@@ -1083,6 +1115,7 @@ function buildS3Diagram(vesselT, pVessel, pComp, pDis, condT, sh, hxv, rd3){
   s += '<text class="st" x="352" y="458" text-anchor="middle">' + dl("COMPRESSOR") + '</text>';
   s += '<text class="st" x="356" y="222" text-anchor="middle">' + dl("CONDENSER") + '</text>';
   s += '<text class="sv" x="356" y="241" text-anchor="middle">' + fmtT(condT) + '</text>';
+  s += '<text class="sv" x="356" y="259" text-anchor="middle">' + fmtP(pDis) + '</text>';
   s += '<text class="ss" x="110" y="412" text-anchor="middle">' + dl("PUMP") + '</text>';
   if(rd3 && !isNaN(rd3.vesselP)){
     s += '<text class="ss" x="230" y="520" text-anchor="middle">' + dl("READING VESSEL") + '</text>';
@@ -1112,10 +1145,12 @@ function calcS1(){
   var evap = box - td;
   var pCoil = pressAt(ref, evap);
   var pComp = pCoil - drop;
+  var cEl1 = $("s1CompSuctP"); if(cEl1 && document.activeElement !== cEl1) cEl1.value = pComp.toFixed(1);
   var cutOut = pComp;
   var cutIn = cutOut + diff;
   var restartCoilT = tempAtPress(ref, cutIn);
   var pDis = pressAt(ref, cond.used);
+  var dEl_s1DisP = $("s1DisP"); if(dEl_s1DisP && document.activeElement !== dEl_s1DisP) dEl_s1DisP.value = pDis.toFixed(1);
   var hp = Math.round(pDis * 1.25);
   var suctionLineT = evap + sh;
 
@@ -1247,6 +1282,47 @@ $("s1ModeDirect").addEventListener("click", function(){
 });
 $("panel-single").addEventListener("input", calcS1);
 $("panel-single").addEventListener("change", calcS1);
+(function(){
+  function s1CompSync(e){
+    if(!e.target || e.target.id !== "s1CompSuctP") return;
+    var p = parseFloat($("s1CompSuctP").value); if(isNaN(p)) return;
+    var evap = num("s1Box", -10) - Math.max(0, num("s1TD", 10));
+    $("s1Drop").value = Math.round(Math.max(0, pressAt($("s1Ref").value, evap) - p) * 10) / 10;
+  }
+  $("panel-single").addEventListener("input", s1CompSync, true);
+  $("panel-single").addEventListener("change", s1CompSync, true);
+})();
+(function(){
+  function s1DisPSync(e){
+    if(!e.target || e.target.id !== "s1DisP") return;
+    var p = parseFloat($("s1DisP").value); if(isNaN(p)) return;
+    var ref = $("s1Ref").value;
+    var t = tempAtPress(ref, p); if(isNaN(t)) return;
+    var capT = (ref === "R744") ? 85 : T_MAX;
+    s1Mode = "direct";
+    $("s1CondDirect").value = Math.round(Math.max(T_MIN, Math.min(capT, t)) * 10) / 10;
+    $("s1ModeDirect").classList.add("on"); $("s1ModeAmb").classList.remove("on");
+    $("s1AmbGroup").style.display = "none"; $("s1DirectGroup").style.display = "";
+  }
+  $("panel-single").addEventListener("input", s1DisPSync, true);
+  $("panel-single").addEventListener("change", s1DisPSync, true);
+})();
+(function(){
+  function s1SyncEvap(e){
+    var t = e.target && e.target.id;
+    if(t !== "s1Box" && t !== "s1TD" && t !== "s1Evap") return;
+    var box = num("s1Box", -10);
+    if(t === "s1Evap"){
+      var evap = num("s1Evap", box - Math.max(0, num("s1TD", 10)));
+      if(evap > box){ $("s1Box").value = evap; $("s1TD").value = 0; }
+      else { $("s1TD").value = Math.round((box - evap) * 10) / 10; }
+    } else {
+      $("s1Evap").value = Math.round((box - Math.max(0, num("s1TD", 10))) * 10) / 10;
+    }
+  }
+  $("panel-single").addEventListener("input", s1SyncEvap, true);
+  $("panel-single").addEventListener("change", s1SyncEvap, true);
+})();
 
 /* ================= MODULE 2: MULTIPLE COILS WITH EPRs ================= */
 var S2_DEFAULTS = [
@@ -1377,7 +1453,9 @@ function calcS3(){
   var condUsed = Math.max(T_MIN, Math.min(T_MAX, num("s3Cond",95)));
   var pVessel = pressAt("R717", vesselT);
   var pComp = pVessel - drop;
+  var cEl3 = $("s3CompSuctP"); if(cEl3 && document.activeElement !== cEl3) cEl3.value = pComp.toFixed(1);
   var pDis = pressAt("R717", condUsed);
+  var dEl_s3DisP = $("s3DisP"); if(dEl_s3DisP && document.activeElement !== dEl_s3DisP) dEl_s3DisP.value = pDis.toFixed(1);
 
   var rows = "";
   rows += setRow(L("Vessel pressure", "Presión del recipiente"), fmtP(pVessel),
@@ -1409,7 +1487,13 @@ function calcS3(){
   var rd3SH = isNaN(rd3SuctP) ? NaN : (rd3SuctT - rd3SuctSat);
   $("s3ReadVesselSat").textContent = isNaN(rd3VesselP) ? "" : "\u2248 " + fmtTPlain(rd3VesselSat) + " SAT";
   $("s3ReadSuctSat").textContent = isNaN(rd3SuctP) ? "" : "\u2248 " + fmtTPlain(rd3SuctSat) + " SAT";
-  buildS3Diagram(vesselT, pVessel, pComp, pDis, condUsed, sh3, hxv3, { vesselP:rd3VesselP, vesselSat:rd3VesselSat, readSH:rd3SH });
+  var hxvInT = readVal("s3HxvInT"), hxvOutT = readVal("s3HxvOutT");
+  var hxvInP = isNaN(hxvInT) ? NaN : pressAt("R717", hxvInT);
+  var hxvOutP = isNaN(hxvOutT) ? NaN : pressAt("R717", hxvOutT);
+  $("s3HxvInP").textContent = isNaN(hxvInP) ? "" : "\u2248 " + fmtP(hxvInP);
+  $("s3HxvOutP").textContent = isNaN(hxvOutP) ? "" : "\u2248 " + fmtP(hxvOutP);
+  var hxvDpEl = $("s3HxvDp"); if(hxvDpEl) hxvDpEl.textContent = (!isNaN(hxvInP) && !isNaN(hxvOutP)) ? ("\u0394P " + (hxvInP - hxvOutP).toFixed(1) + " psi") : "";
+  buildS3Diagram(vesselT, pVessel, pComp, pDis, condUsed, sh3, hxv3, { vesselP:rd3VesselP, vesselSat:rd3VesselSat, readSH:rd3SH, suctP:rd3SuctP, suctSat:rd3SuctSat });
 
   var v3 = "";
   if(isNaN(rd3VesselP) && isNaN(rd3SuctP)){
@@ -1440,6 +1524,14 @@ function calcS3(){
         'La LECTURA de succión del banco de válvulas de ' + fmtP(rd3SuctP) + ' equivale a unos ' + fmtT(rd3SuctSat) + ' de saturación. Esa presión es la que se compara con la presión objetivo del recipiente de ' + fmtP(pVessel) + '.') + '</p>';
     }
   }
+  if(!isNaN(hxvInT) && !isNaN(hxvOutT)){
+    var dpH = hxvInP - hxvOutP;
+    if(hxvOutT > vesselT + 4){
+      v3 += '<div class="verdict-box verdict-warm"><span class="v-title">' + L("HXV outlet running warm", "Salida del HXV caliente") + '</span><p>' + L('Your HXV inlet READING is <strong>' + fmtT(hxvInT) + '</strong> (about <strong>' + fmtP(hxvInP) + '</strong>) and the outlet READING is <strong>' + fmtT(hxvOutT) + '</strong> (about <strong>' + fmtP(hxvOutP) + '</strong>), a drop of <strong>' + dpH.toFixed(1) + ' psi</strong> across the valve. The outlet should land near the coil saturation of ' + fmtT(vesselT) + '. An outlet this warm means the coil is being fed warm liquid or flash gas: check the HXV setting, the liquid supply to the valve, and whether the line is picking up heat.', 'Tu LECTURA de entrada del HXV es <strong>' + fmtT(hxvInT) + '</strong> (unos <strong>' + fmtP(hxvInP) + '</strong>) y la de salida es <strong>' + fmtT(hxvOutT) + '</strong> (unos <strong>' + fmtP(hxvOutP) + '</strong>), una ca\u00EDda de <strong>' + dpH.toFixed(1) + ' psi</strong> por la v\u00E1lvula. La salida deber\u00EDa caer cerca de la saturaci\u00F3n del serpent\u00EDn de ' + fmtT(vesselT) + '. Una salida as\u00ED de caliente significa que el serpent\u00EDn recibe l\u00EDquido caliente o gas flash: revisa el ajuste del HXV, el suministro de l\u00EDquido a la v\u00E1lvula y si la l\u00EDnea est\u00E1 captando calor.') + '</p></div>';
+    } else {
+      v3 += '<div class="verdict-box verdict-ok"><span class="v-title">' + L("HXV outlet: landing where it should", "Salida del HXV: cae donde debe") + '</span><p>' + L('Your HXV readings show a drop of <strong>' + dpH.toFixed(1) + ' psi</strong> across the valve and the outlet lands at <strong>' + fmtT(hxvOutT) + '</strong>, right at the coil saturation of ' + fmtT(vesselT) + '. The valve is metering into the coil the way it should.', 'Tus lecturas del HXV muestran una ca\u00EDda de <strong>' + dpH.toFixed(1) + ' psi</strong> por la v\u00E1lvula y la salida cae en <strong>' + fmtT(hxvOutT) + '</strong>, justo en la saturaci\u00F3n del serpent\u00EDn de ' + fmtT(vesselT) + '. La v\u00E1lvula est\u00E1 dosificando al serpent\u00EDn como debe.') + '</p></div>';
+    }
+  }
   $("s3Verdict").innerHTML = v3;
 
   var warn = "";
@@ -1454,6 +1546,25 @@ function calcS3(){
 }
 $("panel-nh3").addEventListener("input", calcS3);
 $("panel-nh3").addEventListener("change", calcS3);
+(function(){
+  function s3Sync(e){
+    var t = e.target && e.target.id;
+    if(t === "s3Evap"){ $("s3VesselT").value = num("s3Evap", num("s3VesselT", -20)); }
+    else if(t === "s3VesselT"){ $("s3Evap").value = num("s3VesselT", -20); }
+    else if(t === "s3CompSuctP"){
+      var p = parseFloat($("s3CompSuctP").value); if(isNaN(p)) return;
+      var pv = pressAt("R717", num("s3VesselT", -20));
+      $("s3Drop").value = Math.round(Math.max(0, pv - p) * 10) / 10;
+    }
+    else if(t === "s3DisP"){
+      var p = parseFloat($("s3DisP").value); if(isNaN(p)) return;
+      var tt = tempAtPress("R717", p); if(isNaN(tt)) return;
+      $("s3Cond").value = Math.round(Math.max(T_MIN, Math.min(T_MAX, tt)) * 10) / 10;
+    }
+  }
+  $("panel-nh3").addEventListener("input", s3Sync, true);
+  $("panel-nh3").addEventListener("change", s3Sync, true);
+})();
 
 
 /* ================= PRISTINE UPGRADES ================= */
@@ -1870,7 +1981,7 @@ function snapshot(moduleId, svgWrapId, previewId, summaryText){
   // inline flow styles frozen: remove animation by setting attribute
   clone.setAttribute("xmlns","http://www.w3.org/2000/svg");
   var style=document.createElementNS("http://www.w3.org/2000/svg","style");
-  style.textContent=".ln{fill:none;stroke-width:3.5;stroke-linecap:round}.ln-d{stroke:#d92d20}.ln-l{stroke:#e8870c}.ln-s{stroke:#1d7fd1}.ln-b{stroke:#2e9e6b}.comp{fill:#e6ebee;stroke:#5a6b74;stroke-width:1.5}.comp-hl{fill:#e6ebee;stroke:#0e6b7a;stroke-width:2.5}.boxl{fill:none;stroke:#5a6b74;stroke-width:1.5;stroke-dasharray:5 4}.coil{fill:none;stroke:#5a6b74;stroke-width:2.5}.stem{stroke:#5a6b74;stroke-width:2;fill:none}.liqfill{fill:#0e6b7a;opacity:.16}.st{fill:#142027;font:600 12px sans-serif}.sv{fill:#0e6b7a;font:700 12px monospace}.sv2{fill:#0e6b7a;font:700 11px monospace}.ss{fill:#5a6b74;font:600 10.5px sans-serif}.sa{fill:#0e6b7a;font:700 9.5px sans-serif}.svr{fill:#b7790a;font:700 11px monospace}.sok{fill:#137547;font:700 11px sans-serif}.sbad{fill:#b42318;font:700 11px sans-serif}.sband{fill:#b7790a;font:700 11px sans-serif}";
+  style.textContent=".ln{fill:none;stroke-width:3.5;stroke-linecap:round}.ln-d{stroke:#d92d20}.ln-l{stroke:#e8870c}.ln-s{stroke:#1d7fd1}.ln-b{stroke:#2e9e6b}.comp{fill:#e6ebee;stroke:#5a6b74;stroke-width:1.5}.comp-hl{fill:#e6ebee;stroke:#0e6b7a;stroke-width:2.5}.boxl{fill:none;stroke:#5a6b74;stroke-width:1.5;stroke-dasharray:5 4}.coil{fill:none;stroke:#5a6b74;stroke-width:2.5}.stem{stroke:#5a6b74;stroke-width:2;fill:none}.liqfill{fill:#0e6b7a;opacity:.16}.st{fill:#142027;font:600 12px sans-serif}.sv{fill:#0e6b7a;font:700 12px monospace}.sva{fill:#b7790a;font:700 12px monospace}.sv2{fill:#0e6b7a;font:700 11px monospace}.ss{fill:#5a6b74;font:600 10.5px sans-serif}.sa{fill:#0e6b7a;font:700 9.5px sans-serif}.svr{fill:#b7790a;font:700 11px monospace}.sok{fill:#137547;font:700 11px sans-serif}.sbad{fill:#b42318;font:700 11px sans-serif}.sband{fill:#b7790a;font:700 11px sans-serif}";
   clone.insertBefore(style, clone.firstChild);
   var vb=svg.viewBox.baseVal; var w=vb.width||440, h=vb.height||610;
   var scale=2, header=72, footer=64;
@@ -1935,7 +2046,7 @@ function wireCond(prefix, calcFn){
 }
 
 /* ================= MODULE 4: FLOODED EVAPORATOR (SURGE DRUM) ================= */
-function buildS4Diagram(coilT, pDrum, pComp, pDis, condT, levelPct, carry){
+function buildS4Diagram(coilT, pDrum, pComp, pDis, condT, levelPct, carry, rdP, rdSat){
   var fillH = Math.max(0, Math.min(100, levelPct)) / 100 * 52;
   var s = '<svg viewBox="0 0 440 620" role="img" aria-label="' + L("Flooded evaporator system diagram with surge drum", "Diagrama del sistema de evaporador inundado con tanque separador") + '">';
   s += '<path class="ln ln-d" d="M 412 470 L 412 51 L 428 51"/>';
@@ -1956,6 +2067,7 @@ function buildS4Diagram(coilT, pDrum, pComp, pDis, condT, levelPct, carry){
   s += '<rect class="comp" x="300" y="470" width="118" height="44" rx="8"/>';
   s += '<text class="st" x="330" y="44">' + dl("CONDENSER") + '</text>';
   s += '<text class="sv" x="330" y="64">' + fmtT(condT) + '</text>';
+  s += '<text class="sv" x="330" y="82">' + fmtP(pDis) + '</text>';
   s += '<text class="ss" x="404" y="440" text-anchor="end">' + dl("DISCHARGE") + '</text>';
   s += '<text class="sv" x="404" y="458" text-anchor="end">' + fmtP(pDis) + '</text>';
   s += '<text class="ss" x="322" y="238" text-anchor="end">' + dl("RECEIVER") + '</text>';
@@ -1964,8 +2076,14 @@ function buildS4Diagram(coilT, pDrum, pComp, pDis, condT, levelPct, carry){
   s += '<text class="sv" x="188" y="152" text-anchor="end">' + fmtP(pDrum) + '</text>';
   s += '<text class="ss" x="232" y="206" text-anchor="middle">' + dl("FEED VALVE") + '</text>';
   s += '<text class="st" x="214" y="352">' + dl("COIL") + '</text>';
-  s += '<text class="sv" x="214" y="372">' + fmtT(coilT) + '</text>';
-  s += '<text class="sv" x="214" y="390">' + fmtP(pDrum) + '</text>';
+  if(!isNaN(rdSat)){
+    s += '<text class="sva" x="214" y="372">' + fmtT(rdSat) + '</text>';
+    s += '<text class="sva" x="214" y="390">' + fmtP(rdP) + '</text>';
+    s += '<text class="ss" x="214" y="408">TGT ' + fmtT(coilT) + ' \u00B7 ' + fmtP(pDrum) + '</text>';
+  } else {
+    s += '<text class="sv" x="214" y="372">' + fmtT(coilT) + '</text>';
+    s += '<text class="sv" x="214" y="390">' + fmtP(pDrum) + '</text>';
+  }
   s += '<text class="st" x="359" y="497" text-anchor="middle">' + dl("COMPRESSOR") + '</text>';
   s += '<text class="ss" x="225" y="574" text-anchor="middle">' + dl("TARGET SUCTION AT COMPRESSOR") + '</text>';
   s += '<text class="sv" x="225" y="592" text-anchor="middle">' + fmtP(pComp) + '</text>';
@@ -1979,6 +2097,8 @@ function calcS4(){
   var drop = Math.max(0, num("s4Drop",2));
   var cond = condTempNew("s4", ref);
   var pDrum = pressAt(ref, coilT), pComp = pDrum - drop, pDis = pressAt(ref, cond.used);
+  var dEl_s4DisP = $("s4DisP"); if(dEl_s4DisP && document.activeElement !== dEl_s4DisP) dEl_s4DisP.value = pDis.toFixed(1);
+  var cEl4 = $("s4CompSuctP"); if(cEl4 && document.activeElement !== cEl4) cEl4.value = pComp.toFixed(1);
   condOutText("s4", cond);
   showBlend("s4Blend", ref);
   critNote("s4", ref);
@@ -2005,7 +2125,7 @@ function calcS4(){
   $("s4ReadSHOut").textContent = isNaN(rdSH) ? "" : L("READING SH ", "LECTURA SC ") + fmtTPlain(rdSH);
   var lvlShown = isNaN(rdLvl) ? levelT : rdLvl;
   var carry = !isNaN(rdLvl) && (rdLvl >= 85 || rdLvl >= levelT + 25);
-  buildS4Diagram(coilT, pDrum, pComp, pDis, cond.used, lvlShown, carry);
+  buildS4Diagram(coilT, pDrum, pComp, pDis, cond.used, lvlShown, carry, rdP, rdSat);
 
   var v = "";
   if(isNaN(rdP) && isNaN(rdLvl) && isNaN(rdT)){
@@ -2091,7 +2211,7 @@ function renderPhase5(){
   f.setAttribute("aria-pressed", phase5 === "fill" ? "true" : "false");
   t.setAttribute("aria-pressed", phase5 === "transfer" ? "true" : "false");
 }
-function buildS5Diagram(phase, evapT, pFill, pTrans, pDis, condT){
+function buildS5Diagram(phase, evapT, pFill, pTrans, pDis, condT, rdDrum, rdDrumSat){
   var fill = (phase === "fill");
   var dim = ' style="opacity:.3"';
   var s = '<svg viewBox="0 0 440 620" role="img" aria-label="' + L("Pumper drum system diagram", "Diagrama del sistema de tambor de bombeo") + '">';
@@ -2121,6 +2241,7 @@ function buildS5Diagram(phase, evapT, pFill, pTrans, pDis, condT){
   s += '<text class="sv" x="24" y="102">' + fmtP(pFill) + '</text>';
   s += '<text class="st" x="338" y="48">' + dl("CONDENSER") + '</text>';
   s += '<text class="sv" x="359" y="68" text-anchor="middle">' + fmtT(condT) + '</text>';
+  s += '<text class="sv" x="359" y="86" text-anchor="middle">' + fmtP(pDis) + '</text>';
   s += '<text class="ss" x="44" y="322">' + dl("PUMPER DRUM") + '</text>';
   s += '<text class="ss" x="48" y="352">' + (fill ? dl("PHASE: FILLING") : dl("PHASE: TRANSFERRING")) + '</text>';
   s += '<text class="' + (fill ? "sok" : "sband") + '" x="188" y="228">' + (fill ? dl("VENT OPEN") : dl("VENT CLOSED")) + '</text>';
@@ -2129,7 +2250,12 @@ function buildS5Diagram(phase, evapT, pFill, pTrans, pDis, condT){
   s += '<text class="sv" x="336" y="242" text-anchor="middle">' + fmtP(pTrans) + '</text>';
   s += '<text class="st" x="358" y="292" text-anchor="middle">' + dl("EVAPORATORS") + '</text>';
   s += '<text class="ss" x="110" y="466" text-anchor="middle">' + dl("DRUM PRESS") + '</text>';
-  s += '<text class="sv" x="110" y="484" text-anchor="middle">' + fmtP(pFill) + '</text>';
+  if(!isNaN(rdDrum)){
+    s += '<text class="sva" x="110" y="484" text-anchor="middle">' + fmtP(rdDrum) + '</text>';
+    s += '<text class="ss" x="110" y="502" text-anchor="middle">TGT ' + fmtP(fill ? pFill : pTrans) + '</text>';
+  } else {
+    s += '<text class="sv" x="110" y="484" text-anchor="middle">' + fmtP(pFill) + '</text>';
+  }
   s += '<text class="ss" x="404" y="440" text-anchor="end">' + dl("DISCHARGE") + '</text>';
   s += '<text class="sv" x="404" y="458" text-anchor="end">' + fmtP(pDis) + '</text>';
   s += '<text class="st" x="358" y="508" text-anchor="middle">' + dl("COMPRESSOR") + '</text>';
@@ -2140,6 +2266,7 @@ function calcS5(){
   var evapT = num("s5EvapT",-20), diff = Math.max(0, num("s5Diff",30));
   var cond = condTempNew("s5", "R717");
   var pFill = pressAt("R717", evapT), pTrans = pFill + diff, pDis = pressAt("R717", cond.used);
+  var dEl_s5DisP = $("s5DisP"); if(dEl_s5DisP && document.activeElement !== dEl_s5DisP) dEl_s5DisP.value = pDis.toFixed(1);
   condOutText("s5", cond);
 
   var rows = "";
@@ -2167,7 +2294,7 @@ function calcS5(){
   var rdDrum = readVal("s5ReadDrumP"), rdTrans = readVal("s5ReadTransP");
   var rdDrumSat = isNaN(rdDrum) ? NaN : tempAtPress("R717", rdDrum);
   $("s5ReadDrumSat").textContent = isNaN(rdDrum) ? "" : "\u2248 " + fmtTPlain(rdDrumSat) + " SAT";
-  buildS5Diagram(phase5, evapT, pFill, pTrans, pDis, cond.used);
+  buildS5Diagram(phase5, evapT, pFill, pTrans, pDis, cond.used, rdDrum, rdDrumSat);
 
   var v = "";
   if(isNaN(rdDrum) && isNaN(rdTrans)){
@@ -2273,6 +2400,7 @@ function buildS6Diagram(evapT, pSuct, pInter, tInter, pDis, condT, levelPct){
   s += '<text class="ss" x="244" y="336" text-anchor="middle">' + dl("LEVEL") + ' ' + Math.round(levelPct) + '%</text>';
   s += '<text class="st" x="342" y="48">' + dl("CONDENSER") + '</text>';
   s += '<text class="sv" x="363" y="68" text-anchor="middle">' + fmtT(condT) + '</text>';
+  s += '<text class="sv" x="363" y="86" text-anchor="middle">' + fmtP(pDis) + '</text>';
   s += '<text class="sv2" x="188" y="382" text-anchor="middle">' + fmtP(pInter) + '</text>';
   s += '<text class="ss" x="410" y="440" text-anchor="end">' + dl("DISCHARGE") + '</text>';
   s += '<text class="sv" x="410" y="458" text-anchor="end">' + fmtP(pDis) + '</text>';
@@ -2285,6 +2413,7 @@ function calcS6(){
   var evapT = num("s6EvapT",-20), drop = Math.max(0, num("s6Drop",2));
   var cond = condTempNew("s6", "R717");
   var pSuct = pressAt("R717", evapT), pLs = pSuct - drop, pDis = pressAt("R717", cond.used);
+  var dEl_s6DisP = $("s6DisP"); if(dEl_s6DisP && document.activeElement !== dEl_s6DisP) dEl_s6DisP.value = pDis.toFixed(1);
   var pInter = Math.sqrt((pSuct + 14.7) * (pDis + 14.7)) - 14.7;
   var tInter = tempAtPress("R717", pInter);
   var pHs = pInter - drop;
@@ -2373,7 +2502,7 @@ function applyState6(){
 }
 
 /* ================= MODULE 7: BRINE / GLYCOL SECONDARY ================= */
-function buildS7Diagram(evapT, pSuct, pDis, condT, supT, retT){
+function buildS7Diagram(evapT, pSuct, pDis, condT, supT, retT, rdP, rdSat){
   var s = '<svg viewBox="0 0 440 620" role="img" aria-label="' + L("Brine secondary system diagram with chiller package", "Diagrama del sistema secundario de salmuera con paquete enfriador") + '">';
   s += '<path class="ln ln-d" d="M 146 493 L 196 493 L 196 58 L 158 58"/>';
   s += '<path class="ln ln-l" d="M 60 90 L 60 210"/>';
@@ -2393,10 +2522,17 @@ function buildS7Diagram(evapT, pSuct, pDis, condT, supT, retT){
   s += '<rect class="comp" x="16" y="480" width="130" height="46" rx="8"/>';
   s += '<text class="st" x="100" y="48" text-anchor="middle">' + dl("CONDENSER") + '</text>';
   s += '<text class="sv" x="100" y="68" text-anchor="middle">' + fmtT(condT) + '</text>';
+  s += '<text class="sv" x="100" y="86" text-anchor="middle">' + fmtP(pDis) + '</text>';
   s += '<text class="ss" x="60" y="132" text-anchor="middle">' + dl("TXV") + '</text>';
   s += '<text class="st" x="96" y="230" text-anchor="middle">' + dl("CHILLER") + '</text>';
-  s += '<text class="sv" x="96" y="250" text-anchor="middle">' + fmtT(evapT) + '</text>';
-  s += '<text class="sv2" x="96" y="268" text-anchor="middle">' + fmtP(pSuct) + '</text>';
+  if(!isNaN(rdSat)){
+    s += '<text class="sva" x="96" y="250" text-anchor="middle">' + fmtT(rdSat) + '</text>';
+    s += '<text class="sva" x="96" y="268" text-anchor="middle">' + fmtP(rdP) + '</text>';
+    s += '<text class="ss" x="96" y="286" text-anchor="middle">TGT ' + fmtT(evapT) + ' \u00B7 ' + fmtP(pSuct) + '</text>';
+  } else {
+    s += '<text class="sv" x="96" y="250" text-anchor="middle">' + fmtT(evapT) + '</text>';
+    s += '<text class="sv2" x="96" y="268" text-anchor="middle">' + fmtP(pSuct) + '</text>';
+  }
   s += '<text class="ss" x="234" y="222" text-anchor="middle">' + dl("BRINE SUPPLY") + '</text>';
   s += '<text class="sv" x="234" y="262" text-anchor="middle">' + fmtT(supT) + '</text>';
   s += '<text class="ss" x="254" y="398" text-anchor="middle">' + dl("BRINE RETURN") + '</text>';
@@ -2414,6 +2550,7 @@ function calcS7(){
   var cond = condTempNew("s7", ref);
   var evapT = supT - appr, retT = supT + tdB;
   var pSuct = pressAt(ref, evapT), pDis = pressAt(ref, cond.used);
+  var dEl_s7DisP = $("s7DisP"); if(dEl_s7DisP && document.activeElement !== dEl_s7DisP) dEl_s7DisP.value = pDis.toFixed(1);
   condOutText("s7", cond);
   showBlend("s7Blend", ref);
   critNote("s7", ref);
@@ -2438,7 +2575,7 @@ function calcS7(){
   var actAppr = (!isNaN(rdSup) && !isNaN(rdSat)) ? (rdSup - rdSat) : NaN;
   var actTD = (!isNaN(rdSup) && !isNaN(rdRet)) ? (rdRet - rdSup) : NaN;
   $("s7ReadSat").textContent = isNaN(rdP) ? "" : "\u2248 " + fmtTPlain(rdSat) + " SAT";
-  buildS7Diagram(evapT, pSuct, pDis, cond.used, supT, retT);
+  buildS7Diagram(evapT, pSuct, pDis, cond.used, supT, retT, rdP, rdSat);
 
   var v = "";
   if(isNaN(rdSup) && isNaN(rdRet) && isNaN(rdP)){
@@ -2625,8 +2762,38 @@ var sn6 = $("s6Snap"); if(sn6) sn6.addEventListener("click", function(){ snapsho
 var sn7 = $("s7Snap"); if(sn7) sn7.addEventListener("click", function(){ snapshot("s7","s7Diagram","s7SnapPreview", L("System: Brine / glycol secondary · Refrigerant: ","Sistema: Secundario de salmuera y glicol · Refrigerante: ") + $("s7Ref").value + L(" · Brine supply: "," · Suministro de salmuera: ") + fmtTPlain(num("s7SupplyT",28))); });
 
 /* --- Wiring, Modules 4 to 7 --- */
+function wireDisP(prefix, panelId, refFn){
+  var panel = $(panelId); if(!panel) return;
+  function h(e){
+    if(!e.target || e.target.id !== prefix + "DisP") return;
+    var p = parseFloat($(prefix + "DisP").value); if(isNaN(p)) return;
+    var ref = refFn();
+    var t = tempAtPress(ref, p); if(isNaN(t)) return;
+    var capT = (ref === "R744") ? 85 : T_MAX;
+    condModes[prefix] = "direct";
+    $(prefix + "CondDirect").value = Math.round(Math.max(T_MIN, Math.min(capT, t)) * 10) / 10;
+    $(prefix + "ModeDirect").classList.add("on"); $(prefix + "ModeAmb").classList.remove("on");
+    $(prefix + "AmbGroup").style.display = "none"; $(prefix + "DirectGroup").style.display = "";
+  }
+  panel.addEventListener("input", h, true);
+  panel.addEventListener("change", h, true);
+}
 wireCond("s4", calcS4); wireCond("s5", calcS5); wireCond("s6", calcS6); wireCond("s7", calcS7);
+wireDisP("s4", "panel-flooded", function(){ return $("s4Ref").value; });
+wireDisP("s5", "panel-pumper", function(){ return "R717"; });
+wireDisP("s6", "panel-twostage", function(){ return "R717"; });
+wireDisP("s7", "panel-brine", function(){ return $("s7Ref").value; });
 $("panel-flooded").addEventListener("input", calcS4); $("panel-flooded").addEventListener("change", calcS4);
+(function(){
+  function s4CompSync(e){
+    if(!e.target || e.target.id !== "s4CompSuctP") return;
+    var p = parseFloat($("s4CompSuctP").value); if(isNaN(p)) return;
+    var pDrum = pressAt($("s4Ref").value, num("s4CoilT", -20));
+    $("s4Drop").value = Math.round(Math.max(0, pDrum - p) * 10) / 10;
+  }
+  $("panel-flooded").addEventListener("input", s4CompSync, true);
+  $("panel-flooded").addEventListener("change", s4CompSync, true);
+})();
 $("panel-pumper").addEventListener("input", calcS5); $("panel-pumper").addEventListener("change", calcS5);
 $("panel-twostage").addEventListener("input", calcS6); $("panel-twostage").addEventListener("change", calcS6);
 $("panel-brine").addEventListener("input", calcS7); $("panel-brine").addEventListener("change", calcS7);
