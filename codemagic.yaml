@@ -50,14 +50,17 @@ workflows:
 
   cold-calculated-android:
     name: Cold & Calculated (Android)
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
       node: 20
       groups:
-        # Variable group to create in Codemagic (App settings > Environment
+        # Variable group in Codemagic (App settings > Environment
         # variables) holding the shared Android upload keystore:
-        #   CM_KEYSTORE          (file type: the .jks upload keystore)
+        #   CM_KEYSTORE          (base64-encoded .jks upload keystore, saved
+        #                         as text; the build script below decodes it
+        #                         to a file and re-exports CM_KEYSTORE as the
+        #                         file path build.gradle expects)
         #   CM_KEYSTORE_PASSWORD (secure)
         #   CM_KEY_ALIAS         (secure)
         #   CM_KEY_PASSWORD      (secure)
@@ -66,17 +69,21 @@ workflows:
         APP_DIR: "what-should-it-be"
         PACKAGE_NAME: "com.theammoniafiles.coldcalculated"
     scripts:
-      - name: Install npm dependencies
+      # One single block on purpose: CM_KEYSTORE arrives as base64 text and
+      # must be decoded to a file, then re-exported as the file path that
+      # build.gradle's signingConfig reads. Env exports do not survive
+      # across separate Codemagic script steps, so decode, verify, export
+      # and the whole build live in this one block.
+      - name: Decode keystore and build release AAB
         script: |
+          set -e
+          echo "$CM_KEYSTORE" | base64 --decode > "$CM_BUILD_DIR/taf-upload-keystore.jks"
+          keytool -list -keystore "$CM_BUILD_DIR/taf-upload-keystore.jks" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          export CM_KEYSTORE="$CM_BUILD_DIR/taf-upload-keystore.jks"
           cd "$APP_DIR"
           npm ci
-      - name: Sync Capacitor Android project
-        script: |
-          cd "$APP_DIR"
           npx cap sync android
-      - name: Build release AAB
-        script: |
-          cd "$APP_DIR/android"
+          cd android
           ./gradlew bundleRelease
     artifacts:
       - what-should-it-be/android/app/build/outputs/**/*.aab
