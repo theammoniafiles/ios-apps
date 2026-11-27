@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cold &amp; Calculated</string>
+    <string name="title_activity_main">Cold &amp; Calculated</string>
+    <string name="package_name">com.theammoniafiles.coldcalculated</string>
+    <string name="custom_url_scheme">com.theammoniafiles.coldcalculated</string>
+</resources>
