@@ -54,32 +54,37 @@ workflows:
     max_build_duration: 60
     environment:
       node: 20
-      groups:
-        # Variable group in Codemagic (App settings > Environment
-        # variables) holding the shared Android upload keystore:
-        #   CM_KEYSTORE          (base64-encoded .jks upload keystore, saved
-        #                         as text; the build script below decodes it
-        #                         to a file and re-exports CM_KEYSTORE as the
-        #                         file path build.gradle expects)
-        #   CM_KEYSTORE_PASSWORD (secure)
-        #   CM_KEY_ALIAS         (secure)
-        #   CM_KEY_PASSWORD      (secure)
-        - android_signing
+      # Native Codemagic code signing: the shared Android upload keystore
+      # lives in Codemagic's Code signing identities under the reference
+      # name "taf-upload". Codemagic fetches it during the build and
+      # injects CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS and CM_KEY_PASSWORD;
+      # the object form below renames the injected keystore path variable
+      # from Codemagic's default (CM_KEYSTORE_PATH) to CM_KEYSTORE, so
+      # all four variables match what android/app/build.gradle's
+      # signingConfig reads:
+      #   CM_KEYSTORE          (path to the .jks on the build machine)
+      #   CM_KEYSTORE_PASSWORD
+      #   CM_KEY_ALIAS
+      #   CM_KEY_PASSWORD
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
       vars:
         APP_DIR: "what-should-it-be"
         PACKAGE_NAME: "com.theammoniafiles.coldcalculated"
     scripts:
-      # One single block on purpose: CM_KEYSTORE arrives as base64 text and
-      # must be decoded to a file, then re-exported as the file path that
-      # build.gradle's signingConfig reads. Env exports do not survive
-      # across separate Codemagic script steps, so decode, verify, export
-      # and the whole build live in this one block.
-      - name: Decode keystore and build release AAB
+      # One single block on purpose: env exports do not survive across
+      # separate Codemagic script steps, so the keystore verification and
+      # the whole build live in this one block. CM_KEYSTORE already
+      # arrives as a real file path via the android_signing reference
+      # above, so no decoding or re-export is needed.
+      - name: Verify keystore and build release AAB
         script: |
           set -e
-          echo "$CM_KEYSTORE" | base64 --decode > "$CM_BUILD_DIR/taf-upload-keystore.jks"
-          keytool -list -keystore "$CM_BUILD_DIR/taf-upload-keystore.jks" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
-          export CM_KEYSTORE="$CM_BUILD_DIR/taf-upload-keystore.jks"
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
           cd "$APP_DIR"
           npm ci
           npx cap sync android
