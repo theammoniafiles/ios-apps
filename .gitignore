@@ -32,6 +32,9 @@ boilers-app/build/
 rca-app/ios/App/build/
 rca-app/ios/App/Pods/
 rca-app/build/
+what-should-it-be/ios/App/build/
+what-should-it-be/ios/App/Pods/
+what-should-it-be/build/
 *.xcarchive
 *.ipa
 
@@ -47,6 +50,7 @@ projects-app/ios/App/App/public/
 mlt-app/ios/App/App/public/
 boilers-app/ios/App/App/public/
 rca-app/ios/App/App/public/
+what-should-it-be/ios/App/App/public/
 
 # Signing material — NEVER commit
 signing/
