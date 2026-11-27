@@ -54,6 +54,7 @@ workflows:
     max_build_duration: 60
     environment:
       node: 20
+      java: 21
       # Native Codemagic code signing: the shared Android upload keystore
       # lives in Codemagic's Code signing identities under the reference
       # name "taf-upload". Codemagic fetches it during the build and
