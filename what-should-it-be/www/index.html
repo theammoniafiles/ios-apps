@@ -118,6 +118,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
 .chip{position:absolute;transform:translate(-50%,-50%);background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:5px 8px;display:flex;align-items:center;gap:6px;box-shadow:0 1px 5px rgba(0,0,0,.20);z-index:2}
 .chip label{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .chip input{width:60px;min-height:36px;padding:4px 6px;text-align:center;font-weight:700;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.chip-val{display:inline-block;width:60px;min-height:36px;padding:4px 6px;text-align:center;font-weight:700;border:1.5px dashed var(--line);border-radius:8px;background:var(--surface);color:var(--ink);line-height:26px;box-sizing:border-box}
 .chip input[type="text"]{width:124px;text-align:left;font-weight:600}
 .chip.col{flex-direction:column;align-items:center;gap:4px}
 .chip .field{margin:0}
@@ -432,7 +433,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
       <div class="dwrap">
         <div id="s3Diagram"></div>
         <div class="chip col" style="left:17.27%;top:37.89%"><label for="s3VesselT" data-es="Recipiente °F">Vessel &#176;F</label><input type="number" id="s3VesselT" step="1" value="-20"></div>
-        <div class="chip col" style="left:17.27%;top:56%"><label for="s3Evap" data-es="Evaporación °F">Evap &#176;F</label><input type="number" id="s3Evap" step="1" value="-20"></div>
+        <div class="chip col" style="left:17.27%;top:56%"><label data-es="Evaporación °F">Evap &#176;F</label><span class="chip-val" id="s3EvapVal">-20</span></div>
         <div class="chip" style="left:80.91%;top:26.32%"><label for="s3Cond" data-es="Cond °F">Cond &#176;F</label><input type="number" id="s3Cond" step="1" value="95"></div>
         <div class="chip col" style="left:80.91%;top:45%"><label for="s3DisP" data-es="Descarga psig">Discharge psig</label><input type="number" id="s3DisP" step="0.5"></div>
         <div class="chip" style="left:20%;top:7.72%"><label for="s3SuctT" data-es="Succión °F">Suct &#176;F</label><input type="number" id="s3SuctT" step="1" value="-18"></div>
@@ -1449,6 +1450,7 @@ $("panel-multi").addEventListener("change", calcS2);
 /* ================= MODULE 3: AMMONIA RECIRCULATED ================= */
 function calcS3(){
   var vesselT = num("s3VesselT",-20);
+  var evEl = $("s3EvapVal"); if(evEl) evEl.textContent = vesselT;
   var drop = Math.max(0, num("s3Drop",2));
   var condUsed = Math.max(T_MIN, Math.min(T_MAX, num("s3Cond",95)));
   var pVessel = pressAt("R717", vesselT);
@@ -1549,9 +1551,7 @@ $("panel-nh3").addEventListener("change", calcS3);
 (function(){
   function s3Sync(e){
     var t = e.target && e.target.id;
-    if(t === "s3Evap"){ $("s3VesselT").value = num("s3Evap", num("s3VesselT", -20)); }
-    else if(t === "s3VesselT"){ $("s3Evap").value = num("s3VesselT", -20); }
-    else if(t === "s3CompSuctP"){
+    if(t === "s3CompSuctP"){
       var p = parseFloat($("s3CompSuctP").value); if(isNaN(p)) return;
       var pv = pressAt("R717", num("s3VesselT", -20));
       $("s3Drop").value = Math.round(Math.max(0, pv - p) * 10) / 10;
