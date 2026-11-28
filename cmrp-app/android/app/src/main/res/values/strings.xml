@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CMRP Practice Exam</string>
+    <string name="title_activity_main">CMRP Practice Exam</string>
+    <string name="package_name">com.theammoniafiles.cmrp</string>
+    <string name="custom_url_scheme">com.theammoniafiles.cmrp</string>
+</resources>
