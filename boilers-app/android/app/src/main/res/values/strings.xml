@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Boilers Operator Handbook</string>
+    <string name="title_activity_main">Boilers Operator Handbook</string>
+    <string name="package_name">com.theammoniafiles.boilers</string>
+    <string name="custom_url_scheme">com.theammoniafiles.boilers</string>
+</resources>
