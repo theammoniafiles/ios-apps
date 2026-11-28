@@ -97,6 +97,302 @@ workflows:
     # manually. A google_play publishing block (service account JSON in an
     # env group + track) can be added once the app record exists.
 
+  # The ten workflows below mirror cold-calculated-android exactly (same
+  # native Codemagic signing identity "taf-upload", same single-block
+  # keystore verify + bundleRelease script, AAB artifacts, no publishing
+  # block; first AABs get uploaded to Play Console by hand). Only the
+  # workflow id, display name, APP_DIR and PACKAGE_NAME differ per app.
+
+  tools-android:
+    name: Refrigeration Tools (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "tools-app"
+        PACKAGE_NAME: "com.theammoniafiles.tools"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - tools-app/android/app/build/outputs/**/*.aab
+
+  store-android:
+    name: The Ammonia Files Store (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "store-app"
+        PACKAGE_NAME: "com.theammoniafiles.store"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - store-app/android/app/build/outputs/**/*.aab
+
+  planner-android:
+    name: Weekly Planner (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "planner-app"
+        PACKAGE_NAME: "com.theammoniafiles.planner"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - planner-app/android/app/build/outputs/**/*.aab
+
+  training-android:
+    name: Operator Handbook (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "training-app"
+        PACKAGE_NAME: "com.theammoniafiles.training"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - training-app/android/app/build/outputs/**/*.aab
+
+  psm-android:
+    name: PSM Tracker (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "psm-app"
+        PACKAGE_NAME: "com.theammoniafiles.psm"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - psm-app/android/app/build/outputs/**/*.aab
+
+  cmrp-android:
+    name: CMRP Exam (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "cmrp-app"
+        PACKAGE_NAME: "com.theammoniafiles.cmrp"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - cmrp-app/android/app/build/outputs/**/*.aab
+
+  projects-android:
+    name: Project Manager (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "projects-app"
+        PACKAGE_NAME: "com.theammoniafiles.projects"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - projects-app/android/app/build/outputs/**/*.aab
+
+  mlt-android:
+    name: MLT I Training (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "mlt-app"
+        PACKAGE_NAME: "com.theammoniafiles.mlt"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - mlt-app/android/app/build/outputs/**/*.aab
+
+  boilers-android:
+    name: Boilers Operator Handbook (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "boilers-app"
+        PACKAGE_NAME: "com.theammoniafiles.boilers"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - boilers-app/android/app/build/outputs/**/*.aab
+
+  rca-android:
+    name: Root Cause Analysis (Android)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      java: 21
+      android_signing:
+        - keystore: taf-upload
+          keystore_environment_variable: CM_KEYSTORE
+          keystore_password_environment_variable: CM_KEYSTORE_PASSWORD
+          key_alias_environment_variable: CM_KEY_ALIAS
+          key_password_environment_variable: CM_KEY_PASSWORD
+      vars:
+        APP_DIR: "rca-app"
+        PACKAGE_NAME: "com.theammoniafiles.rca"
+    scripts:
+      - name: Verify keystore and build release AAB
+        script: |
+          set -e
+          keytool -list -keystore "$CM_KEYSTORE" -storepass "$CM_KEYSTORE_PASSWORD" -alias "$CM_KEY_ALIAS"
+          cd "$APP_DIR"
+          npm ci
+          npx cap sync android
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - rca-app/android/app/build/outputs/**/*.aab
+
   boilers:
     name: Boilers Operator Handbook
     instance_type: mac_mini_m2
