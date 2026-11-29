@@ -74,11 +74,11 @@ public class DayTranscriptPlugin: CAPPlugin, CAPBridgedPlugin {
         return ["microphone": mic, "speech": speech]
     }
 
-    @objc func checkPermissions(_ call: CAPPluginCall) {
+    @objc public override func checkPermissions(_ call: CAPPluginCall) {
         call.resolve(permissionStates())
     }
 
-    @objc func requestPermissions(_ call: CAPPluginCall) {
+    @objc public override func requestPermissions(_ call: CAPPluginCall) {
         AVAudioSession.sharedInstance().requestRecordPermission { _ in
             SFSpeechRecognizer.requestAuthorization { _ in
                 call.resolve(self.permissionStates())
