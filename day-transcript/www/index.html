@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Day Transcript</title>
+<style>
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --surface2:#e6ebee; --ink:#142027; --muted:#5a6b74; --line:#cfd9de;
+  --accent:#0e6b7a; --accent2:#0a4f5b; --amber:#b7790a; --amber-bg:#fdf3d7; --green:#137547; --green-bg:#dff5e8;
+  --red:#b42318; --red-bg:#fdecea; --steel:#24343d; --chip:#dde7eb; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1519; --surface:#182228; --surface2:#1f2d35; --ink:#eef5f7; --muted:#9db2ba; --line:#33454f; --accent:#2fb3c6; --accent2:#7fd8e6; --amber:#f2b544; --amber-bg:#3a2f14; --green:#4ade80; --green-bg:#143626; --red:#ff8a80; --red-bg:#3d1a17; --steel:#0b1114; --chip:#263942; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--steel);color:#eef5f7;padding:18px 16px 12px}
+header h1{font-size:24px;margin:0;text-transform:uppercase;letter-spacing:.03em}
+header .sub{color:#9db2ba;font-size:13px;margin-top:2px}
+nav{display:flex;gap:6px;padding:10px 12px 0;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:1;min-width:70px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font-weight:600;font-size:14px}
+nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+main{padding:12px;max-width:760px;margin:0 auto}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.02em}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.chip.red{background:var(--red-bg);color:var(--red)}
+.chip.amber{background:var(--amber-bg);color:var(--amber)}
+.chip.green{background:var(--green-bg);color:var(--green)}
+.chip.grey{background:var(--surface2);color:var(--muted)}
+button{font:inherit}
+.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;padding:10px 16px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn.small{min-height:38px;padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.45}
+#recBtn{width:100%;min-height:72px;font-size:20px;border-radius:16px;background:var(--red);border-color:var(--red);color:#fff}
+#recBtn.recording{background:var(--surface);color:var(--red);border-color:var(--red)}
+.meterWrap{background:var(--surface2);border-radius:999px;height:14px;overflow:hidden;margin:10px 0 4px}
+#meter{height:100%;width:0%;background:var(--green);transition:width .18s}
+.recStats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:8px}
+#liveText{white-space:pre-wrap;font-size:15px;color:var(--ink);min-height:44px}
+.sessionRow{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:10px;color:var(--ink)}
+.sessionRow .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.sessionRow .when{font-weight:700}
+.sessionRow .meta{font-size:13px;color:var(--muted)}
+.sessionRow .preview{font-size:14px;color:var(--muted);margin-top:4px}
+.dayHead{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 8px}
+input[type=search],input[type=text],select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:8px 10px;font:inherit;width:100%}
+.turn{padding:9px 0;border-bottom:1px solid var(--line)}
+.turn:last-child{border-bottom:none}
+.turn .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.turn .time{font-size:12px;color:var(--muted);font-weight:600}
+.turn .text{font-size:15px}
+.spkRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.spkRow:last-child{border-bottom:none}
+.spkRow .grow{flex:1;min-width:120px}
+.note{font-size:13px;color:var(--muted)}
+.warn{background:var(--amber-bg);border:1px solid var(--amber);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.err{background:var(--red-bg);border:1px solid var(--red);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.privacy{background:var(--green-bg);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.rowBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+mark{background:var(--amber-bg);color:inherit;padding:0 2px;border-radius:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Day Transcript</h1>
+  <div class="sub">Your whole day, transcribed on this phone. <span id="storagePill"></span></div>
+</header>
+<nav>
+  <button id="tabRecord" class="active">Record</button>
+  <button id="tabLog">Day Log</button>
+</nav>
+<main>
+  <div id="demoBanner" class="warn" style="display:none">Preview mode: sample data only. Open Day Transcript on your iPhone to record.</div>
+  <div id="permBanner" class="err" style="display:none"></div>
+
+  <!-- RECORD VIEW -->
+  <section id="viewRecord" class="view active">
+    <div class="privacy">100% on-device. Recordings and transcripts stay on this iPhone. Nothing is uploaded, ever. The only way anything leaves is the Share button, tapped by you.</div>
+    <div class="card">
+      <button id="recBtn">● Start Recording</button>
+      <div class="meterWrap"><div id="meter"></div></div>
+      <div class="recStats">
+        <span class="chip grey" id="elapsedChip">0:00</span>
+        <span class="chip grey" id="stateChip">Idle</span>
+        <span class="note" id="silenceNote"></span>
+      </div>
+      <p class="note">Leave it running all day if you want. After 2 minutes of quiet, the current session closes itself and a new one starts, so meetings separate on their own. Recording keeps going with the phone locked. A phone call ends the current session (nothing is lost), tap Start again after.</p>
+    </div>
+    <div class="card" id="liveCard" style="display:none">
+      <h2>Live (preview)</h2>
+      <div id="liveText"></div>
+      <p class="note">Live text is a rough preview. The finished transcript, with speaker labels, is built from the recording when the session ends.</p>
+    </div>
+    <div id="todayList"></div>
+  </section>
+
+  <!-- LOG VIEW -->
+  <section id="viewLog" class="view">
+    <div class="card">
+      <input type="search" id="searchBox" placeholder="Search every transcript…">
+    </div>
+    <div id="logList"></div>
+  </section>
+
+  <!-- SESSION VIEW -->
+  <section id="viewSession" class="view">
+    <button class="btn small" id="backBtn">← Back to log</button>
+    <div id="sessionDetail" style="margin-top:12px"></div>
+  </section>
+</main>
+<script>
+(function(){
+"use strict";
+
+// ---------- Native bridge (or demo mode in a plain browser) ----------
+var Cap = window.Capacitor;
+var DT = null;
+try { if (Cap && Cap.registerPlugin) DT = Cap.registerPlugin("DayTranscript"); } catch (e) { DT = null; }
+var DEMO = !DT || !Cap.isNativePlatform || !Cap.isNativePlatform();
+
+var DEMO_SESSIONS = [
+  { id:"demo1", startedAt:new Date(Date.now()-1000*60*60*3).toISOString(), endedAt:new Date(Date.now()-1000*60*60*2-1000*60*22).toISOString(), durationSec:2280, audioFile:"demo1.m4a", status:"ready",
+    speakerNames:{"0":"Speaker 1","1":"Speaker 2"},
+    segments:[
+      {start:0,end:6,speaker:0,text:"Morning huddle. Line two compressor is still short cycling."},
+      {start:7,end:15,speaker:1,text:"We swapped the pressure switch yesterday, it held all night."},
+      {start:16,end:26,speaker:0,text:"Good. Keep an eye on it through second shift and log the run hours."},
+      {start:27,end:35,speaker:1,text:"Will do. Parts for the condenser fan arrive Thursday."}
+    ]},
+  { id:"demo2", startedAt:new Date(Date.now()-1000*60*55).toISOString(), endedAt:new Date(Date.now()-1000*60*31).toISOString(), durationSec:1440, audioFile:"demo2.m4a", status:"ready",
+    speakerNames:{"0":"Speaker 1"},
+    segments:[
+      {start:0,end:8,speaker:0,text:"Vendor call about the remodel timeline."},
+      {start:9,end:20,speaker:0,text:"They can hold the price through the end of the month if we sign this week."}
+    ]}
+];
+
+// ---------- State ----------
+var sessions = [];           // newest first, as delivered by native
+var recording = false;
+var currentSessionId = "";
+var liveText = "";
+var openSessionId = null;
+var searchQuery = "";
+
+// ---------- Helpers ----------
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function pad(n){ return (n<10?"0":"")+n; }
+function fmtElapsed(sec){ sec=Math.max(0,Math.floor(sec)); var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60; return (h>0? h+":"+pad(m) : m) + ":" + pad(s); }
+function fmtDur(sec){ sec=Math.round(sec||0); var h=Math.floor(sec/3600), m=Math.round((sec%3600)/60); return h>0? (h+"h "+m+"m") : Math.max(m,1)+"m"; }
+function clockOf(iso, offsetSec){ var d=new Date(new Date(iso).getTime() + (offsetSec||0)*1000); var h=d.getHours(), ap=h>=12?"PM":"AM"; h=h%12; if(h===0)h=12; return h+":"+pad(d.getMinutes())+" "+ap; }
+function dayKey(iso){ var d=new Date(iso); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function dayLabel(iso){ var d=new Date(iso), now=new Date(), y=new Date(now.getTime()-86400000);
+  if (dayKey(iso)===dayKey(now.toISOString())) return "Today";
+  if (dayKey(iso)===dayKey(y.toISOString())) return "Yesterday";
+  return d.toLocaleDateString(undefined,{weekday:"long", month:"long", day:"numeric", year:"numeric"}); }
+function speakerName(s, idx){ return (s.speakerNames && s.speakerNames[String(idx)]) || ("Speaker "+(idx+1)); }
+function speakersOf(s){ var seen={}, out=[]; (s.segments||[]).forEach(function(g){ if(g.speaker>=0 && !seen[g.speaker]){ seen[g.speaker]=1; out.push(g.speaker); } }); return out.sort(function(a,b){return a-b;}); }
+function wordCount(s){ return (s.segments||[]).reduce(function(n,g){ return n + (g.text? g.text.split(/\s+/).filter(Boolean).length : 0); },0); }
+function turnsOf(s){ var turns=[]; (s.segments||[]).forEach(function(g){ var last=turns[turns.length-1]; if(last && last.speaker===g.speaker){ last.text += " " + g.text; } else { turns.push({speaker:g.speaker, start:g.start, text:g.text}); } }); return turns; }
+function statusChip(s){
+  if (s.status==="recording") return '<span class="chip red">Recording</span>';
+  if (s.status==="transcribing") return '<span class="chip amber">Transcribing…</span>';
+  if (s.status==="failed") return '<span class="chip red">Audio saved, no transcript</span>';
+  return '<span class="chip green">Ready</span>';
+}
+function sessionMatches(s, q){
+  if (!q) return true;
+  q = q.toLowerCase();
+  if ((s.segments||[]).some(function(g){ return g.text && g.text.toLowerCase().indexOf(q)>=0; })) return true;
+  return speakersOf(s).some(function(i){ return speakerName(s,i).toLowerCase().indexOf(q)>=0; });
+}
+function snippet(s, q){
+  var segs = s.segments||[];
+  if (q){ var hit = segs.filter(function(g){ return g.text && g.text.toLowerCase().indexOf(q.toLowerCase())>=0; })[0]; if (hit) return hit.text; }
+  return segs.length? segs[0].text : (s.status==="failed" ? (s.statusNote||"") : "No speech detected.");
+}
+
+// ---------- Views ----------
+function show(view){
+  ["viewRecord","viewLog","viewSession"].forEach(function(v){ $(v).classList.toggle("active", v===view); });
+  $("tabRecord").classList.toggle("active", view==="viewRecord");
+  $("tabLog").classList.toggle("active", view!=="viewRecord");
+  window.scrollTo(0,0);
+}
+$("tabRecord").addEventListener("click", function(){ show("viewRecord"); });
+$("tabLog").addEventListener("click", function(){ show("viewLog"); });
+$("backBtn").addEventListener("click", function(){ openSessionId=null; show("viewLog"); renderLog(); });
+
+function sessionRow(s, q){
+  var spk = speakersOf(s).map(function(i){ return '<span class="chip">'+esc(speakerName(s,i))+"</span>"; }).join(" ");
+  return '<button class="sessionRow" data-open="'+esc(s.id)+'">'
+    + '<span class="top"><span class="when">'+esc(clockOf(s.startedAt))+" – "+(s.endedAt? esc(clockOf(s.endedAt)) : "…")+'</span>'+statusChip(s)+'</span>'
+    + '<span class="meta">'+esc(fmtDur(s.durationSec))+" · "+wordCount(s)+" words</span> "
+    + spk
+    + '<span class="preview">'+esc(snippet(s,q))+"</span>"
+    + "</button>";
+}
+function bindRows(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-open]"), function(el){
+    el.addEventListener("click", function(){ openSession(el.getAttribute("data-open")); });
+  });
+}
+function renderToday(){
+  var today = sessions.filter(function(s){ return dayKey(s.startedAt)===dayKey(new Date().toISOString()); });
+  var html = '<div class="card"><h2>Today</h2>';
+  if (!today.length) html += '<p class="note">No sessions yet today. Tap Start Recording and let it run.</p>';
+  html += "</div>";
+  $("todayList").innerHTML = html + today.map(function(s){ return sessionRow(s,""); }).join("");
+  bindRows($("todayList"));
+}
+function renderLog(){
+  var q = searchQuery.trim();
+  var list = sessions.filter(function(s){ return sessionMatches(s,q); });
+  if (!list.length){ $("logList").innerHTML = '<div class="card"><p class="note">'+(q? "Nothing matches that search." : "No sessions yet.")+"</p></div>"; return; }
+  var html = "", lastDay = "";
+  list.forEach(function(s){
+    var dk = dayKey(s.startedAt);
+    if (dk!==lastDay){ html += '<div class="dayHead">'+esc(dayLabel(s.startedAt))+"</div>"; lastDay = dk; }
+    html += sessionRow(s,q);
+  });
+  $("logList").innerHTML = html;
+  bindRows($("logList"));
+}
+function renderAll(){ renderToday(); renderLog(); if (openSessionId) renderSession(); }
+
+function openSession(id){ openSessionId = id; show("viewSession"); renderSession(); }
+function renderSession(){
+  var s = sessions.filter(function(x){ return x.id===openSessionId; })[0];
+  if (!s){ $("sessionDetail").innerHTML = '<div class="card"><p class="note">Session not found.</p></div>'; return; }
+  var html = '<div class="card"><h2>'+esc(dayLabel(s.startedAt))+" · "+esc(clockOf(s.startedAt))+"</h2>"
+    + '<div>'+statusChip(s)+' <span class="chip grey">'+esc(fmtDur(s.durationSec))+'</span> <span class="chip grey">'+wordCount(s)+' words</span></div>';
+  if (s.status==="failed" && s.statusNote) html += '<div class="err" style="margin-top:10px">'+esc(s.statusNote)+"</div>";
+  // Speaker management
+  var spks = speakersOf(s);
+  if (spks.length){
+    html += '<div style="margin-top:10px"><div class="note" style="margin-bottom:4px">Speakers (automatic voice groupings; rename them, or merge one that got split):</div>';
+    spks.forEach(function(i){
+      html += '<div class="spkRow"><span class="chip">'+esc(speakerName(s,i))+'</span>'
+        + '<span class="grow"><input type="text" data-rename="'+i+'" value="'+esc(speakerName(s,i))+'"></span>'
+        + '<button class="btn small" data-save-rename="'+i+'">Save name</button>';
+      if (spks.length>1){
+        html += '<select data-merge-src="'+i+'">' + spks.filter(function(j){ return j!==i; }).map(function(j){ return '<option value="'+j+'">Merge into '+esc(speakerName(s,j))+"</option>"; }).join("") + "</select>"
+          + '<button class="btn small" data-merge-btn="'+i+'">Merge</button>';
+      }
+      html += "</div>";
+    });
+    html += "</div>";
+  }
+  html += '<div class="rowBtns">'
+    + '<button class="btn primary" id="shareBtn" '+(s.status==="ready"?"":"disabled")+">Share transcript</button>"
+    + '<button class="btn danger" id="delBtn">Delete session</button></div>'
+    + '<p class="note">Share is the only way a transcript leaves this phone, and it only happens when you tap it.</p>'
+    + "</div>";
+  // Turns
+  html += '<div class="card"><h2>Transcript</h2>';
+  var turns = turnsOf(s);
+  if (!turns.length) html += '<p class="note">'+(s.status==="transcribing" ? "Building the transcript from the recording…" : "No speech in this session.")+"</p>";
+  turns.forEach(function(t){
+    html += '<div class="turn"><div class="who"><span class="chip">'+esc(speakerName(s,t.speaker))+'</span><span class="time">'+esc(clockOf(s.startedAt, t.start))+'</span></div><div class="text">'+esc(t.text)+"</div></div>";
+  });
+  html += "</div>";
+  $("sessionDetail").innerHTML = html;
+
+  var shareBtn = $("shareBtn"), delBtn = $("delBtn");
+  if (shareBtn) shareBtn.addEventListener("click", function(){ shareSession(s.id); });
+  if (delBtn) delBtn.addEventListener("click", function(){
+    if (window.confirm("Delete this session and its recording? This cannot be undone.")) deleteSession(s.id);
+  });
+  Array.prototype.forEach.call($("sessionDetail").querySelectorAll("[data-save-rename]"), function(btn){
+    btn.addEventListener("click", function(){
+      var idx = btn.getAttribute("data-save-rename");
+      var input = $("sessionDetail").querySelector('[data-rename="'+idx+'"]');
+      var name = input.value.trim();
+      if (name) renameSpeaker(s.id, parseInt(idx,10), name);
+    });
+  });
+  Array.prototype.forEach.call($("sessionDetail").querySelectorAll("[data-merge-btn]"), function(btn){
+    btn.addEventListener("click", function(){
+      var from = parseInt(btn.getAttribute("data-merge-btn"),10);
+      var sel = $("sessionDetail").querySelector('[data-merge-src="'+from+'"]');
+      var to = parseInt(sel.value,10);
+      mergeSpeaker(s.id, from, to);
+    });
+  });
+}
+
+// ---------- Native actions ----------
+function refreshSessions(){
+  if (DEMO){ sessions = DEMO_SESSIONS.slice(); renderAll(); return; }
+  DT.listSessions().then(function(r){ sessions = r.sessions || []; renderAll(); }).catch(function(){});
+  DT.getStorageInfo().then(function(r){
+    var mb = (r.bytes||0)/1048576;
+    $("storagePill").textContent = "· " + (mb>=1024? (mb/1024).toFixed(1)+" GB" : mb.toFixed(0)+" MB") + " on phone";
+  }).catch(function(){});
+  DT.getState().then(function(st){ setRecordingUI(!!st.recording, st.sessionId||""); }).catch(function(){});
+}
+function setRecordingUI(isRec, sessionId){
+  recording = isRec;
+  if (sessionId) currentSessionId = sessionId;
+  var btn = $("recBtn");
+  btn.textContent = isRec? "■ Stop Recording" : "● Start Recording";
+  btn.classList.toggle("recording", isRec);
+  $("stateChip").textContent = isRec? "Recording" : "Idle";
+  $("liveCard").style.display = isRec? "block" : "none";
+  if (!isRec){ $("meter").style.width = "0%"; $("silenceNote").textContent = ""; liveText = ""; $("liveText").textContent = ""; }
+}
+$("recBtn").addEventListener("click", function(){
+  if (DEMO){ window.alert("Preview mode. Recording works in the app on your iPhone."); return; }
+  if (!recording){
+    DT.requestPermissions().then(function(st){
+      if (st.microphone!=="granted" || st.speech!=="granted"){
+        showPermError(st); return;
+      }
+      $("permBanner").style.display = "none";
+      DT.startRecording().then(function(r){
+        if (r && r.session) { currentSessionId = r.session.id; }
+        setRecordingUI(true, currentSessionId);
+        refreshSessions();
+      }).catch(function(e){ window.alert("Could not start: " + (e && e.message? e.message : e)); });
+    });
+  } else {
+    DT.stopRecording().then(function(){ setRecordingUI(false, ""); refreshSessions(); }).catch(function(){});
+  }
+});
+function showPermError(st){
+  var b = $("permBanner");
+  b.style.display = "block";
+  b.textContent = "Day Transcript needs microphone and speech recognition permission to work. Both are used only on this phone. Open Settings > Day Transcript and turn on Microphone and Speech Recognition, then try again. (Mic: "+st.microphone+", Speech: "+st.speech+")";
+}
+function renameSpeaker(id, idx, name){
+  if (DEMO){ var s=sessions.filter(function(x){return x.id===id;})[0]; if(s){ s.speakerNames[String(idx)]=name; renderAll(); } return; }
+  DT.renameSpeaker({sessionId:id, speaker:idx, name:name}).then(refreshSessions).catch(function(){});
+}
+function mergeSpeaker(id, from, to){
+  if (DEMO){ var s=sessions.filter(function(x){return x.id===id;})[0]; if(s){ s.segments.forEach(function(g){ if(g.speaker===from) g.speaker=to; }); delete s.speakerNames[String(from)]; renderAll(); } return; }
+  DT.mergeSpeaker({sessionId:id, from:from, to:to}).then(refreshSessions).catch(function(){});
+}
+function deleteSession(id){
+  if (DEMO){ sessions = sessions.filter(function(x){ return x.id!==id; }); openSessionId=null; show("viewLog"); renderAll(); return; }
+  DT.deleteSession({sessionId:id}).then(function(){ openSessionId=null; show("viewLog"); refreshSessions(); }).catch(function(){});
+}
+function shareSession(id){
+  if (DEMO){ window.alert("Preview mode. On your iPhone this opens the share sheet with the transcript as a text file."); return; }
+  DT.shareSession({sessionId:id}).catch(function(e){ window.alert("Share failed: " + (e && e.message? e.message : e)); });
+}
+$("searchBox").addEventListener("input", function(e){ searchQuery = e.target.value; renderLog(); });
+
+// ---------- Native events ----------
+if (!DEMO){
+  DT.addListener("level", function(d){
+    if (!recording) setRecordingUI(true, d.sessionId||"");
+    if (d.sessionId) currentSessionId = d.sessionId;
+    $("elapsedChip").textContent = fmtElapsed(d.elapsedSeconds||0);
+    var pct = Math.max(0, Math.min(100, ((d.db||-60)+60)/60*100));
+    $("meter").style.width = pct + "%";
+    $("meter").style.background = (d.db||-60) >= -45 ? "var(--green)" : "var(--amber)";
+    var sil = Math.floor(d.silenceSeconds||0);
+    $("silenceNote").textContent = sil>=10? ("Quiet for "+fmtElapsed(sil)+" — session splits at 2:00 of quiet") : "";
+  });
+  DT.addListener("liveTranscript", function(d){
+    liveText = d.text||"";
+    $("liveText").textContent = liveText.slice(-600);
+  });
+  DT.addListener("sessionEnded", function(){ refreshSessions(); });
+  DT.addListener("transcriptionUpdate", function(){ refreshSessions(); });
+  DT.addListener("interrupted", function(){
+    setRecordingUI(false, "");
+    window.alert("Recording stopped because a call or Siri took the microphone. The session so far is saved and transcribing. Tap Start Recording when you are ready again.");
+    refreshSessions();
+  });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshSessions(); });
+}
+
+// ---------- Boot ----------
+if (DEMO) $("demoBanner").style.display = "block";
+refreshSessions();
+})();
+</script>
+</body>
+</html>
