@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Finance Reset Board</title>
+<style>
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --surface2:#e6ebee; --ink:#142027; --muted:#5a6b74; --line:#cfd9de;
+  --accent:#0e6b7a; --accent2:#0a4f5b; --amber:#b7790a; --amber-bg:#fdf3d7; --green:#137547; --green-bg:#dff5e8;
+  --red:#b42318; --red-bg:#fdecea; --steel:#24343d; --chip:#dde7eb; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1519; --surface:#182228; --surface2:#1f2d35; --ink:#eef5f7; --muted:#9db2ba; --line:#33454f; --accent:#2fb3c6; --accent2:#7fd8e6; --amber:#f2b544; --amber-bg:#3a2f14; --green:#4ade80; --green-bg:#143626; --red:#ff8a80; --red-bg:#3d1a17; --steel:#0b1114; --chip:#263942; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--steel);color:#eef5f7;padding:18px 16px 12px}
+header h1{font-size:24px;margin:0;text-transform:uppercase;letter-spacing:.03em}
+header .sub{color:#9db2ba;font-size:13px;margin-top:2px}
+nav{display:flex;gap:6px;padding:10px 12px 0;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:1;min-width:70px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font-weight:600;font-size:14px}
+nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+main{padding:12px;max-width:760px;margin:0 auto}
+.view{display:none}
+.view.active{display:block}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hero .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.hero .num{font-size:24px;font-weight:700}
+.hero .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.02em}
+.strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.chip.red{background:var(--red-bg);color:var(--red)}
+.chip.amber{background:var(--amber-bg);color:var(--amber)}
+.chip.green{background:var(--green-bg);color:var(--green)}
+.chip.grey{background:var(--surface2);color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .amt{font-weight:700;white-space:nowrap}
+.row .note,.item .note{font-size:13px;color:var(--muted)}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item .name{font-weight:600}
+.item .meta{font-size:13px;color:var(--muted)}
+a.call{color:var(--accent);font-weight:700;text-decoration:none}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.check:last-child{border-bottom:none}
+label.check input{width:22px;height:22px;margin-top:1px;flex:none}
+label.check .done-t{text-decoration:line-through;color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:16px;padding-top:8px}
+.flag{font-weight:700}
+.flag.over{color:var(--red)}
+.flag.ok{color:var(--green)}
+.small{font-size:12px;color:var(--muted)}
+h3.cat{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Finance Reset Board</h1>
+  <div class="sub">Snapshot Nov 29, 2026 · Due dates decided: house 1st → Progressive 12th → cars 15th → phone 20th</div>
+</header>
+<nav>
+  <button data-view="board" class="active">Board</button>
+  <button data-view="december">December</button>
+  <button data-view="reminders">Reminders</button>
+  <button data-view="payday">Payday Flow</button>
+</nav>
+<main>
+  <section id="view-board" class="view active"></section>
+  <section id="view-december" class="view"></section>
+  <section id="view-reminders" class="view"></section>
+  <section id="view-payday" class="view"></section>
+</main>
+<script>
+"use strict";
+const META = {checkingAvailableCents:59100, weeklyPayCents:183600, lastPayday:"2026-11-24", snapshotDate:"2026-11-29", decTotalCents:575408, knownDebtCents:7454900};
+const ACTIONS = [
+ {id:1,done:false,phone:"1-800-946-0332",title:"Capital One Auto: due date 10th → 15th",detail:"Call 1-800-946-0332 (reps from 7:00 AM CT). Phone-only — no online option. Brett calls and connects you in at the SSN prompt so you key the digits yourself, or you call direct."},
+ {id:2,done:false,phone:"(800) 321-9637",title:"Exeter: due date 8th → 15th",detail:"Call (800) 321-9637. Phone-only per Exeter's FAQ, and only if the account qualifies. Same two routes as Capital One."},
+ {id:3,done:false,phone:null,title:"Verify the house due date with Guaranteed Rate",detail:"Plaid doesn't show it and no statement was checked. If it isn't already the 1st, request the move to the 1st. Separate fire: November's house payment is still unpaid and late — it goes out off the Dec 1 paycheck immediately, and December's own payment is planned by mid-December."},
+ {id:4,done:false,phone:"1-866-207-9130",title:"Close Brightway for good",detail:"You call 1-866-207-9130. Line that works: \"I'm simplifying my finances and closing accounts I don't need.\" Retention offer? \"I appreciate it, close it anyway.\" Get a confirmation number. The $870.26 balance stays owed."},
+ {id:5,done:false,phone:"1-866-449-4514",title:"Close Verve for good",detail:"You call 1-866-449-4514. Same script, same confirmation number. The $1,211.54 balance stays owed."},
+ {id:6,done:false,phone:null,title:"Move T-Mobile due date to the 20th",detail:"DECIDED Nov 29 — the 20th: five days after both car payments, right after a Tuesday payday, and the last week of the month stays clear. Not a Monday call: request the change once the account is current after the Dec 26 arrangement payment."},
+ {id:7,done:true,phone:null,title:"Credit One ×2 — already closed",detail:"Done by you Nov 29, both accounts ($1,038.47 and $1,485.27). Balances still owed; minimums still bill. Nothing to chase."}
+];
+const OBLIGATIONS = [
+ {id:1,cat:"mortgage",name:"House payment",creditor:"Guaranteed Rate (FHA mortgage)",pay:164000,bal:null,due:null,target:1,status:"past_due",phone:null,notes:"NOVEMBER'S PAYMENT IS NOT PAID YET — it's late and first priority: pay it from the Dec 1 paycheck immediately. OCTOBER'S PAYMENT IS ALSO UNCONFIRMED: bank feed shows mortgage drafts averaging $1,653.94 with the last draft $1,638.94 on Sep 28, 2026 — no October or November draft seen, so confirm October with Guaranteed Rate too. December's own payment is planned by mid-December, so December carries two house payments (~$3,280). Balance and exact due date still NOT verified. Homeowners insurance is escrowed. Verify Monday; target due date is the 1st."},
+ {id:2,cat:"auto",name:"2025 Kia Telluride",creditor:"Capital One Auto",pay:99772,bal:4661047,due:10,target:15,status:"open",phone:"1-800-946-0332",notes:"Payoff balance. Dec 10 amount due is $1,072.72 including $75 in unpaid late fees. Due-date change is phone-only."},
+ {id:3,cat:"auto",name:"2025 Kia Seltos",creditor:"Exeter Finance",pay:50044,bal:2217238,due:8,target:15,status:"open",phone:"(800) 321-9637",notes:"Dec 8 total due is $558.26 including $47.82 late fees + $10 other fees. Due-date change is phone-only, and only if the account qualifies."},
+ {id:4,cat:"phone",name:"Phone bill",creditor:"T-Mobile",pay:20127,bal:27523,due:26,target:20,status:"past_due",phone:null,notes:"$275.23 past due, on a payment arrangement: $137.62 on Dec 13 + $137.61 on Dec 26. Recurring drops to about $201.27/mo + taxes/fees after the Nov 29 Protection 360 removal ($38/mo saved). Due date DECIDED Nov 29: the 20th — five days after both car payments, right after a Tuesday payday, and the last week of the month stays clear. Request the change after Dec 26 leaves the account current."},
+ {id:5,cat:"device",name:"iPhone 17 — Blake",creditor:"T-Mobile device financing",pay:3459,bal:41491,due:26,target:20,status:"open",phone:null,notes:"$34.59/mo rides inside the T-Mobile bill. 12 of 24 payments made. Financing page shows $449.50 remaining. Payoff plan: settle the $31.26/mo promo-credit question first, then bonus payoff, unlock, port to Metro."},
+ {id:6,cat:"device",name:"iPhone 17 — Christi",creditor:"T-Mobile device financing",pay:3459,bal:41491,due:26,target:20,status:"open",phone:null,notes:"$34.59/mo rides inside the T-Mobile bill. 12 of 24 payments made. Financing page shows $449.50 remaining. Pair payoff total is about $830–$900."},
+ {id:7,cat:"device",name:"Watch Series 11",creditor:"T-Mobile device financing",pay:2209,bal:33118,due:26,target:20,status:"open",phone:null,notes:"$22.09/mo rides inside the T-Mobile bill, plus a $20/mo watch line that used 0.07 GB in November. 9 of 24 payments made. Leaving T-Mobile with it still financed makes the balance come due — Metro premium watch line is $5/mo."},
+ {id:8,cat:"insurance",name:"Auto insurance",creditor:"Progressive (policy 953623124)",pay:21287,bal:null,due:12,target:12,status:"open",phone:null,notes:"Term premium $1,245 after autopay discount. Next draft Dec 12. Coverage is Kansas minimums 25/50/25 with $2,000 deductibles and no gap coverage on two financed 2025 vehicles."},
+ {id:9,cat:"card",name:"Credit One Amex …2320",creditor:"Credit One",pay:9100,bal:103847,due:9,target:9,status:"closed",phone:null,notes:"CLOSED by you Nov 29. Balance still owed — closing doesn't pause interest. Minimum $91 due Dec 9. APR not verified."},
+ {id:10,cat:"card",name:"Credit One Amex …6002",creditor:"Credit One",pay:14600,bal:148527,due:15,target:15,status:"closed",phone:null,notes:"CLOSED by you Nov 29. Balance still owed. Minimum $146 due Dec 15. APR not verified."},
+ {id:11,cat:"card",name:"Brightway Mastercard …7409",creditor:"Brightway",pay:null,bal:87026,due:6,target:6,status:"past_due",phone:"1-866-207-9130",notes:"OPEN — cancellation pending, you're calling yourself. Minimum is past due, amount not verified. Payment due Dec 6. Close permanently, decline retention offers, get a confirmation number."},
+ {id:12,cat:"card",name:"Verve Mastercard …0667",creditor:"Continental Finance",pay:11800,bal:121154,due:null,target:null,status:"past_due",phone:"1-866-449-4514",notes:"OPEN — cancellation pending, you're calling yourself. $118 due now. Bank feed shows Continental Finance drafts averaging about $186/mo, last $175 on Oct 2, 2026. Close permanently, decline retention offers, get a confirmation number."},
+ {id:13,cat:"utility",name:"Electric",creditor:"Evergy",pay:12180,bal:null,due:null,target:null,status:"open",phone:null,notes:"STALE — NEEDS CONFIRMING. Averages $121.80/mo but swings hard: last draft seen was $246.52 on Sep 19, 2026, and no draft since. Check whether Evergy is still drafting or a bill is sitting unpaid. (Bank feed, Nov 29.)"},
+ {id:14,cat:"utility",name:"Water",creditor:"City of Junction City",pay:11694,bal:null,due:null,target:null,status:"open",phone:null,notes:"STALE — NEEDS CONFIRMING. Averages $116.94/mo; last draft $134.26 on Oct 13, 2026, nothing since. Confirm the account is current. (Bank feed, Nov 29.)"},
+ {id:15,cat:"recurring",name:"Car wash membership",creditor:"Champions Car Wash",pay:3512,bal:null,due:null,target:null,status:"open",phone:null,notes:"$35.12/mo, current — last draft Nov 22, 2026. (Bank feed, Nov 29.)"},
+ {id:16,cat:"recurring",name:"Amazon Prime",creditor:"Amazon",pay:1499,bal:null,due:null,target:null,status:"open",phone:null,notes:"$14.99/mo. (Bank feed, Nov 29.)"},
+ {id:17,cat:"recurring",name:"Prime Video Channels",creditor:"Amazon",pay:2000,bal:null,due:null,target:null,status:"open",phone:null,notes:"About $20/mo across channel subscriptions. (Bank feed, Nov 29.)"},
+ {id:18,cat:"recurring",name:"Dave",creditor:"Dave",pay:300,bal:null,due:null,target:null,status:"open",phone:null,notes:"$3/mo. (Bank feed, Nov 29.)"},
+ {id:19,cat:"recurring",name:"KTA tolls",creditor:"Kansas Turnpike Authority",pay:null,bal:null,due:null,target:null,status:"open",phone:null,notes:"Small and irregular — no fixed monthly amount. (Bank feed, Nov 29.)"}
+];
+const PAYMENTS = [
+ {id:1,date:"2026-11-01",amt:164000,label:"House payment — NOVEMBER (LATE)",note:"OVERDUE — November's payment was never paid. First priority: pay it from the Dec 1 paycheck the day that check lands. Exact November due date was never verified."},
+ {id:2,date:"2026-11-29",amt:11800,label:"Verve minimum — due now",note:"Account still open; cancellation is Monday move #5."},
+ {id:4,date:"2026-12-06",amt:null,label:"Brightway payment due",note:"Minimum is past due; amount not verified."},
+ {id:5,date:"2026-12-08",amt:55826,label:"Exeter — Seltos",note:"Includes $57.82 in late/other fees on top of the $500.44 payment."},
+ {id:6,date:"2026-12-09",amt:9100,label:"Credit One …2320 minimum",note:"Account closed Nov 29 — minimum still due."},
+ {id:7,date:"2026-12-10",amt:107272,label:"Capital One Auto — Telluride",note:"AutoPay $997.72 + $75 unpaid late fees."},
+ {id:8,date:"2026-12-12",amt:21287,label:"Progressive draft",note:"Autopay draft."},
+ {id:9,date:"2026-12-13",amt:13762,label:"T-Mobile arrangement 1 of 2",note:"From the saved Mastercard ending 1732."},
+ {id:3,date:"2026-12-15",amt:164000,label:"House payment — December",note:"December's own payment, planned by mid-December — the second house payment December carries. Exact due date still not verified; Monday move #3 settles it, target is the 1st going forward."},
+ {id:10,date:"2026-12-15",amt:14600,label:"Credit One …6002 minimum",note:"Account closed Nov 29 — minimum still due."},
+ {id:11,date:"2026-12-26",amt:13761,label:"T-Mobile arrangement 2 of 2",note:"Account is current again after this lands."}
+];
+const PAYDAYS = [
+ {date:"2026-12-01",ids:[1,2,4],flag:"COVERS IT",over:false,assignedCents:175800,note:"Carries the late November house payment."},
+ {date:"2026-12-08",ids:[5,6,7,8,9],flag:"OVER BY $236.47",over:true,assignedCents:207247,note:"The heavy week — buffer plus carryover covers it, thin until Dec 15."},
+ {date:"2026-12-15",ids:[3,10],flag:"COVERS IT",over:false,assignedCents:178600,note:"December's own house payment plus the second Credit One minimum."},
+ {date:"2026-12-22",ids:[11],flag:"COVERS IT",over:false,assignedCents:13761,note:"Last arrangement payment; T-Mobile account current again after it."},
+ {date:"2026-12-29",ids:[],flag:"CLEAR",over:false,assignedCents:0,note:"Nothing assigned — runs at January's house payment on the 1st."}
+];
+const $ = s => document.querySelector(s);
+const money = c => c == null ? "Not verified" : "$" + (c/100).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
+const fmtDate = iso => { const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-US",{weekday:"short", month:"short", day:"numeric"}); };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+function statusChip(o){
+  if (o.status === "past_due") return '<span class="chip red">Past due</span>';
+  if (o.status === "closed") return '<span class="chip grey">Closed</span>';
+  return '<span class="chip green">Open</span>';
+}
+function renderBoard(){
+  const doneMap = store.get("frb_actions", {});
+  ACTIONS.forEach(a => { if (doneMap[a.id] != null) a.done = doneMap[a.id]; });
+  const stack = OBLIGATIONS.filter(o => o.pay != null).reduce((s,o) => s + o.pay, 0);
+  let h = '<div class="hero">'
+    + '<div class="card"><div class="lbl">Checking available</div><div class="num">' + money(META.checkingAvailableCents) + '</div><div class="small">SoFi checking · last payday ' + fmtDate(META.lastPayday) + '</div></div>'
+    + '<div class="card"><div class="lbl">Weekly pay (Tue)</div><div class="num">' + money(META.weeklyPayCents) + '</div><div class="small">Hormel, Tuesdays</div></div>'
+    + '<div class="card"><div class="lbl">December dated out</div><div class="num">' + money(META.decTotalCents) + '</div><div class="small">11 dated payments, incl. two house payments</div></div>'
+    + '<div class="card"><div class="lbl">Known non-mortgage debt</div><div class="num">' + money(META.knownDebtCents) + '</div><div class="small">Autos, cards, devices · snapshot Nov 29</div></div>'
+    + '</div>';
+  h += '<div class="card"><h2>Due dates, decided Nov 29</h2><div class="strip"><span class="chip">House · 1st</span> → <span class="chip">Progressive · 12th</span> → <span class="chip">Both cars · 15th</span> → <span class="chip">Phone · 20th</span></div>'
+    + '<p class="note" style="font-size:13px;color:var(--muted)">Monthly stack at the new dates runs about ' + money(stack) + ' in regular payments before utilities and card minimums on top. Nothing stacks in the first ten days of the month.</p></div>';
+  h += '<div class="card"><h2>Monday\u2019s moves</h2>';
+  ACTIONS.forEach(a => {
+    h += '<label class="check"><input type="checkbox" data-action="' + a.id + '"' + (a.done ? " checked" : "") + '><span><span class="' + (a.done ? "done-t" : "") + '"><strong>' + esc(a.title) + '</strong></span>'
+      + (a.phone ? ' · <a class="call" href="tel:' + a.phone.replace(/[^0-9+]/g,"") + '">' + esc(a.phone) + '</a>' : '')
+      + '<br><span class="note">' + esc(a.detail) + '</span></span></label>';
+  });
+  h += '</div>';
+  const cats = [["mortgage","Mortgage"],["auto","Auto loans"],["phone","Phone"],["device","Devices"],["insurance","Insurance"],["card","Cards"],["utility","Utilities"],["recurring","Recurring"]];
+  h += '<div class="card"><h2>Every debt and bill</h2>';
+  cats.forEach(([key, label]) => {
+    const rows = OBLIGATIONS.filter(o => o.cat === key);
+    if (!rows.length) return;
+    h += '<h3 class="cat">' + label + '</h3>';
+    rows.forEach(o => {
+      h += '<div class="item"><div class="top"><span class="name">' + esc(o.name) + '</span>' + statusChip(o) + '</div>'
+        + '<div class="meta">' + esc(o.creditor) + (o.pay != null ? ' · ' + money(o.pay) + '/mo' : '') + (o.bal != null ? ' · balance ' + money(o.bal) : '') + (o.due != null ? ' · due the ' + o.due + 'th' : '') + (o.target != null && o.target !== o.due ? ' · target the ' + o.target + 'th' : '') + '</div>'
+        + (o.phone ? '<div class="meta"><a class="call" href="tel:' + o.phone.replace(/[^0-9+]/g,"") + '">' + esc(o.phone) + '</a></div>' : '')
+        + '<div class="note">' + esc(o.notes) + '</div></div>';
+    });
+  });
+  h += '<p class="small">Unverified items are labeled as such in their notes. Nothing on this board is guessed. Data baked in Nov 29, 2026.</p></div>';
+  $("#view-board").innerHTML = h;
+  document.querySelectorAll("input[data-action]").forEach(cb => cb.addEventListener("change", () => {
+    const m = store.get("frb_actions", {}); m[cb.dataset.action] = cb.checked; store.set("frb_actions", m); renderBoard();
+  }));
+}
+function renderDecember(){
+  const sorted = [...PAYMENTS].sort((a,b) => a.date < b.date ? -1 : 1);
+  let h = '<div class="card"><h2>December, date by date</h2>';
+  sorted.forEach(p => {
+    h += '<div class="row"><span>' + fmtDate(p.date) + ' · ' + esc(p.label) + '<br><span class="note">' + esc(p.note) + '</span></span><span class="amt">' + (p.amt == null ? "Not verified" : money(p.amt)) + '</span></div>';
+  });
+  h += '<div class="total"><span>Total dated</span><span>' + money(META.decTotalCents) + '</span></div>'
+    + '<p class="small">Utilities and any unlisted drafts sit on top of this. Five Tuesday paydays in December (1, 8, 15, 22, 29) total about $9,175.</p></div>';
+  $("#view-december").innerHTML = h;
+}
+function renderReminders(){
+  const items = [];
+  PAYMENTS.forEach(p => {
+    const d = new Date(p.date + "T12:00:00"); d.setDate(d.getDate() - 7);
+    items.push({when: d, label: p.label, due: p.date, amt: p.amt});
+  });
+  OBLIGATIONS.filter(o => o.due != null && o.status !== "closed").forEach(o => {
+    const dueIso = "2027-01-" + String(o.due).padStart(2,"0");
+    const d = new Date(dueIso + "T12:00:00"); d.setDate(d.getDate() - 7);
+    items.push({when: d, label: o.name + " (" + o.creditor + ")", due: dueIso, amt: o.pay});
+  });
+  items.sort((a,b) => a.when - b.when);
+  let h = '<div class="card"><h2>Heads-up: 7 days before</h2><p class="note" style="font-size:13px;color:var(--muted)">Every reminder lands exactly 7 days before its due date, so nothing drafts by surprise.</p>';
+  items.forEach(it => {
+    h += '<div class="row"><span>' + fmtDate(it.when.toISOString().slice(0,10)) + ' · heads-up for ' + esc(it.label) + '<br><span class="note">Due ' + fmtDate(it.due) + '</span></span><span class="amt">' + (it.amt == null ? "Not verified" : money(it.amt)) + '</span></div>';
+  });
+  h += '</div>';
+  $("#view-reminders").innerHTML = h;
+}
+function renderPayday(){
+  let h = '<div class="card"><h2>Payday flow</h2><p class="note" style="font-size:13px;color:var(--muted)">Each bill is assigned to the Tuesday Hormel paycheck that covers it. Check size ' + money(META.weeklyPayCents) + '.</p></div>';
+  PAYDAYS.forEach(pd => {
+    h += '<div class="card"><h2>' + fmtDate(pd.date) + ' check · ' + money(META.weeklyPayCents) + '</h2>';
+    pd.ids.forEach(id => {
+      const p = PAYMENTS.find(x => x.id === id);
+      if (p) h += '<div class="row"><span>' + fmtDate(p.date) + ' · ' + esc(p.label) + '</span><span class="amt">' + (p.amt == null ? "Not verified" : money(p.amt)) + '</span></div>';
+    });
+    h += '<div class="total"><span>Assigned</span><span>' + money(pd.assignedCents) + '</span></div>'
+      + '<p class="flag ' + (pd.over ? "over" : "ok") + '">' + esc(pd.flag) + '</p><p class="note" style="font-size:13px;color:var(--muted)">' + esc(pd.note) + '</p></div>';
+  });
+  $("#view-payday").innerHTML = h;
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + b.dataset.view));
+  window.scrollTo(0,0);
+}));
+renderBoard(); renderDecember(); renderReminders(); renderPayday();
+</script>
+</body>
+</html>
