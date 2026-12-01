@@ -121,10 +121,21 @@ mark{background:var(--amber-bg);color:inherit;padding:0 2px;border-radius:3px}
 "use strict";
 
 // ---------- Native bridge (or demo mode in a plain browser) ----------
-var Cap = window.Capacitor;
+// Detection is re-runnable on purpose: builds 2 and 3 came up stuck in
+// Preview mode on a real iPhone because this check latched DEMO from a
+// single look at window.Capacitor at parse time. startApp() below now
+// re-runs detectNative() for up to ~0.5s before DEMO is allowed to latch.
+var Cap = null;
 var DT = null;
-try { if (Cap && Cap.registerPlugin) DT = Cap.registerPlugin("DayTranscript"); } catch (e) { DT = null; }
-var DEMO = !DT || !Cap.isNativePlatform || !Cap.isNativePlatform();
+var DEMO = true;
+function detectNative(){
+  Cap = window.Capacitor || null;
+  DT = null;
+  try { if (Cap && Cap.registerPlugin) DT = Cap.registerPlugin("DayTranscript"); } catch (e) { DT = null; }
+  DEMO = !DT || !Cap.isNativePlatform || !Cap.isNativePlatform();
+  return !DEMO;
+}
+detectNative();
 
 var DEMO_SESSIONS = [
   { id:"demo1", startedAt:new Date(Date.now()-1000*60*60*3).toISOString(), endedAt:new Date(Date.now()-1000*60*60*2-1000*60*22).toISOString(), durationSec:2280, audioFile:"demo1.m4a", status:"ready",
@@ -355,7 +366,8 @@ function shareSession(id){
 }
 $("searchBox").addEventListener("input", function(e){ searchQuery = e.target.value; renderLog(); });
 
-// ---------- Native events ----------
+// ---------- Native events + boot (deferred until detection settles) ----------
+function startApp(){
 if (!DEMO){
   DT.addListener("level", function(d){
     if (!recording) setRecordingUI(true, d.sessionId||"");
@@ -381,9 +393,19 @@ if (!DEMO){
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshSessions(); });
 }
 
-// ---------- Boot ----------
 if (DEMO) $("demoBanner").style.display = "block";
 refreshSessions();
+}
+
+// Give the native bridge a brief window to appear before DEMO latches.
+// In a plain browser nothing ever appears and demo mode starts after
+// ~0.5s, exactly as before.
+var bridgeWaitTries = 0;
+(function bootWhenReady(){
+  if (detectNative() || bridgeWaitTries >= 5) { startApp(); return; }
+  bridgeWaitTries++;
+  setTimeout(bootWhenReady, 100);
+})();
 })();
 </script>
 </body>
