@@ -94,10 +94,16 @@ JS talks to it via `Capacitor.registerPlugin('DayTranscript')`.
 
 Codemagic workflow `day-transcript` in `../codemagic.yaml` mirrors
 `finance-reset-board` (npm ci, cap sync, pod install, shared signing,
-build-ipa). NOT yet triggered, and there is no App Store Connect app
-record for this bundle ID yet: creating the record, a provisioning
-profile for `com.theammoniafiles.daytranscript`, and the first build
-are Blake-gated steps, same as the Finance Reset Board pass.
+build-ipa). Build 4 (1.0 build 4) is in TestFlight and VALID.
+Build 5 fixes the real root cause of the Preview-mode failure on
+builds 2-4: the web layer called `Cap.registerPlugin`, which lives in
+`@capacitor/core`'s `capacitor.js`, but that file was never loaded
+into `www/` — the native side only injects `native-bridge.js`, which
+has no `registerPlugin`. Build 5 bundles `www/capacitor.js` (copied
+from `@capacitor/core/dist`) with a script tag before the app script,
+plus a `Cap.Plugins.DayTranscript` fallback in `detectNative()` and a
+one-line bridge diagnostic in the Preview banner if detection still
+fails. Build number 5.
 `ITSAppUsesNonExemptEncryption=false` is set in Info.plist.
 
 Local prep verified Nov 29, 2026: `npm install` clean, `npx cap sync

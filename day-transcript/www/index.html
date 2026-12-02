@@ -116,23 +116,37 @@ mark{background:var(--amber-bg);color:inherit;padding:0 2px;border-radius:3px}
     <div id="sessionDetail" style="margin-top:12px"></div>
   </section>
 </main>
+<script src="capacitor.js"></script>
 <script>
 (function(){
 "use strict";
 
 // ---------- Native bridge (or demo mode in a plain browser) ----------
-// Detection is re-runnable on purpose: builds 2 and 3 came up stuck in
-// Preview mode on a real iPhone because this check latched DEMO from a
-// single look at window.Capacitor at parse time. startApp() below now
-// re-runs detectNative() for up to ~0.5s before DEMO is allowed to latch.
+// Build 5 root cause: the native side only injects native-bridge.js,
+// which defines window.Capacitor WITHOUT registerPlugin. registerPlugin
+// lives in @capacitor/core's capacitor.js, loaded by the script tag
+// above this one. Builds 2-4 never loaded it, so detectNative() always
+// saw DT null and latched DEMO on a real iPhone, even though the native
+// bridge itself was fine. The fallback below uses the injected
+// Cap.Plugins.DayTranscript directly if registerPlugin is ever missing
+// again. startApp() re-runs detectNative() for up to ~0.5s before DEMO
+// is allowed to latch.
 var Cap = null;
 var DT = null;
 var DEMO = true;
+var diagText = "";
 function detectNative(){
   Cap = window.Capacitor || null;
   DT = null;
-  try { if (Cap && Cap.registerPlugin) DT = Cap.registerPlugin("DayTranscript"); } catch (e) { DT = null; }
-  DEMO = !DT || !Cap.isNativePlatform || !Cap.isNativePlatform();
+  try {
+    if (Cap && Cap.registerPlugin) DT = Cap.registerPlugin("DayTranscript");
+    else if (Cap && Cap.Plugins && Cap.Plugins.DayTranscript) DT = Cap.Plugins.DayTranscript;
+  } catch (e) { DT = null; }
+  var hasCap = !!Cap, hasReg = !!(Cap && Cap.registerPlugin), hasPlug = !!(Cap && Cap.Plugins && Cap.Plugins.DayTranscript);
+  var native = false;
+  try { native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform()); } catch (e) { native = false; }
+  diagText = "bridge: Capacitor " + (hasCap ? "yes" : "no") + ", registerPlugin " + (hasReg ? "yes" : "no") + ", native " + (native ? "yes" : "no") + ", plugin " + (hasPlug ? "yes" : "no");
+  DEMO = !DT || !native;
   return !DEMO;
 }
 detectNative();
@@ -393,7 +407,7 @@ if (!DEMO){
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshSessions(); });
 }
 
-if (DEMO) $("demoBanner").style.display = "block";
+if (DEMO) { $("demoBanner").style.display = "block"; $("demoBanner").textContent = "Preview mode: sample data only. Open Day Transcript on your iPhone to record. (" + diagText + ")"; }
 refreshSessions();
 }
 
