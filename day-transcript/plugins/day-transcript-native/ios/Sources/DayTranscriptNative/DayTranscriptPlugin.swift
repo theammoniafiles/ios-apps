@@ -53,6 +53,9 @@ public class DayTranscriptPlugin: CAPPlugin, CAPBridgedPlugin {
         recorder.onInterruption = { [weak self] in
             self?.notifyListeners("interrupted", data: [:])
         }
+        recorder.onError = { [weak self] message in
+            self?.notifyListeners("recordingError", data: ["message": message])
+        }
         recoverInterruptedSessions()
     }
 

@@ -404,6 +404,11 @@ if (!DEMO){
     window.alert("Recording stopped because a call or Siri took the microphone. The session so far is saved and transcribing. Tap Start Recording when you are ready again.");
     refreshSessions();
   });
+  DT.addListener("recordingError", function(d){
+    setRecordingUI(false, "");
+    window.alert(d.message||"Recording stopped because a new session could not be started. The session so far is saved. Tap Start Recording when you are ready again.");
+    refreshSessions();
+  });
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshSessions(); });
 }
 

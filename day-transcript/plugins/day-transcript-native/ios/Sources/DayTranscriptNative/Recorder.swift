@@ -34,6 +34,10 @@ final class Recorder {
     var onSessionEnded: ((_ session: Session) -> Void)?
     /// Recording was stopped by an audio interruption (call, Siri).
     var onInterruption: (() -> Void)?
+    /// Recording had to stop because a new session could not be started
+    /// (e.g. the recording file could not be created). Carries the real
+    /// error text, never a guess.
+    var onError: ((_ message: String) -> Void)?
 
     // MARK: Configuration
 
@@ -301,7 +305,15 @@ final class Recorder {
             if shouldSplit {
                 self.finalizeCurrentSession()
                 if self.isRecording {
-                    _ = self.beginSession()
+                    do {
+                        _ = try self.beginSession()
+                    } catch {
+                        // The timer handler cannot throw, so stop the
+                        // recording and surface the real reason instead
+                        // of carrying on with no session file.
+                        self.stop()
+                        self.onError?("Recording stopped: could not start a new session after a quiet split: \(error.localizedDescription)")
+                    }
                 }
             }
             // Rotate the live recognition task before it goes stale.
