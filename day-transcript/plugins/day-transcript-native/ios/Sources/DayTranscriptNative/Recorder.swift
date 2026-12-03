@@ -100,12 +100,12 @@ final class Recorder {
         try engine.start()
         isRecording = true
         startMeterTimer()
-        guard let newSession = beginSession() else {
+        do {
+            return try beginSession()
+        } catch {
             teardownEngine()
-            throw NSError(domain: "DayTranscript", code: 2,
-                          userInfo: [NSLocalizedDescriptionKey: "Could not create the recording file (storage full?)."])
+            throw error
         }
-        return newSession
     }
 
     /// Stops the engine and finalizes the current session.
@@ -117,32 +117,62 @@ final class Recorder {
 
     // MARK: Session lifecycle
 
-    private func beginSession() -> Session? {
+    /// Free space on the phone, for the start-recording error message so
+    /// we stop guessing whether storage is the cause.
+    static func freeSpaceDescription() -> String {
+        if let attrs = try? FileManager.default.attributesOfFileSystem(forPath: NSHomeDirectory()),
+           let free = attrs[.systemFreeSize] as? Int64 {
+            return "\(free / 1024 / 1024) MB free"
+        }
+        return "free space unknown"
+    }
+
+    private func beginSession() throws -> Session {
         let id = UUID().uuidString
         let now = Date()
+        let fm = FileManager.default
+        // Build 5 swallowed the real failure here and guessed
+        // "storage full?", so surface the actual reason instead.
+        let recordings = SessionStore.recordingsDir
+        if !fm.fileExists(atPath: recordings.path) {
+            do {
+                try fm.createDirectory(at: recordings, withIntermediateDirectories: true)
+            } catch {
+                throw NSError(domain: "DayTranscript", code: 3,
+                              userInfo: [NSLocalizedDescriptionKey: "Could not create the Recordings folder: \(error.localizedDescription)"])
+            }
+        }
+        guard fm.isWritableFile(atPath: recordings.path) else {
+            throw NSError(domain: "DayTranscript", code: 4,
+                          userInfo: [NSLocalizedDescriptionKey: "The Recordings folder is not writable. Phone storage: \(Recorder.freeSpaceDescription())."])
+        }
+        let url = SessionStore.audioURL(for: id)
+        let settings: [String: Any] = [
+            AVFormatIDKey: kAudioFormatMPEG4AAC,
+            AVSampleRateKey: 16000,
+            AVNumberOfChannelsKey: 1,
+            AVEncoderBitRateKey: 64000,
+            AVEncoderAudioQualityKey: AVAudioQuality.medium.rawValue
+        ]
+        let file: AVAudioFile
+        do {
+            file = try AVAudioFile(forWriting: url, settings: settings)
+        } catch {
+            let nsError = error as NSError
+            throw NSError(domain: "DayTranscript", code: 2,
+                          userInfo: [NSLocalizedDescriptionKey: "Could not create the recording file (\(url.lastPathComponent)): \(error.localizedDescription) (code \(nsError.code)). Phone storage: \(Recorder.freeSpaceDescription())."])
+        }
         var session: Session?
-        var fileReady = false
         stateQueue.sync {
             currentSessionId = id
             sessionStart = now
             lastVoiceAt = now
             liveBaseText = ""
             livePartialText = ""
-            let url = SessionStore.audioURL(for: id)
-            let settings: [String: Any] = [
-                AVFormatIDKey: kAudioFormatMPEG4AAC,
-                AVSampleRateKey: 16000,
-                AVNumberOfChannelsKey: 1,
-                AVEncoderBitRateKey: 64000,
-                AVEncoderAudioQualityKey: AVAudioQuality.medium.rawValue
-            ]
-            if let file = try? AVAudioFile(forWriting: url, settings: settings) {
-                currentFile = file
-                fileReady = true
-                let inputFormat = engine.inputNode.outputFormat(forBus: 0)
-                converter = AVAudioConverter(from: inputFormat, to: file.processingFormat)
-                converter?.primeMethod = .none
-            }
+            currentFile = file
+            let inputFormat = engine.inputNode.outputFormat(forBus: 0)
+            converter = AVAudioConverter(from: inputFormat, to: file.processingFormat)
+            converter?.primeMethod = .none
             session = Session(id: id,
                               startedAt: SessionStore.isoString(now),
                               endedAt: nil,
@@ -153,9 +183,8 @@ final class Recorder {
                               segments: [],
                               speakerNames: [:])
         }
-        guard fileReady else { return nil }
         startLiveTask()
-        return session
+        return session!
     }
 
     /// Closes the current audio file and hands the session to the plugin

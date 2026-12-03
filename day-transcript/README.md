@@ -94,16 +94,15 @@ JS talks to it via `Capacitor.registerPlugin('DayTranscript')`.
 
 Codemagic workflow `day-transcript` in `../codemagic.yaml` mirrors
 `finance-reset-board` (npm ci, cap sync, pod install, shared signing,
-build-ipa). Build 4 (1.0 build 4) is in TestFlight and VALID.
-Build 5 fixes the real root cause of the Preview-mode failure on
-builds 2-4: the web layer called `Cap.registerPlugin`, which lives in
-`@capacitor/core`'s `capacitor.js`, but that file was never loaded
-into `www/` — the native side only injects `native-bridge.js`, which
-has no `registerPlugin`. Build 5 bundles `www/capacitor.js` (copied
-from `@capacitor/core/dist`) with a script tag before the app script,
-plus a `Cap.Plugins.DayTranscript` fallback in `detectNative()` and a
-one-line bridge diagnostic in the Preview banner if detection still
-fails. Build number 5.
+build-ipa). Build 5 (1.0 build 5) is in TestFlight and VALID, and it
+fixed the Preview-mode latch: the real app loads on device. But
+tapping Start Recording on build 5 failed with "Could not create the
+recording file (storage full?)" because `beginSession()` swallowed
+the real `AVAudioFile` error with `try?` and guessed. Build 6
+surfaces the actual file-creation error (reason, error code, and the
+phone's free space) in the alert, verifies the Recordings folder
+exists and is writable first, and throws a real error instead of
+returning nil. Build number 6.
 `ITSAppUsesNonExemptEncryption=false` is set in Info.plist.
 
 Local prep verified Nov 29, 2026: `npm install` clean, `npx cap sync
