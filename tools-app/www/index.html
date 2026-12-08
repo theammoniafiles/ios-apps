@@ -1612,6 +1612,7 @@ syncRefbar("pt");
 
 /* ================= Coil Checker ================= */
 var sensor=null, baseline=null, lastMag=null, running=false;
+var permPending=false;
 var calibrating=false, calibSamples=[], calibStart=0;
 var statusBox=$("coilStatus"), statusBig=$("coilStatusBig"), statusSub=$("coilStatusSub");
 function setStatus(cls, big, sub){
@@ -1694,10 +1695,28 @@ function startCoil(){
   }
   /* iOS / Safari permission path for orientation events */
   if(typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function"){
+    if(permPending) return; /* a request is already in flight — don't stack prompts */
+    permPending=true;
+    var permSettled=false;
+    var permTimer=setTimeout(function(){
+      if(permSettled) return;
+      permSettled=true; permPending=false;
+      /* The prompt never answered: on iPhone this happens when motion access
+         can't be offered at all. Never leave the tool stuck on "Listening…" —
+         show the fallback checks instead, and a re-tap retries. */
+      showFallback();
+      setStatus("status-idle","Motion access isn't responding","The compass permission didn't answer — check Motion & Fitness access for this app in Settings, then tap the Coil Checker tab again. The manual checks below still work.");
+    }, 5000);
     DeviceOrientationEvent.requestPermission().then(function(res){
+      if(permSettled) return;
+      permSettled=true; permPending=false; clearTimeout(permTimer);
       if(res==="granted"){ startOrientationFallback(); }
       else { showFallback(); setStatus("status-idle","Permission denied","Compass access was denied, and this browser exposes no magnetometer — see the note below."); }
-    }).catch(function(){ showFallback(); });
+    }).catch(function(){
+      if(permSettled) return;
+      permSettled=true; permPending=false; clearTimeout(permTimer);
+      showFallback();
+    });
     return;
   }
   if(typeof DeviceOrientationEvent!=="undefined" && ("ondeviceorientationabsolute" in window || "ondeviceorientation" in window)){
