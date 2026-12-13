@@ -21,8 +21,8 @@ language cannot do on-device recognition, the session is marked
 
 - **Recording** (`Recorder.swift`): AVAudioEngine, AVAudioSession
   `.playAndRecord` + `UIBackgroundModes: audio`, so a session keeps
-  recording with the phone locked. Audio is converted live to 16kHz
-  mono AAC (64 kbps, about 30 MB for a 10-hour day). Input level is
+  recording with the phone locked. Audio is converted live to 44.1kHz
+  mono AAC (44.1kHz, 64 kbps, about 288 MB for a 10-hour day). Input level is
   metered from the engine tap.
 - **Auto-split**: input below -45 dBFS for 2 minutes (and the session
   is at least 2 minutes long) finalizes the session and starts a new
@@ -110,3 +110,10 @@ ios` detects the plugin and writes the pod + `packageClassList`,
 JS/plist/JSON validated. Swift has not been compiled yet (no Mac in
 this VM); the first Codemagic run is the first real compile, same as
 every other app in this repo.
+
+Build 8 (Dec 13, 2026) fixes recording file creation: build 7 on
+device failed with AVAudioFile error 560226676 (!fmt) for its 16kHz
+mono AAC settings. Build 8 writes 44.1kHz mono AAC at 64 kbps with
+an explicit Float32 non-interleaved processing format, with one
+48kHz/96 kbps AAC fallback. Transcriber and Diarizer read the sample
+rate from the file, so they need no format change.

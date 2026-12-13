@@ -9,7 +9,11 @@ import Speech
 /// - AVAudioSession category .playAndRecord + the `audio` background mode
 ///   (Info.plist UIBackgroundModes) keep the engine running with the
 ///   phone locked, the same mechanism Voice Memos uses.
-/// - Audio is written as 16kHz mono AAC (~30 MB for a 10-hour day).
+/// - Audio is written as 44.1kHz mono AAC at 64 kbps (about 29 MB per
+///   hour, about 288 MB for a 10-hour day). The earlier 16kHz AAC
+///   settings were rejected by AVAudioFile with error 560226676
+///   (!fmt, unsupported format) on device, so do not lower the sample
+///   rate back without testing file creation on a real iPhone.
 /// - Silence handling: when the input stays below -45 dBFS for 2+
 ///   minutes and the current session is at least 2 minutes long, the
 ///   session is finalized and a new one starts automatically, so a
@@ -151,20 +155,42 @@ final class Recorder {
                           userInfo: [NSLocalizedDescriptionKey: "The Recordings folder is not writable. Phone storage: \(Recorder.freeSpaceDescription())."])
         }
         let url = SessionStore.audioURL(for: id)
+        // Known-valid AAC configuration. Build 7 used 16kHz mono AAC at
+        // 64 kbps with an encoder quality key, and AVAudioFile rejected
+        // it on device with 560226676 (!fmt). Keep the processing
+        // format explicit so the converter output below matches
+        // file.processingFormat exactly.
         let settings: [String: Any] = [
             AVFormatIDKey: kAudioFormatMPEG4AAC,
-            AVSampleRateKey: 16000,
+            AVSampleRateKey: 44100,
             AVNumberOfChannelsKey: 1,
-            AVEncoderBitRateKey: 64000,
-            AVEncoderAudioQualityKey: AVAudioQuality.medium.rawValue
+            AVEncoderBitRateKey: 64000
         ]
         let file: AVAudioFile
         do {
-            file = try AVAudioFile(forWriting: url, settings: settings)
+            file = try AVAudioFile(forWriting: url,
+                                   settings: settings,
+                                   commonFormat: .pcmFormatFloat32,
+                                   interleaved: false)
         } catch {
-            let nsError = error as NSError
-            throw NSError(domain: "DayTranscript", code: 2,
-                          userInfo: [NSLocalizedDescriptionKey: "Could not create the recording file (\(url.lastPathComponent)): \(error.localizedDescription) (code \(nsError.code)). Phone storage: \(Recorder.freeSpaceDescription())."])
+            // One clean fallback at the other standard iPhone sample
+            // rate, in case a future iOS version rejects 44.1kHz AAC
+            // file creation. Same .m4a container and mono layout, so
+            // transcription and diarization need no changes (both read
+            // the sample rate from the file).
+            var fallbackSettings = settings
+            fallbackSettings[AVSampleRateKey] = 48000
+            fallbackSettings[AVEncoderBitRateKey] = 96000
+            do {
+                file = try AVAudioFile(forWriting: url,
+                                       settings: fallbackSettings,
+                                       commonFormat: .pcmFormatFloat32,
+                                       interleaved: false)
+            } catch {
+                let nsError = error as NSError
+                throw NSError(domain: "DayTranscript", code: 2,
+                              userInfo: [NSLocalizedDescriptionKey: "Could not create the recording file (\(url.lastPathComponent)): \(error.localizedDescription) (code \(nsError.code)). Phone storage: \(Recorder.freeSpaceDescription())."])
+            }
         }
         var session: Session?
         stateQueue.sync {
@@ -252,7 +278,7 @@ final class Recorder {
         // Feed the live transcription request.
         liveRequest?.append(buffer)
 
-        // Convert to 16kHz mono and append to the AAC file.
+        // Convert to the file processing format (44.1kHz mono) and append.
         stateQueue.async { [weak self] in
             guard let self = self,
                   let converter = self.converter,

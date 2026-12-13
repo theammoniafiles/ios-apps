@@ -267,7 +267,7 @@ enum Diarizer {
     // MARK: - Audio loading
 
     /// Reads one segment's worth of audio from the file (mono; the
-    /// recorder writes 16kHz mono, and AVAudioFile's processingFormat
+    /// recorder writes 44.1kHz mono, and AVAudioFile's processingFormat
     /// matches what was written).
     private static func readSamples(file: AVAudioFile, start: Double, end: Double) -> [Float]? {
         let sampleRate = file.processingFormat.sampleRate
