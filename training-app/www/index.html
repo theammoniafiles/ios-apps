@@ -676,8 +676,18 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 /* ================= NAVIGATION ================= */
 var currentTab = "home";
 var currentLesson = null;
+var navStack=["home"], navSuppress=false;
+function navPush(v){ if(!navSuppress && navStack[navStack.length-1]!==v) navStack.push(v); }
+window.__tafBack=function(){
+  if(navStack.length<=1) return false;
+  navStack.pop();
+  while(navStack.length>1 && (navStack[navStack.length-1]==="lesson"||navStack[navStack.length-1]==="cert")) navStack.pop();
+  var prev=navStack[navStack.length-1];
+  if(prev==="lesson"||prev==="cert"){ navStack=["home"]; prev="home"; }
+  navSuppress=true; showTab(prev); navSuppress=false; return true;
+};
 function showTab(tab){
-  currentTab = tab;
+  currentTab = tab; navPush(tab);
   ["home","courses","quizbank","frosty"].forEach(function(t){
     document.getElementById("view-"+t).classList.toggle("active", t===tab);
   });
@@ -779,7 +789,7 @@ function openLesson(courseId, lessonId){
   currentLesson = { course: course, lesson: lesson };
   ["home","courses","quizbank","frosty"].forEach(function(t){ document.getElementById("view-"+t).classList.remove("active"); });
   document.querySelectorAll(".tabbar button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")==="courses"); });
-  document.getElementById("view-lesson").classList.add("active");
+  document.getElementById("view-lesson").classList.add("active"); navPush("lesson");
   var body = document.getElementById("lessonBody");
   var html = "<div class='lessontitle'>" + esc(lesson.title) + "</div>" +
     "<div class='lessonmeta'>" + esc(course.title) + " \u00B7 About " + lesson.mins + " min" +

@@ -581,8 +581,17 @@ document.getElementById("prevWeek").addEventListener("click",function(){ var d=p
 document.getElementById("nextWeek").addEventListener("click",function(){ var d=parseISO(currentWeek); d.setDate(d.getDate()+7); setWeek(iso(d)); });
 
 /* ---------- tabs ---------- */
+var navStack=["week"], navSuppress=false;
+window.__tafBack=function(){
+  if(navStack.length<=1) return false;
+  navStack.pop(); var prev=navStack[navStack.length-1];
+  navSuppress=true;
+  var b=document.querySelector('.tabbar button[data-tab="'+prev+'"]'); if(b) b.click();
+  navSuppress=false; return true;
+};
 document.querySelectorAll(".tabbar button").forEach(function(btn){
   btn.addEventListener("click",function(){
+    if(!navSuppress && navStack[navStack.length-1]!==btn.getAttribute("data-tab")) navStack.push(btn.getAttribute("data-tab"));
     document.querySelectorAll(".tabbar button").forEach(function(b){b.classList.remove("active");});
     btn.classList.add("active");
     document.querySelectorAll(".tabpage").forEach(function(p){p.classList.remove("active");});

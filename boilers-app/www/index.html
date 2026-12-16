@@ -707,8 +707,18 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 /* ================= NAVIGATION ================= */
 var currentTab = "home";
 var currentLesson = null;
+var navStack=["home"], navSuppress=false;
+function navPush(v){ if(!navSuppress && navStack[navStack.length-1]!==v) navStack.push(v); }
+window.__tafBack=function(){
+  if(navStack.length<=1) return false;
+  navStack.pop();
+  while(navStack.length>1 && (navStack[navStack.length-1]==="lesson"||navStack[navStack.length-1]==="certificate")) navStack.pop();
+  var prev=navStack[navStack.length-1];
+  if(prev==="lesson"||prev==="certificate"){ navStack=["home"]; prev="home"; }
+  navSuppress=true; showTab(prev); navSuppress=false; return true;
+};
 function showTab(tab){
-  currentTab = tab;
+  currentTab = tab; navPush(tab);
   ["home","courses","quizbank","tips"].forEach(function(t){
     document.getElementById("view-"+t).classList.toggle("active", t===tab);
   });
@@ -849,7 +859,7 @@ function openCertificate(courseId, fromTab){
   document.getElementById("certDateLine").textContent = "Date completed: " + formatCertDate(iso);
   ["home","courses","quizbank","tips"].forEach(function(t){ document.getElementById("view-"+t).classList.remove("active"); });
   document.getElementById("view-lesson").classList.remove("active");
-  document.getElementById("view-certificate").classList.add("active");
+  document.getElementById("view-certificate").classList.add("active"); navPush("certificate");
   window.scrollTo(0,0);
   document.getElementById("view-certificate").scrollTop = 0;
 }
@@ -865,7 +875,7 @@ function openLesson(courseId, lessonId){
   ["home","courses","quizbank","tips"].forEach(function(t){ document.getElementById("view-"+t).classList.remove("active"); });
   document.getElementById("view-certificate").classList.remove("active");
   document.querySelectorAll(".tabbar button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")==="courses"); });
-  document.getElementById("view-lesson").classList.add("active");
+  document.getElementById("view-lesson").classList.add("active"); navPush("lesson");
   var body = document.getElementById("lessonBody");
   var html = "<div class='lessontitle'>" + esc(lesson.title) + "</div>" +
     "<div class='lessonmeta'>" + esc(course.title) + " \u00B7 About " + lesson.mins + " min" +

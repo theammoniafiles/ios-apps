@@ -876,7 +876,27 @@ function pct(c,t){return t?Math.round(c/t*100):0}
 
 var session=null, timerId=null, confirmCb=null;
 
+var navStack=["home"], navSuppress=false;
+window.__tafBack=function(){
+  if($("confirm-modal").classList.contains("show")){ $("confirm-modal").classList.remove("show"); confirmCb=null; return true; }
+  var cur=navStack[navStack.length-1];
+  if(cur==="exam" && session && !session.finished){
+    var target="home";
+    for(var i=navStack.length-2;i>=0;i--){ if(navStack[i]!=="exam"&&navStack[i]!=="results"){ target=navStack[i]; break; } }
+    confirmDialog("Leave this attempt?","Your current attempt will be discarded and not saved to history.","Leave attempt",function(){
+      session=null; stopTimer(); navStack=[target]; navSuppress=true; goTab(target); navSuppress=false;
+    });
+    return true;
+  }
+  if(navStack.length<=1) return false;
+  navStack.pop();
+  while(navStack.length>1 && (navStack[navStack.length-1]==="exam"||navStack[navStack.length-1]==="results")) navStack.pop();
+  var prev=navStack[navStack.length-1];
+  if(prev==="exam"||prev==="results"){ navStack=["home"]; prev="home"; }
+  navSuppress=true; goTab(prev); navSuppress=false; return true;
+};
 function showView(name){
+  if(!navSuppress && navStack[navStack.length-1]!==name) navStack.push(name);
   ["home","practice","exam","results","history","book"].forEach(function(v){$("view-"+v).classList.toggle("active",v===name)});
   document.querySelectorAll(".tabbar button").forEach(function(b){
     var t=b.getAttribute("data-tab");

@@ -1590,6 +1590,8 @@ TROUBLE.forEach(function(item, idx){
 var REF_PANELS = { pt:true, shsc:true };
 function syncRefbar(panelId){ $("refbar").hidden = !REF_PANELS[panelId]; }
 var tabs=document.querySelectorAll(".tab");
+var navStack=["pt"], navSuppress=false;
+window.__tafBack=function(){ if(navStack.length<=1) return false; navStack.pop(); var prev=navStack[navStack.length-1]; navSuppress=true; var t=document.querySelector('.tab[data-panel="'+prev+'"]'); if(t)t.click(); navSuppress=false; return true; };
 tabs.forEach(function(tab){
   tab.addEventListener("click", function(){
     tabs.forEach(function(t){ t.classList.remove("on"); });
@@ -1598,6 +1600,7 @@ tabs.forEach(function(tab){
     document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("on"); });
     $("panel-"+tab.dataset.panel).classList.add("on");
     syncRefbar(tab.dataset.panel);
+    if(!navSuppress && navStack[navStack.length-1]!==tab.dataset.panel) navStack.push(tab.dataset.panel);
     /* Coil Checker runs the whole time its tab is open — start it on entry
        (the tab tap is the user gesture iOS needs for sensor permission)
        and stop it when the user leaves the tab. */
@@ -1669,8 +1672,21 @@ function onField(x,y,z){
     }
   }
 }
+var nativeCoil=null, nativeListener=null, coilWatchdog=null;
 function startCoil(){
   if(running) return;
+  var Cap=window.Capacitor;
+  if(Cap && Cap.Plugins && Cap.Plugins.Magnetometer){
+    nativeCoil=Cap.Plugins.Magnetometer; running=true; lastMag=null;
+    baseline=null; calibrating=true; calibSamples=[]; calibStart=Date.now();
+    twirlStart(); twirlSet("listen",null);
+    setStatus("status-off","Calibrating…","Sampling the background field — hold the phone away from the coil, motor, or steel for a moment.");
+    Promise.resolve(nativeCoil.addListener("reading",function(v){ if(coilWatchdog){clearTimeout(coilWatchdog);coilWatchdog=null;} onField(v.x,v.y,v.z); }))
+      .then(function(h){ nativeListener=h; return nativeCoil.start(); })
+      .catch(function(e){ running=false; calibrating=false; showFallback(); setStatus("status-idle","No magnetometer access","This phone is not sharing a magnetic sensor ("+(e&&e.message?e.message:e)+"). Use the manual checks below."); });
+    coilWatchdog=setTimeout(function(){ if(running && lastMag===null){ running=false; calibrating=false; showFallback(); setStatus("status-idle","Sensor not responding","No magnetic readings arrived. Tap the Coil Checker tab again, or use the manual checks below."); } },3500);
+    return;
+  }
   /* Preferred: Generic Sensor API Magnetometer (Chrome / Android) */
   if(typeof Magnetometer!=="undefined"){
     try{
@@ -1749,6 +1765,8 @@ function startOrientationFallback(){
   running=true;
 }
 function stopCoil(){
+  if(nativeCoil){ try{nativeCoil.stop();}catch(e){} if(nativeListener&&nativeListener.remove)nativeListener.remove(); nativeCoil=null; nativeListener=null; }
+  if(coilWatchdog){clearTimeout(coilWatchdog);coilWatchdog=null;}
   if(!running && !sensor && !orientHandler) return;
   if(sensor){ try{ sensor.stop(); }catch(e){} sensor=null; }
   if(orientHandler){

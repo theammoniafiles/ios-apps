@@ -486,8 +486,19 @@
       forecast: ["Forecast", "Quarterly forecast across all projects"],
       project: ["Project", ""]
     };
+    var navStack = ["dashboard"], navSuppress = false;
+    window.__tafBack = function () {
+      if ($("sheetBack").classList.contains("open")) { closeSheet(); return true; }
+      if (navStack.length <= 1) return false;
+      navStack.pop();
+      while (navStack.length > 1 && navStack[navStack.length - 1] === "project" && !currentProjectId) navStack.pop();
+      var prev = navStack[navStack.length - 1];
+      if (prev === "project" && !currentProjectId) { navStack = ["dashboard"]; prev = "dashboard"; }
+      navSuppress = true; show(prev); navSuppress = false; return true;
+    };
     function show(tab) {
       currentTab = tab;
+      if (!navSuppress && navStack[navStack.length - 1] !== tab) navStack.push(tab);
       document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
       $("view-" + tab).classList.add("active");
       document.querySelectorAll("nav.tabbar button").forEach(function (b) {

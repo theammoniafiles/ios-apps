@@ -560,8 +560,22 @@ var currentView = "dash";
 document.querySelectorAll(".tabbar button").forEach(function(b){
   b.addEventListener("click", function(){ showView(b.getAttribute("data-view")); });
 });
+var navStack=["dash"], navSuppress=false;
+function navPush(v){ if(!navSuppress && navStack[navStack.length-1]!==v) navStack.push(v); }
+window.__tafBack=function(){
+  if(document.querySelector(".sheet.open")){ closeSheets(); return true; }
+  if(navStack.length<=1) return false;
+  navStack.pop();
+  while(navStack.length>1 && navStack[navStack.length-1]==="element" && !openElId) navStack.pop();
+  var prev=navStack[navStack.length-1];
+  navSuppress=true;
+  if(prev==="element" && openElId){ showView("elements"); openElement(openElId); }
+  else if(prev==="element"){ navStack=["dash"]; showView("dash"); }
+  else { if(prev==="elements"){ document.getElementById("elementDetail").style.display="none"; document.getElementById("elementsList").style.display=""; openElId=null; } showView(prev); }
+  navSuppress=false; return true;
+};
 function showView(v){
-  currentView = v;
+  currentView = v; navPush(v);
   document.querySelectorAll(".tabbar button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-view")===v); });
   document.querySelectorAll(".view").forEach(function(s){ s.classList.remove("active"); });
   document.getElementById("view-" + v).classList.add("active");
@@ -642,7 +656,7 @@ function renderElements(){
   if(openElId) renderDetail();
 }
 function openElement(id){
-  openElId = id;
+  openElId = id; navPush("element");
   document.getElementById("elementsList").style.display = "none";
   document.getElementById("elementDetail").style.display = "";
   renderDetail();
@@ -650,6 +664,7 @@ function openElement(id){
 }
 function closeElement(){
   openElId = null;
+  if(!navSuppress && navStack[navStack.length-1]==="element") navStack.pop();
   document.getElementById("elementDetail").style.display = "none";
   document.getElementById("elementsList").style.display = "";
   renderElements();

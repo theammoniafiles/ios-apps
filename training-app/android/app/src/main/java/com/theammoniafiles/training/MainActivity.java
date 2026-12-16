@@ -1,5 +1,13 @@
 package com.theammoniafiles.training;
-
+import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
-
-public class MainActivity extends BridgeActivity {}
+public class MainActivity extends BridgeActivity {
+  public void onCreate(Bundle savedInstanceState){ super.onCreate(savedInstanceState); }
+  public void onBackPressed(){
+    if(getBridge()!=null && getBridge().getWebView()!=null){
+      getBridge().getWebView().evaluateJavascript("window.__tafBack?window.__tafBack():false", value->{
+        if(!"true".equals(value)){ moveTaskToBack(true); }
+      });
+    } else moveTaskToBack(true);
+  }
+}

@@ -970,9 +970,12 @@ for(var pi=0; pi<pickBtns.length; pi++){
     for(var k=0;k<panels.length;k++){
       panels[k].classList.toggle("on", panels[k].id === "panel-" + target);
     }
+    if(!window.__tafNavSuppress && window.__tafNavStack && window.__tafNavStack[window.__tafNavStack.length-1]!==target) window.__tafNavStack.push(target);
   });
 }
 
+window.__tafNavStack=["single"]; window.__tafNavSuppress=false;
+window.__tafBack=function(){ if(window.__tafNavStack.length<=1) return false; window.__tafNavStack.pop(); var prev=window.__tafNavStack[window.__tafNavStack.length-1]; window.__tafNavSuppress=true; var b=document.querySelector('.pick[data-panel="'+prev+'"]'); if(b)b.click(); window.__tafNavSuppress=false; return true; };
 /* ================= DIAGRAM BUILDERS =================
    Each diagram is rebuilt from the same computed values the
    setpoint cards use, so the picture and the cards always agree. */
