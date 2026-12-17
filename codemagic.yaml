@@ -679,7 +679,14 @@ workflows:
           security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Cold_and_Calculated_App_Store.mobileprovision" | grep -q "com.theammoniafiles.coldcalculated"
       - name: Use profiles
         script: |
-          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: Signing diagnostics
+        script: |
+          xcodebuild -version || true
+          security find-identity -v -p codesigning || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          ls -la "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" || true
+          grep -E "CODE_SIGN|DEVELOPMENT_TEAM|PROVISIONING_PROFILE" "$APP_DIR/ios/App/App.xcodeproj/project.pbxproj" || true
       - name: Increment build number
         script: |
           cd "$APP_DIR/ios/App"
@@ -687,7 +694,7 @@ workflows:
           agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
       - name: Build ipa
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -739,7 +746,14 @@ workflows:
           security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Tools_App_Store.mobileprovision" | grep -q "com.theammoniafiles.tools"
       - name: Use profiles
         script: |
-          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: Signing diagnostics
+        script: |
+          xcodebuild -version || true
+          security find-identity -v -p codesigning || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          ls -la "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" || true
+          grep -E "CODE_SIGN|DEVELOPMENT_TEAM|PROVISIONING_PROFILE" "$APP_DIR/ios/App/App.xcodeproj/project.pbxproj" || true
       - name: Increment build number
         script: |
           cd "$APP_DIR/ios/App"
@@ -747,7 +761,7 @@ workflows:
           agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
       - name: Build ipa
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
