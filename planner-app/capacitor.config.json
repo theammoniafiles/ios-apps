@@ -1,5 +1,8 @@
 {
   "appId": "com.theammoniafiles.planner",
   "appName": "Weekly Planner",
-  "webDir": "www"
+  "webDir": "www",
+  "android": {
+    "zoomEnabled": true
+  }
 }

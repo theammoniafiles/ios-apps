@@ -1,5 +1,8 @@
 {
   "appId": "com.theammoniafiles.training",
   "appName": "Operator Training",
-  "webDir": "www"
+  "webDir": "www",
+  "android": {
+    "zoomEnabled": true
+  }
 }

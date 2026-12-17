@@ -1,5 +1,8 @@
 {
-	"appId": "com.theammoniafiles.coldcalculated",
-	"appName": "Cold & Calculated",
-	"webDir": "www"
+  "appId": "com.theammoniafiles.coldcalculated",
+  "appName": "Cold & Calculated",
+  "webDir": "www",
+  "android": {
+    "zoomEnabled": true
+  }
 }

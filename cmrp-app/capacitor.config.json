@@ -1,5 +1,8 @@
 {
   "appId": "com.theammoniafiles.cmrp",
   "appName": "CMRP Practice Exam",
-  "webDir": "www"
+  "webDir": "www",
+  "android": {
+    "zoomEnabled": true
+  }
 }

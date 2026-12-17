@@ -41,5 +41,13 @@ public class MagnetometerPlugin: CAPPlugin, CAPBridgedPlugin {
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(MagnetometerPlugin())
+        // Capacitor's delegation handler disables the pinch recognizer in
+        // scrollViewWillBeginZooming and implements no other scroll
+        // delegate methods, so dropping it only restores pinch zoom.
+        if let scrollView = webView?.scrollView {
+            scrollView.delegate = nil
+            scrollView.pinchGestureRecognizer?.isEnabled = true
+            scrollView.bouncesZoom = true
+        }
     }
 }

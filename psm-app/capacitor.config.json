@@ -1,5 +1,8 @@
 {
   "appId": "com.theammoniafiles.psm",
   "appName": "PSM Tracker",
-  "webDir": "www"
+  "webDir": "www",
+  "android": {
+    "zoomEnabled": true
+  }
 }

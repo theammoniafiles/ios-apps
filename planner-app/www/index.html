@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Weekly Planner</title>
@@ -69,17 +69,18 @@ textarea.ta{min-height:110px;resize:vertical;line-height:1.5}
 .trow input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:46px;font-size:14.5px}
 .trow input:focus{outline:2px solid var(--accent)}
 .trow .delbtn{border:1px solid var(--line);border-radius:8px;background:var(--bg2);width:42px}
-/* plan grid */
-.plan-head,.plan-row{display:grid;grid-template-columns:1fr repeat(7,38px) 40px;gap:3px;align-items:center}
-.plan-head{font-size:12px;font-weight:800;color:var(--muted);text-align:center;padding:0 0 6px}
-.plan-head .taskh{text-align:left}
+/* plan rows: two lines — task name full width, then a day-checkbox row */
+.plan-head{font-size:12px;font-weight:800;color:var(--muted);padding:0 5px 6px;border:1px solid transparent}
+.plan-head .taskh{display:block;text-align:left}
+.plan-days{display:flex;gap:3px;align-items:center}
+.plan-days>span{flex:1;text-align:center}
+.plan-days .spacer{flex:none;width:40px}
 .plan-row{margin-bottom:6px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:5px}
 .plan-row input[type=text]{background:transparent;border:0;padding:8px 4px;font-size:14px;min-width:0;width:100%;min-height:38px}
 .plan-row input[type=text]:focus{outline:none}
-.daycb{width:38px;height:42px;display:grid;place-items:center;cursor:pointer;border-radius:6px}
+.daycb{flex:1;min-width:32px;height:42px;display:grid;place-items:center;cursor:pointer;border-radius:6px}
 .daycb input{width:22px;height:22px;accent-color:var(--accent2);cursor:pointer}
-.plan-row .delbtn{min-height:42px;width:40px}
-@media(max-width:420px){.plan-head,.plan-row{grid-template-columns:1fr repeat(7,32px) 36px}.daycb{width:32px}}
+.plan-row .delbtn{flex:none;min-height:42px;width:40px}
 /* groups */
 .group{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
 .group-head{display:flex;align-items:center;gap:8px;padding:9px 10px;color:#101828}
@@ -228,7 +229,7 @@ textarea.ta{min-height:110px;resize:vertical;line-height:1.5}
   <section class="tabpage" id="page-plan">
     <div class="card">
       <div class="card-head"><div><h2>Plan the Day</h2><div class="sub">Daily routine — tick each day you get it done.</div></div></div>
-      <div class="plan-head"><span class="taskh">Task</span><span>M</span><span>T</span><span>W</span><span>H</span><span>F</span><span>S</span><span>S</span><span></span></div>
+      <div class="plan-head"><span class="taskh">Task</span><div class="plan-days"><span>M</span><span>T</span><span>W</span><span>H</span><span>F</span><span>S</span><span>S</span><span class="spacer"></span></div></div>
       <div id="planList"></div>
       <button class="addbtn" id="addPlan">+ Add routine task</button>
       <div class="progress"><i id="planBar"></i></div>
@@ -384,9 +385,9 @@ function renderPlan(){
   var total=0, done=0;
   w.plan.forEach(function(it){
     var row=document.createElement("div"); row.className="plan-row";
-    var html='<input type="text" value="'+esc(it.task)+'" placeholder="Task — e.g. Daily schedule review 1:30 PM">';
+    var html='<input type="text" value="'+esc(it.task)+'" placeholder="Task — e.g. Daily schedule review 1:30 PM"><div class="plan-days">';
     for(var d=0;d<7;d++){ html+='<label class="daycb"><input type="checkbox" data-day="'+d+'" '+(it.days[d]?"checked":"")+' aria-label="Day '+(d+1)+'"></label>'; total++; if(it.days[d])done++; }
-    html+='<button class="delbtn" aria-label="Delete row">×</button>';
+    html+='<button class="delbtn" aria-label="Delete row">×</button></div>';
     row.innerHTML=html;
     var txt=row.querySelector('input[type=text]');
     txt.addEventListener("input",function(){ it.task=txt.value; save(); });

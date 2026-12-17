@@ -47,3 +47,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
 }
+
+/// Capacitor's WebViewDelegationHandler disables the scroll view pinch
+/// recognizer in scrollViewWillBeginZooming, which kills pinch zoom no
+/// matter what the viewport meta says. That handler implements no other
+/// UIScrollViewDelegate methods, so dropping it as scroll delegate only
+/// restores zoom. Navigation and UI delegates stay with Capacitor.
+class ZoomableBridgeViewController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        super.capacitorDidLoad()
+        if let scrollView = webView?.scrollView {
+            scrollView.delegate = nil
+            scrollView.pinchGestureRecognizer?.isEnabled = true
+            scrollView.bouncesZoom = true
+        }
+    }
+}

@@ -1,5 +1,8 @@
 {
   "appId": "com.theammoniafiles.tools",
   "appName": "Refrigeration Tools",
-  "webDir": "www"
+  "webDir": "www",
+  "android": {
+    "zoomEnabled": true
+  }
 }

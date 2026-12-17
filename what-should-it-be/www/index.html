@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Cold &amp; Calculated</title>
@@ -57,8 +57,12 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
 .blend-note{background:var(--amber-bg);border:1px solid var(--amber);color:var(--ink);border-radius:10px;padding:10px 13px;font-size:14px;margin-top:12px;display:none}
 .blend-note.on{display:block}
 /* System picker */
-.picker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-@media(max-width:640px){.picker{grid-template-columns:1fr}}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 18px;margin:14px 0}
+.sys-grid .field{margin:0}
+.sys-grid input,.sys-grid select{min-height:52px;font-size:17px}
+.hxv-band{background:var(--surface2);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+@media(max-width:640px){.picker{grid-template-columns:1fr}.wrap{padding:12px 12px 40px}.card,.diagram{padding:16px 14px}.sys-grid{grid-template-columns:1fr 1fr;gap:12px}}
 .pick{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:13px 15px;text-align:left;cursor:pointer;min-height:64px}
 .pick:hover{border-color:var(--accent)}
 .pick.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -202,7 +206,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
 @media(max-width:640px){
   /* Phone: chips shrink toward their anchor point so they stop piling
      onto diagram labels, and the crowded ones are restaggered below. */
-  .chip{max-width:46vw;padding:3px 5px;gap:4px;transform:translate(-50%,-50%) scale(.85)}
+  .chip{max-width:46vw;padding:3px 5px;gap:4px;transform:translate(-50%,-50%) scale(.92)}
   .chip input{width:46px!important;min-height:30px;padding:3px 4px;font-size:14px}
   .chip .field input{width:46px!important}
   .chip input[type="text"]{width:108px!important;font-size:13px}
@@ -237,6 +241,172 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
   .dwrap{min-height:0}
 }
 
+
+/* ===== Masterpiece portrait redesign (Dec 16) =====
+   Presentation only. No calculation, system, or zoom behavior changed:
+   viewport stays user-scalable, inputs keep 16px+ text. */
+:root{
+  --bg:#e8eff2; --surface:#ffffff; --surface2:#eef4f6; --ink:#10222c; --muted:#55707d;
+  --line:#d3e0e6; --accent:#0b7d92; --accent2:#075e70; --radius:20px;
+  --shadow:0 10px 30px rgba(8,47,60,.10),0 2px 6px rgba(8,47,60,.06);
+  --shadow-lg:0 22px 48px rgba(6,38,52,.20),0 4px 12px rgba(6,38,52,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#08141a;--surface:#10222c;--surface2:#16303d;--ink:#eef7fa;--muted:#9dbcc7;--line:#24414f;--accent:#35c2d8;--accent2:#8fe3f2;
+  --shadow:0 10px 30px rgba(0,0,0,.45);--shadow-lg:0 22px 48px rgba(0,0,0,.55)}
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(1100px 520px at 85% -120px,rgba(53,194,216,.28),transparent 60%),
+    radial-gradient(900px 500px at -10% 240px,rgba(11,125,146,.18),transparent 55%),
+    linear-gradient(180deg,var(--bg),var(--bg));
+  background-attachment:fixed;
+  letter-spacing:.01em;
+}
+.wrap{max-width:860px;padding:14px 14px 56px}
+
+/* Channel bar: slim glass pill */
+.yt-bar{border-radius:16px;padding:11px 14px;box-shadow:var(--shadow);
+  background:linear-gradient(120deg,#d92323,#a81616 60%,#7d0f0f)}
+.yt-bar .yt-play{border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.yt-bar .yt-text strong{font-family:"Barlow Condensed",sans-serif;font-size:19px;letter-spacing:.03em;text-transform:uppercase}
+.yt-bar .yt-text span{font-size:12.5px}
+
+/* Language toggle */
+.lang-bar{margin:2px 2px 12px}
+.unit-toggle{border-radius:999px;padding:3px;box-shadow:var(--shadow);border-color:transparent;background:var(--surface)}
+.unit-toggle button{border-radius:999px;min-height:38px;padding:6px 16px}
+.unit-toggle button.on{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 12px rgba(11,125,146,.35)}
+
+/* Hero intro card */
+.wrap>.card:nth-of-type(2){
+  position:relative;overflow:hidden;border:0;color:#eaf7fb;
+  background:
+    radial-gradient(560px 300px at 110% -40%,rgba(120,225,245,.45),transparent 60%),
+    radial-gradient(420px 260px at -10% 115%,rgba(11,125,146,.55),transparent 60%),
+    linear-gradient(140deg,#0a2e3d 0%,#075e70 55%,#0b7d92 100%);
+  box-shadow:var(--shadow-lg);padding:26px 22px 20px;
+}
+.wrap>.card:nth-of-type(2)::after{
+  content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;
+  border:1.5px solid rgba(190,240,250,.28);box-shadow:0 0 0 34px rgba(190,240,250,.06),0 0 0 72px rgba(190,240,250,.04);
+  pointer-events:none}
+.wrap>.card:nth-of-type(2) h1{
+  font-size:clamp(40px,11vw,58px);letter-spacing:.015em;color:#fff;line-height:.98;
+  text-shadow:0 3px 18px rgba(0,20,30,.35)}
+.wrap>.card:nth-of-type(2) h1::before{
+  content:"R-717 · REFRIGERATION · FIELD REFERENCE";display:block;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.24em;
+  color:#9fe6f4;margin-bottom:10px}
+.wrap>.card:nth-of-type(2) p{color:rgba(234,247,251,.88);font-size:15px;position:relative;z-index:1}
+.wrap>.card:nth-of-type(2) p strong{color:#fff}
+
+/* Cards */
+.card,.diagram{border-radius:var(--radius);box-shadow:var(--shadow);border-color:rgba(120,160,175,.25)}
+.card{padding:20px}
+h2{font-size:30px;letter-spacing:.02em}
+h3{font-size:22px}
+
+/* System picker: compact two column tiles, portrait first */
+.picker{grid-template-columns:1fr 1fr;gap:10px;counter-reset:sys;margin:14px 0 16px}
+.pick{
+  position:relative;border:1.5px solid rgba(120,160,175,.30);border-radius:16px;
+  padding:14px 14px 12px 16px;min-height:88px;background:var(--surface);
+  box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  -webkit-tap-highlight-color:transparent}
+.pick::before{
+  counter-increment:sys;content:counter(sys,decimal-leading-zero);
+  font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.18em;
+  color:var(--accent);display:block;margin-bottom:5px}
+.pick:active{transform:scale(.98)}
+.pick:hover{border-color:var(--accent)}
+.pick .pick-name{font-size:19px}
+.pick .pick-sub{font-size:12px;color:var(--muted);opacity:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pick.on{
+  background:linear-gradient(140deg,#0a3a4a,#075e70 55%,#0b9db4);border-color:transparent;color:#fff;
+  box-shadow:0 16px 34px rgba(7,94,112,.38)}
+.pick.on::before{color:#9fe6f4}
+.pick.on .pick-sub{color:rgba(234,247,251,.85)}
+.pick.on::after{content:"● LIVE";position:absolute;top:12px;right:12px;font-family:"JetBrains Mono",monospace;
+  font-size:9px;font-weight:700;letter-spacing:.16em;color:#8ff0c8}
+@media(max-width:380px){.picker{grid-template-columns:1fr}.pick{min-height:0}.pick .pick-sub{-webkit-line-clamp:2}}
+
+/* Diagram: dark blueprint stage, glowing flow */
+.diagram{
+  --surface:#122e3c;--surface2:#1a3d4f;--ink:#eaf6fa;--muted:#a9c8d4;--line:#2e5468;
+  --accent:#4fd3e8;--amber:#ffc24d;--amber-bg:#3d2f10;--green:#5fe3a1;--red:#ff9a8a;
+  color:var(--ink);border:0;padding:20px 16px 14px;box-shadow:var(--shadow-lg);
+  background:
+    radial-gradient(640px 340px at 100% -10%,rgba(79,211,232,.20),transparent 60%),
+    linear-gradient(rgba(140,200,220,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(140,200,220,.055) 1px,transparent 1px),
+    linear-gradient(160deg,#0c2431,#081a24 70%);
+  background-size:auto,26px 26px,26px 26px,auto}
+.diagram h2{color:#fff}
+.diagram h2::before{content:"SYSTEM DIAGRAM";display:block;font-family:"JetBrains Mono",monospace;
+  font-size:10px;font-weight:700;letter-spacing:.24em;color:#7fd8ea;margin-bottom:6px}
+.diagram p{color:rgba(234,246,250,.82);font-size:14.5px}
+.diagram p strong{color:#fff}
+.diagram .field label{color:#9fc6d4}
+.diagram select,.diagram input[type="number"],.diagram input[type="text"]{
+  background:rgba(10,32,44,.85);color:#fff;border-color:#356177;border-radius:12px;font-size:16px}
+.ln{stroke-width:4;filter:drop-shadow(0 0 5px rgba(120,220,245,.45))}
+.comp{fill:rgba(26,61,79,.9);stroke:#5b8296}
+.comp-hl{fill:rgba(26,61,79,.95);stroke:#4fd3e8;filter:drop-shadow(0 0 7px rgba(79,211,232,.5))}
+.coil{stroke:#8fb4c4}
+.stem{stroke:#7fa3b3}
+.liqfill{fill:#4fd3e8;opacity:.22}
+.legend{color:#a9c8d4}
+.chip{
+  background:rgba(13,38,52,.94);border-color:#4fd3e8;border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 1px rgba(79,211,232,.15);backdrop-filter:blur(3px)}
+.chip label{color:#9fc6d4}
+.chip input{background:#0a2432;color:#fff;border-color:#356177;font-size:16px}
+.chip-val{background:#0a2432;color:#fff;border-color:#356177}
+.chip-out{color:#7fe7f7}
+.chip.reading{background:rgba(61,47,16,.96);border-color:#ffc24d;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.chip.reading label{color:#ffe1a1}
+.chip.reading input{border-color:#ffc24d;background:#2c2110}
+.read-note{background:rgba(61,47,16,.9);border-color:#ffc24d;color:#fff3d6;border-radius:14px}
+.read-note strong{color:#fff}
+
+/* Inputs and results */
+select,input[type="number"],input[type="text"]{border-radius:12px;font-size:16px;min-height:50px}
+.field label{letter-spacing:.07em}
+.sys-grid{gap:12px}
+.sys-grid input,.sys-grid select{min-height:54px;border-radius:14px;background:var(--surface2);border-color:transparent;font-weight:600}
+.sys-grid input:focus,.sys-grid select:focus{background:var(--surface)}
+.set-row{border:0;border-radius:16px;background:var(--surface2);padding:14px 16px;margin-bottom:10px;
+  box-shadow:inset 0 0 0 1px rgba(120,160,175,.18)}
+.set-name{font-size:16px}
+.set-val{font-size:23px;color:var(--accent2)}
+.summary{border-radius:16px;padding:15px 17px;background:linear-gradient(135deg,var(--surface2),transparent);
+  box-shadow:inset 3px 0 0 var(--accent)}
+.warn{border-radius:16px;padding:14px 16px}
+.hxv-band{border-radius:16px;background:var(--surface2);box-shadow:inset 3px 0 0 var(--amber)}
+.evap-box{border-radius:16px;border-color:rgba(120,160,175,.3)}
+.verdict-box{border-radius:16px;padding:16px 18px}
+.verdict-box .v-title{font-size:25px}
+.fault-btn,.tool-btn{border-radius:999px;box-shadow:var(--shadow)}
+.tool-btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));border:0}
+.cycle-wrap{border-radius:16px}
+.lesson-card{border-radius:22px}
+.foot{text-align:center;padding:8px 18px 0}
+
+@media(max-width:640px){
+  .wrap{padding:10px 10px 48px}
+  .card{padding:18px 16px}
+  .diagram{padding:18px 10px 12px}
+  .sys-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .toolbar .field{min-width:0;flex:1 1 140px}
+}
+@media (prefers-reduced-motion: reduce){.pick{transition:none}}
+.diagram .chip input{font-size:14px}
+.set-top{flex-wrap:nowrap}
+.set-val{font-size:21px}
+
+
 </style>
 </head>
 <body>
@@ -261,7 +431,7 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
     <h1 data-es="Frío y Calculado">Cold &amp; Calculated</h1>
     <p data-es="Elige el sistema en el que estás trabajando, ingresa las temperaturas que debe mantener y las condiciones en las que opera, y esta herramienta calcula cuáles <strong>deberían</strong> ser las presiones y los ajustes de control para cumplir esa demanda. Cada presión sale de la tabla presión temperatura (PT) del refrigerante, calculada igual que lo harías en papel, y cada resultado se actualiza en vivo mientras escribes.">Pick the system you are working on, enter the temperatures it has to hold and the conditions it runs in, and this tool works out what the pressures and control settings <strong>should</strong> be to meet that demand. Every pressure comes off the refrigerant's pressure temperature (PT) chart, worked out the same way you would do it on paper, and every result updates live as you type.</p>
     <p data-es="<strong>Modo de lecturas de campo:</strong> también funciona al revés. Ingresa lo que realmente estás <strong>leyendo</strong> en los manómetros en las casillas naranjas de LECTURA de cualquier diagrama, y la herramienta convierte esa lectura con la misma tabla PT, la marca en el diagrama, actualiza los estados del interruptor y del compresor, y te da un veredicto en palabras claras contra tus objetivos."><strong>Field readings mode:</strong> it also works the other way round. Enter what you are actually <strong>reading</strong> on the gauges into the orange READING boxes on any diagram, and the tool converts that reading through the same PT chart, pins it on the diagram, updates the switch and compressor states, and gives you a plain words verdict against your targets.</p>
-    <p data-es="<strong>Siete sistemas cubiertos:</strong> un serpentín (TXV), varios serpentines con EPR, amoníaco recirculado por bomba, evaporador inundado (tanque separador), tambor de bombeo, amoníaco de dos etapas, y secundario de salmuera y glicol."><strong>Seven systems covered:</strong> Single Coil (TXV), Multiple Coils with EPRs, Ammonia Pumped Recirculated, Flooded Evaporator (Surge Drum), Pumper Drum, Two-Stage Ammonia, and Brine and Glycol Secondary.</p>
+    <p data-es="<strong>Doce sistemas cubiertos:</strong> un serpentín (TXV), varios serpentines con EPR, amoníaco recirculado por bomba, recirculadores de dos temperaturas, evaporador inundado, tambor de bombeo, amoníaco de dos etapas, DX con acumulador y CPR, tornillo economizado, rack en paralelo, cascada CO2 y amoníaco, y secundario de salmuera y glicol."><strong>Twelve systems covered:</strong> Single Coil (TXV), Multiple Coils with EPRs, Ammonia Pumped Recirculated, Two-Temperature Recirculators, Flooded Evaporator (Surge Drum), Pumper Drum, Two-Stage Ammonia, Accumulator and CPR DX, Economized Screw, Parallel Rack, CO2 and Ammonia Cascade, and Brine and Glycol Secondary.</p>
     <p data-es="<strong>Esta es una herramienta de capacitación y referencia de campo, no un sustituto de la ingeniería.</strong> Úsala para aprender las relaciones y obtener un primer ajuste para verificar, y luego confirma contra las instrucciones del fabricante del equipo y los procedimientos de tu planta antes de ajustar un control en un sistema en vivo."><strong>This is a training and field reference tool, not an engineering substitute.</strong> Use it to learn the relationships and to get a first setting to check, then verify against the equipment manufacturer's instructions and your plant procedures before you set a control on a live system.</p>
   </div>
 
@@ -274,6 +444,11 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
     <button type="button" class="pick" data-panel="pumper" aria-pressed="false"><span class="pick-name" data-es="Tambor de bombeo">Pumper Drum</span><span class="pick-sub" data-es="Solo R-717. Sin bomba mecánica: la presión del gas de descarga mueve el líquido, en fases de llenado y transferencia">R-717 only. No mechanical pump: discharge gas pressure moves the liquid, in fill and transfer phases</span></button>
     <button type="button" class="pick" data-panel="twostage" aria-pressed="false"><span class="pick-name" data-es="Amoníaco de dos etapas">Two-Stage Ammonia</span><span class="pick-sub" data-es="Solo R-717. Etapa baja, interenfriador flash y etapa alta, con la presión intermedia por la regla de la media geométrica">R-717 only. Low stage, flash intercooler and high stage, with interstage pressure set by the geometric mean rule</span></button>
     <button type="button" class="pick" data-panel="brine" aria-pressed="false"><span class="pick-name" data-es="Secundario de salmuera y glicol">Brine and Glycol Secondary</span><span class="pick-sub" data-es="Un enfriador enfría salmuera o glicol y una bomba lo circula a la carga; el compresor siempre corre más frío que la carga que atiende">A chiller cools brine or glycol and a pump loops it to the load; the compressor always runs colder than the load it serves</span></button>
+    <button type="button" class="pick" data-panel="twotemp" aria-pressed="false"><span class="pick-name">Two-Temperature Recirculators</span><span class="pick-sub">R-717 high temp vessel plus low temp vessel, each with its own pumps, level and suction regulator</span></button>
+    <button type="button" class="pick" data-panel="accumulator" aria-pressed="false"><span class="pick-name">Accumulator and CPR DX</span><span class="pick-sub">DX coil, suction accumulator for liquid protection, crankcase pressure regulator limiting pulldown load</span></button>
+    <button type="button" class="pick" data-panel="economized" aria-pressed="false"><span class="pick-name">Economized Screw</span><span class="pick-sub">R-717 screw with side port flash economizer, interstage pressure by geometric mean</span></button>
+    <button type="button" class="pick" data-panel="parallel" aria-pressed="false"><span class="pick-name">Parallel Rack</span><span class="pick-sub">Multiple compressors on a common suction header, staging by unloaders or VFD, never slide valves on a recip rack</span></button>
+    <button type="button" class="pick" data-panel="cascade" aria-pressed="false"><span class="pick-name">CO2 / Ammonia Cascade</span><span class="pick-sub">CO2 low side condenses into the ammonia high side through the cascade heat exchanger</span></button>
   </div>
 
   <!-- ============ MODULE 1: SINGLE EVAPORATOR ============ -->
@@ -487,8 +662,27 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
     </div>
 
     <div class="card">
+      <h3>HXV target by evaporator type</h3>
+      <p>There is no single HXV superheat number for every coil. Pick the evaporator type, or set your own band from the equipment maker or plant standard. The band is for the coil outlet or valve bank measurement point. It is <strong>not</strong> a target of zero superheat at the compressor: the vessel separates liquid, and compressor suction superheat is a separate protection check.</p>
+      <div class="sys-grid">
+        <div class="field"><label for="s3EvapType">Evaporator type</label>
+          <select id="s3EvapType">
+            <option value="unit" selected>Overfeed unit cooler</option>
+            <option value="blast">Blast freezer / high load coil</option>
+            <option value="flooded">Flooded coil (level controlled)</option>
+            <option value="process">Plate / process evaporator</option>
+            <option value="dx">Ammonia DX with TXV (not HXV)</option>
+            <option value="custom">Custom band</option>
+          </select></div>
+        <div class="field"><label for="s3HxvLo">Custom low °F</label><input type="number" id="s3HxvLo" step="0.5" value="1"></div>
+        <div class="field"><label for="s3HxvHi">Custom high °F</label><input type="number" id="s3HxvHi" step="0.5" value="3"></div>
+      </div>
+      <div class="hxv-band" id="s3HxvTargetOut"></div>
+    </div>
+
+    <div class="card">
       <h3 data-es="Ajuste de la válvula de expansión manual (HXV)">Adjusting the hand expansion valve (HXV)</h3>
-      <p data-es="La HXV en la línea de alimentación de líquido dosifica el líquido que entra al serpentín de sobrealimentación, y la temperatura de succión en el banco de válvulas te dice cómo va. Un serpentín de sobrealimentación bien alimentado corre con <strong>succión húmeda</strong>: poco o ningún sobrecalentamiento a la salida del serpentín, porque el líquido sigue hirviendo en la línea de retorno camino al recipiente. El diagrama lee el sobrecalentamiento por ti, desde la temperatura de succión que ingresas contra la temperatura de saturación del serpentín.">The HXV on the liquid feed line meters liquid into the overfeed coil, and the suction temperature at the valve bank tells you how it is doing. A properly fed overfeed coil runs a <strong>wet suction</strong>: little to no superheat at the coil outlet, because liquid is still boiling off in the return line on the way back to the vessel. The diagram reads the superheat for you, from the suction temperature you enter against the coil saturation temperature.</p>
+      <p data-es="La HXV en la línea de alimentación de líquido dosifica el líquido que entra al serpentín de sobrealimentación, y la temperatura de succión en el banco de válvulas te dice cómo va. Un serpentín de sobrealimentación bien alimentado corre con <strong>retorno húmedo</strong>: sobrecalentamiento bajo a la salida, dentro de la banda de ese tipo de evaporador, nunca un objetivo fijo de cero, porque el líquido sigue hirviendo en la línea de retorno camino al recipiente. El diagrama lee el sobrecalentamiento por ti, desde la temperatura de succión que ingresas contra la temperatura de saturación del serpentín.">The HXV on the liquid feed line meters liquid into the overfeed coil, and the suction temperature at the valve bank tells you how it is doing. A properly fed overfeed coil runs a <strong>wet return</strong>: low superheat at the coil outlet, inside the band for that evaporator type above, never a blanket zero target, because liquid is still boiling off in the return line on the way back to the vessel. The diagram reads the superheat for you, from the suction temperature you enter against the coil saturation temperature.</p>
       <p data-es="Ajusta la HXV en <strong>pasos pequeños, un cuarto de vuelta a la vez</strong>, y deja que el sistema se estabilice antes de juzgar el resultado. Demasiado abierta se muestra como retorno de líquido: escarcha corriendo hacia el recipiente, una línea de succión sudando y arrastre de líquido que puede llegar al compresor. Demasiado cerrada deja el serpentín hambriento: el sobrecalentamiento sube, la capacidad cae y el espacio se calienta aunque el recipiente esté justo en temperatura.">Adjust the HXV in <strong>small steps, a quarter turn at a time</strong>, then let the system settle before you judge the result. Too far open shows up as floodback: frost running back toward the vessel, a sweating suction line, and liquid carryover that can reach the compressor. Too far closed starves the coil: superheat climbs, capacity falls, and the space warms up even though the vessel sits right on temperature.</p>
     </div>
   </section>
@@ -766,6 +960,46 @@ select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;bord
     </div>
   </section>
 
+  <section class="panel" id="panel-twotemp">
+    <div class="diagram"><h2>Two-temperature recirculators</h2><p>High temperature and low temperature ammonia vessels on one plant. Each vessel holds its own temperature, level and pump circuit. Low temp boosters commonly discharge into the high temp vessel or interstage, and high stage machines pull from there to the condenser.</p>
+      <div class="sys-grid"><div class="field"><label for="s8HtT">High temp vessel °F</label><input type="number" id="s8HtT" step="1" value="20"></div><div class="field"><label for="s8LtT">Low temp vessel °F</label><input type="number" id="s8LtT" step="1" value="-20"></div><div class="field"><label for="s8Cond">Condensing °F</label><input type="number" id="s8Cond" step="1" value="95"></div><div class="field"><label for="s8Drop">Suction drop psi</label><input type="number" id="s8Drop" step="0.5" value="2"></div></div>
+    </div>
+    <div class="card"><h3>What it should be</h3><div class="set-list" id="twotempSets"></div><div id="twotempWarn"></div><p class="summary" id="twotempSummary"></p></div>
+    <div class="card"><h3>Operator notes</h3><p>Set each suction regulator at its own vessel pressure. Do not judge the low temp vessel by the high temp gauge. A level problem, pump cavitation or a regulator holding back on one vessel starves only that temperature level, so troubleshoot vessel by vessel: level first, pump amps and discharge pressure, then regulator and suction valves.</p></div>
+  </section>
+
+  <section class="panel" id="panel-accumulator">
+    <div class="diagram"><h2>Accumulator and CPR DX</h2><p>Direct expansion coil with a suction accumulator to catch liquid before the compressor and a crankcase pressure regulator (CPR) that limits suction pressure at the compressor during pulldown, defrost recovery or high load.</p>
+      <div class="sys-grid"><div class="field"><label for="s9Ref">Refrigerant</label><select id="s9Ref"><option value="R717" selected>R-717 Ammonia</option><option value="R404A">R-404A</option><option value="R448A">R-448A</option><option value="R134a">R-134a</option><option value="R22">R-22</option><option value="R744">R-744 CO2</option></select></div><div class="field"><label for="s9EvapT">Evaporator °F</label><input type="number" id="s9EvapT" step="1" value="20"></div><div class="field"><label for="s9Cond">Condensing °F</label><input type="number" id="s9Cond" step="1" value="95"></div><div class="field"><label for="s9Sh">Target superheat °F</label><input type="number" id="s9Sh" step="0.5" value="10"></div><div class="field"><label for="s9Drop">Suction drop psi</label><input type="number" id="s9Drop" step="0.5" value="2"></div></div>
+    </div>
+    <div class="card"><h3>What it should be</h3><div class="set-list" id="accumulatorSets"></div><div id="accumulatorWarn"></div><p class="summary" id="accumulatorSummary"></p></div>
+    <div class="card"><h3>Operator notes</h3><p>The accumulator is protection, not a control: steady liquid in it means the coil is overfed, the TXV bulb is wrong, or load dropped faster than the valve could close. The CPR caps compressor suction pressure, so coil pressure can sit higher than compressor suction while it throttles. Set CPR from the compressor maker limit, then confirm superheat at the coil outlet and again at the compressor.</p></div>
+  </section>
+
+  <section class="panel" id="panel-economized">
+    <div class="diagram"><h2>Economized screw</h2><p>Ammonia screw compressor with a side port. Flash gas from the economizer vessel enters the rotor pocket partway through compression, and cooled liquid feeds the evaporator, cutting flash loss at low suction temperatures.</p>
+      <div class="sys-grid"><div class="field"><label for="s10EvapT">Evaporating °F</label><input type="number" id="s10EvapT" step="1" value="-20"></div><div class="field"><label for="s10Cond">Condensing °F</label><input type="number" id="s10Cond" step="1" value="95"></div><div class="field"><label for="s10Drop">Suction drop psi</label><input type="number" id="s10Drop" step="0.5" value="2"></div></div>
+    </div>
+    <div class="card"><h3>What it should be</h3><div class="set-list" id="economizedSets"></div><div id="economizedWarn"></div><p class="summary" id="economizedSummary"></p></div>
+    <div class="card"><h3>Operator notes</h3><p>Side port pressure tracks interstage pressure, it is not set by a hand valve to a fixed number year round. If economizer level is lost, the side port can pull vapor or push liquid where it does not belong. Confirm level control, side port check valve and liquid feed temperature before blaming the compressor.</p></div>
+  </section>
+
+  <section class="panel" id="panel-parallel">
+    <div class="diagram"><h2>Parallel rack</h2><p>Several compressors share one suction header and one discharge header. Capacity stages on suction pressure. Recip racks stage with cylinder unloaders and machine staging, or a VFD on the lead machine. Slide valves belong to screw compressors, not recip racks.</p>
+      <div class="sys-grid"><div class="field"><label for="s11Ref">Refrigerant</label><select id="s11Ref"><option value="R717" selected>R-717 Ammonia</option><option value="R404A">R-404A</option><option value="R448A">R-448A</option><option value="R134a">R-134a</option><option value="R22">R-22</option><option value="R744">R-744 CO2</option></select></div><div class="field"><label for="s11EvapT">Coldest coil °F</label><input type="number" id="s11EvapT" step="1" value="-20"></div><div class="field"><label for="s11Cond">Condensing °F</label><input type="number" id="s11Cond" step="1" value="95"></div><div class="field"><label for="s11Count">Compressors on rack</label><input type="number" id="s11Count" step="1" value="4"></div><div class="field"><label for="s11Band">Staging band psi</label><input type="number" id="s11Band" step="0.5" value="2"></div><div class="field"><label for="s11Drop">Suction drop psi</label><input type="number" id="s11Drop" step="0.5" value="2"></div></div>
+    </div>
+    <div class="card"><h3>What it should be</h3><div class="set-list" id="parallelSets"></div><div id="parallelWarn"></div><p class="summary" id="parallelSummary"></p></div>
+    <div class="card"><h3>Operator notes</h3><p>Keep the staging band tight enough for the temperature level. A wide supermarket HFC band copied onto low temp ammonia is a huge saturation swing. Stage fewer machines and load them properly instead of loafing every machine unloaded, and rotate lead so run hours and oil return stay even.</p></div>
+  </section>
+
+  <section class="panel" id="panel-cascade">
+    <div class="diagram"><h2>CO2 / ammonia cascade</h2><p>CO2 does the low temperature work and condenses in the cascade heat exchanger. Ammonia evaporates on the other side of that exchanger and carries the heat to the condenser. Two refrigerants, two pressure worlds, one approach temperature between them.</p>
+      <div class="sys-grid"><div class="field"><label for="s12Co2EvapT">CO2 evaporating °F</label><input type="number" id="s12Co2EvapT" step="1" value="-30"></div><div class="field"><label for="s12Co2CondT">CO2 condensing °F</label><input type="number" id="s12Co2CondT" step="1" value="20"></div><div class="field"><label for="s12Approach">Cascade approach °F</label><input type="number" id="s12Approach" step="1" value="10"></div><div class="field"><label for="s12Nh3Cond">NH3 condensing °F</label><input type="number" id="s12Nh3Cond" step="1" value="95"></div></div>
+    </div>
+    <div class="card"><h3>What it should be</h3><div class="set-list" id="cascadeSets"></div><div id="cascadeWarn"></div><p class="summary" id="cascadeSummary"></p></div>
+    <div class="card"><h3>Operator notes</h3><p>CO2 pressures are hundreds of psi, so relief, standstill pressure and trapped liquid rules are different from ammonia. Never trap liquid CO2 between closed valves without relief. If cascade approach widens, check exchanger fouling, ammonia level and feed, and CO2 charge before lowering ammonia suction and paying for it in power.</p></div>
+  </section>
+
   <div class="lesson-overlay" id="lessonOverlay" role="dialog" aria-modal="true" aria-labelledby="lessonTitle"><div class="lesson-card"><button type="button" class="tool-btn" id="lessonClose" style="float:right" data-es="Cerrar">Close</button><h3 id="lessonTitle">Part</h3><h4 data-es="Qué hace">What it does</h4><p id="lessonDoes"></p><h4 data-es="Qué debería marcar en esta configuración">What it should read in this setup</h4><p id="lessonShould"></p><h4 data-es="Qué sale mal">What goes wrong</h4><p id="lessonWrong"></p></div></div>
   <p class="foot" data-es="Las presiones de saturación salen de datos PT estándar publicados (calculados con la librería de propiedades termodinámicas CoolProp, los mismos datos detrás del deslizador PT de Refrigeration Tools) y se interpolan entre puntos de la tabla en la herramienta. Para las mezclas R-404A y R-448A, cada presión sale de la columna de punto de rocío. Verifica siempre contra la tabla del fabricante del refrigerante y la placa del equipo antes de ajustar controles o tomar decisiones de seguridad. La herramienta corre por completo en tu navegador: nada de lo que ingresas se guarda ni se envía a ningún lado.">Saturation pressures come from standard published PT data (computed from the CoolProp thermodynamic property library, the same data behind the Refrigeration Tools PT slider) and are interpolated between chart points in the tool. For the blends R-404A and R-448A, every pressure comes off the dew point column. Always verify against the refrigerant manufacturer's chart and the equipment nameplate before setting controls or making safety decisions. The tool runs entirely in your browser: nothing you enter is saved or sent anywhere.</p>
 </div>
@@ -819,13 +1053,26 @@ function readVal(id){
   var v = parseFloat(el.value);
   return isNaN(v) ? NaN : v;
 }
-function shGuidanceOverfeed(sh){
-  if(sh <= 0) return L("That is floodback territory: liquid is leaving the coil unboiled. Close the hand expansion valve a quarter turn, let it settle, and watch frost stop running back down the suction line.",
-    "Eso es territorio de retorno de líquido: el líquido está saliendo del serpentín sin hervir. Cierra la válvula de expansión manual un cuarto de vuelta, deja que se estabilice y observa cómo la escarcha deja de bajar por la línea de succión.");
-  if(sh <= 2) return L("That is a wet, well fed coil for an overfeed system, little to no superheat at the outlet, which is what you want here.",
-    "Ese es un serpentín húmedo y bien alimentado para un sistema de sobrealimentación, con poco o ningún sobrecalentamiento a la salida, que es lo que buscas aquí.");
-  if(sh <= 5) return L("That is a little dry for an overfeed coil. The coil may be starting to starve. Open the hand expansion valve a quarter turn, let it settle, and recheck.",
-    "Eso está un poco seco para un serpentín de sobrealimentación. El serpentín puede estar empezando a quedar hambriento. Abre la válvula de expansión manual un cuarto de vuelta, deja que se estabilice y vuelve a revisar.");
+var HXV_BANDS={
+  unit:{lo:1,hi:3,label:"Overfeed unit cooler",why:"Wet return with a small margin. Below the band risks excess liquid return and vessel level swings, above it the coil starts drying out."},
+  blast:{lo:2,hi:5,label:"Blast freezer / high load coil",why:"High and swinging load needs more margin so pulldown and door openings do not flood the return."},
+  flooded:{lo:0,hi:2,label:"Flooded coil",why:"Level is the control, superheat is information only. Do not chase a superheat number with the feed valve."},
+  process:{lo:2,hi:4,label:"Plate / process evaporator",why:"Process load and distribution vary, confirm against the exchanger maker. Uneven distribution can hide behind a good average reading."},
+  dx:{lo:8,hi:12,label:"Ammonia DX with TXV",why:"This is TXV territory, not HXV overfeed. A DX coil must leave dry, so the band is far higher."}
+};
+function hxvBand(){
+  var t=$("s3EvapType")?$("s3EvapType").value:"unit";
+  if(t==="custom"){var lo=num("s3HxvLo",1),hi=num("s3HxvHi",3);if(hi<lo){var x=lo;lo=hi;hi=x;}return{lo:lo,hi:hi,label:"Custom band",why:"Your plant or maker band. It overrides the presets."};}
+  return HXV_BANDS[t]||HXV_BANDS.unit;
+}
+function shGuidanceOverfeed(sh,band){
+  band=band||{lo:1,hi:3,label:"Overfeed coil"};
+  if(sh < band.lo) return L("That is below your " + band.lo + " to " + band.hi + " °F band for a " + band.label.toLowerCase() + ". At the coil outlet that means excess liquid in the return. It is not a zero superheat target, and it is never judged at the compressor. Close the hand expansion valve a quarter turn, let it settle, and watch vessel level and frost line.",
+    "Eso está bajo tu banda de " + band.lo + " a " + band.hi + " °F. Cierra la HXV un cuarto de vuelta, deja que se estabilice y vigila nivel y escarcha.");
+  if(sh <= band.hi) return L("That sits inside your " + band.lo + " to " + band.hi + " °F band for a " + band.label.toLowerCase() + " at the coil outlet or valve bank. That is the measurement point this band belongs to. Compressor suction superheat is a separate check after the vessel.",
+    "Eso queda dentro de tu banda de " + band.lo + " a " + band.hi + " °F en la salida del serpentín. El sobrecalentamiento en el compresor es una revisión aparte.");
+  if(sh <= band.hi + 3) return L("That is a little dry against your " + band.lo + " to " + band.hi + " °F band. The coil may be starting to starve. Open the hand expansion valve a quarter turn, let it settle, and recheck.",
+    "Eso está un poco seco contra tu banda. Abre la HXV un cuarto de vuelta, deja que se estabilice y vuelve a revisar.");
   return L("That coil is starving at that superheat. Open the hand expansion valve a quarter turn at a time, let the system settle between moves, and check the coil is not frosted up or short of liquid for another reason first.",
     "Ese serpentín está hambriento con ese sobrecalentamiento. Abre la válvula de expansión manual un cuarto de vuelta a la vez, deja que el sistema se estabilice entre movimientos, y primero revisa que el serpentín no esté bloqueado de escarcha ni corto de líquido por otra razón.");
 }
@@ -952,6 +1199,7 @@ function applyLang(){
   if(typeof calcS5 === "function") calcS5();
   if(typeof calcS6 === "function") calcS6();
   if(typeof calcS7 === "function") calcS7();
+  if(typeof calcS8 === "function"){calcS8();calcS9();calcS10();calcS11();calcS12();}
   if(typeof renderPhase5 === "function") renderPhase5();
   if(typeof applyAllStates === "function") setTimeout(applyAllStates, 30);
 }
@@ -1501,6 +1749,8 @@ function calcS3(){
     L("The PT chart pressure for R-717 at your " + fmtT(condUsed) + " condensing temperature. Set the compressor's high pressure cut-out from this side of the machine, with the manufacturer's margin, never from the vessel pressure.",
       "La presión de la tabla PT para R-717 a tu temperatura de condensación de " + fmtT(condUsed) + ". Ajusta el paro de alta presión del compresor desde este lado de la máquina, con el margen del fabricante, nunca desde la presión del recipiente."));
   $("s3Sets").innerHTML = rows;
+  var hb=hxvBand(), hbEl=$("s3HxvTargetOut");
+  if(hbEl) hbEl.innerHTML="<strong>"+hb.label+": aim "+hb.lo+" to "+hb.hi+" °F</strong> at the coil outlet or valve bank. "+hb.why+" Measure pressure and temperature at the same point. Zero is not the goal, and compressor suction is judged separately after the vessel separates liquid.";
 
   var sprIn = $("s3SprSet");
   if(document.activeElement !== sprIn) sprIn.value = pVessel.toFixed(1);
@@ -1547,7 +1797,7 @@ function calcS3(){
     }
     if(!isNaN(rd3SH)){
       v3 += '<p style="margin-top:10px">' + L('<strong>Superheat from your readings at the valve bank:</strong> suction temp reading ' + fmtT(rd3SuctT) + ' minus saturation ' + fmtT(rd3SuctSat) + ' from your suction pressure reading gives <span class="read-sh">SUPERHEAT ' + fmtT(rd3SH) + '</span>',
-        '<strong>Sobrecalentamiento desde tus lecturas en el banco de válvulas:</strong> la lectura de temperatura de succión de ' + fmtT(rd3SuctT) + ' menos la saturación de ' + fmtT(rd3SuctSat) + ' de tu lectura de presión de succión da <span class="read-sh">SOBRECALENTAMIENTO ' + fmtT(rd3SH) + '</span>') + '</p><p>' + shGuidanceOverfeed(rd3SH) + ' ' + L('The HXV is currently shown at ' + (Math.round(hxv3*100)/100) + ' turns open: adjust it a quarter turn at a time and let the system settle.',
+        '<strong>Sobrecalentamiento desde tus lecturas en el banco de válvulas:</strong> la lectura de temperatura de succión de ' + fmtT(rd3SuctT) + ' menos la saturación de ' + fmtT(rd3SuctSat) + ' de tu lectura de presión de succión da <span class="read-sh">SOBRECALENTAMIENTO ' + fmtT(rd3SH) + '</span>') + '</p><p>' + shGuidanceOverfeed(rd3SH, hxvBand()) + ' ' + L('The HXV is currently shown at ' + (Math.round(hxv3*100)/100) + ' turns open: adjust it a quarter turn at a time and let the system settle.',
         'La HXV se muestra actualmente a ' + (Math.round(hxv3*100)/100) + ' vueltas abierta: ajústala un cuarto de vuelta a la vez y deja que el sistema se estabilice.') + '</p>';
     } else if(!isNaN(rd3SuctP)){
       v3 += '<p style="margin-top:10px">' + L('Valve bank suction READING of ' + fmtP(rd3SuctP) + ' is about ' + fmtT(rd3SuctSat) + ' saturation. That pressure is the one to compare with the vessel target pressure of ' + fmtP(pVessel) + '.',
@@ -2921,6 +3171,79 @@ $("panel-pumper").addEventListener("input", calcS5); $("panel-pumper").addEventL
 $("panel-twostage").addEventListener("input", calcS6); $("panel-twostage").addEventListener("change", calcS6);
 $("panel-brine").addEventListener("input", calcS7); $("panel-brine").addEventListener("change", calcS7);
 calcS4(); calcS5(); calcS6(); calcS7();
+
+
+/* ===== Modules 8 to 12: every operator system selectable ===== */
+function calcS8(){
+  var ht=num("s8HtT",20),lt=num("s8LtT",-20),cond=num("s8Cond",95),drop=Math.max(0,num("s8Drop",2));
+  var pHt=pressAt("R717",ht),pLt=pressAt("R717",lt),pDis=pressAt("R717",cond);
+  var rows="";
+  rows+=setRow("High temp vessel and regulator",fmtP(pHt),"R-717 saturation at "+fmtT(ht)+". Set the high temp vessel suction regulator here.");
+  rows+=setRow("Low temp vessel and regulator",fmtP(pLt),"R-717 saturation at "+fmtT(lt)+". Set the low temp vessel suction regulator here, not from the high temp gauge.");
+  rows+=setRow("Low temp compressor suction",fmtP(pLt-drop),"Low temp vessel pressure minus "+drop.toFixed(1)+" psi suction drop.");
+  rows+=setRow("Booster discharge / high stage suction",fmtP(pHt),"Low stage machines discharge toward the high temp vessel or interstage at about this pressure, before line and valve drops.");
+  rows+=setRow("Discharge pressure",fmtP(pDis),"R-717 saturation at "+fmtT(cond)+" condensing.");
+  $("twotempSets").innerHTML=rows;
+  $("twotempWarn").innerHTML=(lt>=ht)?'<div class="warn red"><strong>Check the vessels:</strong> low temp is not colder than high temp, so the two levels collapse into one.</div>':"";
+  $("twotempSummary").innerHTML="<strong>Set it like this:</strong> high temp vessel "+fmtP(pHt)+" at "+fmtT(ht)+", low temp vessel "+fmtP(pLt)+" at "+fmtT(lt)+", discharge near "+fmtP(pDis)+". Each vessel gets its own level, pumps and regulator setting.";
+}
+function calcS9(){
+  var ref=$("s9Ref").value,ev=num("s9EvapT",20),cond=num("s9Cond",95),sh=num("s9Sh",10),drop=Math.max(0,num("s9Drop",2));
+  var pEv=pressAt(ref,ev),pDis=pressAt(ref,cond);
+  var rows="";
+  rows+=setRow("Evaporator pressure",fmtP(pEv),PT[ref].label+" saturation at "+fmtT(ev)+".");
+  rows+=setRow("Coil outlet temp at target superheat",fmtT(ev+sh),"Evaporating "+fmtT(ev)+" plus "+sh.toFixed(1)+" °F superheat, measured at the coil outlet.");
+  rows+=setRow("CPR starting point",fmtP(pEv-drop),"Compressor side suction after "+drop.toFixed(1)+" psi drop. Final CPR setting comes from the compressor maker maximum suction limit, this only shows where normal running sits.");
+  rows+=setRow("Discharge pressure",fmtP(pDis),PT[ref].label+" saturation at "+fmtT(cond)+" condensing.");
+  $("accumulatorSets").innerHTML=rows;
+  $("accumulatorWarn").innerHTML=(sh<5)?'<div class="warn"><strong>Low DX superheat:</strong> under 5 °F on a DX coil leaves little margin before liquid reaches the accumulator and compressor.</div>':"";
+  $("accumulatorSummary").innerHTML="<strong>Set it like this:</strong> coil at "+fmtP(pEv)+", outlet near "+fmtT(ev+sh)+", CPR verified against the compressor maker limit, accumulator dry in steady running.";
+}
+function calcS10(){
+  var ev=num("s10EvapT",-20),cond=num("s10Cond",95),drop=Math.max(0,num("s10Drop",2));
+  var pS=pressAt("R717",ev),pD=pressAt("R717",cond);
+  var pSide=Math.sqrt(Math.max(1,pS+14.7)*Math.max(1,pD+14.7))-14.7;
+  var tSide=tempAtPress("R717",pSide);
+  var rows="";
+  rows+=setRow("Compressor suction",fmtP(pS-drop),"Vessel "+fmtP(pS)+" at "+fmtT(ev)+" minus "+drop.toFixed(1)+" psi drop.");
+  rows+=setRow("Side port / economizer pressure",fmtP(pSide),"Geometric mean of suction and discharge absolute pressure. Economizer vessel sits near "+fmtT(tSide)+" saturation.");
+  rows+=setRow("Liquid feed temperature",fmtT(tSide),"Liquid leaving the economizer is cooled toward this temperature before the evaporator feed valve.");
+  rows+=setRow("Discharge pressure",fmtP(pD),"R-717 saturation at "+fmtT(cond)+" condensing.");
+  rows+=setRow("Compression ratio",((pD+14.7)/Math.max(1,pS-drop+14.7)).toFixed(2)+" : 1","Discharge absolute over suction absolute. Economizing earns its keep as this ratio climbs.");
+  $("economizedSets").innerHTML=rows; $("economizedWarn").innerHTML="";
+  $("economizedSummary").innerHTML="<strong>Set it like this:</strong> suction "+fmtP(pS-drop)+", side port near "+fmtP(pSide)+" ("+fmtT(tSide)+" saturation), discharge "+fmtP(pD)+". Level in the economizer is the control to watch.";
+}
+function calcS11(){
+  var ref=$("s11Ref").value,ev=num("s11EvapT",-20),cond=num("s11Cond",95),n=Math.max(1,Math.round(num("s11Count",4))),band=Math.max(0,num("s11Band",2)),drop=Math.max(0,num("s11Drop",2));
+  var pH=pressAt(ref,ev),pD=pressAt(ref,cond);
+  var swing=tempAtPress(ref,pH+band)-ev;
+  var rows="";
+  rows+=setRow("Suction header target",fmtP(pH),PT[ref].label+" saturation at coldest coil "+fmtT(ev)+". Warmer coils hold back with EPRs.");
+  rows+=setRow("Compressor suction",fmtP(pH-drop),"Header minus "+drop.toFixed(1)+" psi drop.");
+  rows+=setRow("Staging band",band.toFixed(1)+" psi","That band is about "+swing.toFixed(1)+" °F of saturation swing at this temperature. Judge the band in degrees, not just psi.");
+  rows+=setRow("Discharge header",fmtP(pD),PT[ref].label+" saturation at "+fmtT(cond)+" condensing.");
+  rows+=setRow("Machines on rack",String(n),"Stage by unloaders, VFD lead, then machine staging. Recip racks do not have slide valves.");
+  $("parallelSets").innerHTML=rows;
+  $("parallelWarn").innerHTML=(swing>6)?'<div class="warn"><strong>Wide band:</strong> '+band.toFixed(1)+' psi here swings saturation about '+swing.toFixed(1)+' °F. That is a copied supermarket band problem on a cold system.</div>':"";
+  $("parallelSummary").innerHTML="<strong>Set it like this:</strong> header "+fmtP(pH)+", staging inside "+band.toFixed(1)+" psi ("+swing.toFixed(1)+" °F swing), discharge "+fmtP(pD)+", fewer machines loaded properly over every machine loafing.";
+}
+function calcS12(){
+  var co2Ev=num("s12Co2EvapT",-30),co2Cond=num("s12Co2CondT",20),appr=Math.max(0,num("s12Approach",10)),nh3Cond=num("s12Nh3Cond",95);
+  var nh3Ev=co2Cond-appr;
+  var rows="";
+  rows+=setRow("CO2 suction",fmtP(pressAt("R744",co2Ev)),"R-744 saturation at "+fmtT(co2Ev)+".");
+  rows+=setRow("CO2 discharge / condensing",fmtP(pressAt("R744",co2Cond)),"R-744 saturation at "+fmtT(co2Cond)+" in the cascade exchanger.");
+  rows+=setRow("Ammonia evaporating in cascade",fmtT(nh3Ev),"CO2 condensing "+fmtT(co2Cond)+" minus "+appr.toFixed(1)+" °F approach.");
+  rows+=setRow("Ammonia suction",fmtP(pressAt("R717",nh3Ev)),"R-717 saturation at "+fmtT(nh3Ev)+".");
+  rows+=setRow("Ammonia discharge",fmtP(pressAt("R717",nh3Cond)),"R-717 saturation at "+fmtT(nh3Cond)+" condensing.");
+  $("cascadeSets").innerHTML=rows;
+  $("cascadeWarn").innerHTML=(appr>15)?'<div class="warn"><strong>Wide cascade approach:</strong> over 15 °F usually means fouling, ammonia feed or level trouble, or CO2 charge trouble. Fix the exchanger before dropping ammonia suction.</div>':"";
+  $("cascadeSummary").innerHTML="<strong>Set it like this:</strong> CO2 "+fmtP(pressAt("R744",co2Ev))+" to "+fmtP(pressAt("R744",co2Cond))+", ammonia evaporating at "+fmtT(nh3Ev)+" and "+fmtP(pressAt("R717",nh3Ev))+", discharge "+fmtP(pressAt("R717",nh3Cond))+".";
+}
+[["panel-twotemp",calcS8],["panel-accumulator",calcS9],["panel-economized",calcS10],["panel-parallel",calcS11],["panel-cascade",calcS12]].forEach(function(x){
+  var el=$(x[0]); if(el){el.addEventListener("input",x[1]);el.addEventListener("change",x[1]);}
+});
+calcS8();calcS9();calcS10();calcS11();calcS12();
 
 /* ================= Init ================= */
 calcS1();

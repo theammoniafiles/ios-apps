@@ -1,5 +1,8 @@
 {
   "appId": "com.theammoniafiles.projects",
   "appName": "Project Manager",
-  "webDir": "www"
+  "webDir": "www",
+  "android": {
+    "zoomEnabled": true
+  }
 }
