@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import Capacitor
 import CoreMotion
 
@@ -32,5 +33,13 @@ public class MagnetometerPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func stop(_ call: CAPPluginCall) {
         motionManager.stopMagnetometerUpdates()
         call.resolve()
+    }
+}
+
+// Local plugins are not in capacitor.config packageClassList, so auto
+// registration never loads this one. Register the instance explicitly.
+class MainViewController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(MagnetometerPlugin())
     }
 }

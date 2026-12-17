@@ -507,6 +507,9 @@ tr.near td{background:var(--amber-bg);font-weight:700}
         <div class="sub" id="coilStatusSub">Calibrating automatically — hold the phone away from the coil for a moment, then press it to the coil.</div>
       </div>
 
+      <div id="coilRaw" style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;text-align:center;margin:10px 0 2px">— µT</div>
+      <div id="coilSource" style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:8px">Sensor: starting…</div>
+      <button type="button" id="coilRecal" class="btn" style="display:block;margin:0 auto 12px">Recalibrate baseline</button>
       <div class="lbl" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Magnetic field strength</div>
       <div class="meter-wrap"><div class="meter-fill" id="meterFill"></div></div>
       <div class="meter-scale"><span>0 µT</span><span>Earth ≈ 25–65 µT</span><span>300 µT</span></div>
@@ -1628,6 +1631,7 @@ function onField(x,y,z){
   var mag=Math.sqrt(x*x+y*y+z*z);
   lastMag=mag;
   $("fieldTotal").textContent=fmt(mag,0);
+  var rawEl=$("coilRaw"); if(rawEl) rawEl.textContent=fmt(mag,0)+" µT  (x "+fmt(x,0)+" · y "+fmt(y,0)+" · z "+fmt(z,0)+")";
   $("fieldAxes").textContent=fmt(x,0)+"/"+fmt(y,0)+"/"+fmt(z,0);
   var pct=Math.min(100, mag/300*100);
   var fill=$("meterFill"); fill.style.width=pct+"%";
@@ -1650,13 +1654,13 @@ function onField(x,y,z){
   if(baseline!==null){
     var delta=mag-baseline;
     $("fieldDelta").textContent=fmt(delta,0);
-    fill.classList.toggle("hot", delta>=25);
-    if(delta>=25){
+    fill.classList.toggle("hot", Math.abs(delta)>=25);
+    if(Math.abs(delta)>=25){
       twirlSet("on", delta);
-      setStatus("status-on","Energized","Field is "+fmt(delta,0)+" µT above background — that coil is powered. Cycle the call off and watch it drop to prove it.");
-    } else if(delta>=10){
+      setStatus("status-on","Energized","Field moved "+fmt(delta,0)+" µT from background — that coil is powered. Cycle the call off and watch it drop to prove it.");
+    } else if(Math.abs(delta)>=10){
       twirlSet("weak", delta);
-      setStatus("status-weak","Weak field","Only "+fmt(delta,0)+" µT above background. Press the phone flat on the coil cap and try the top edge of the phone — or there may be a weak / partially shielded field.");
+      setStatus("status-weak","Weak field","Only "+fmt(delta,0)+" µT from background. Press the phone flat on the coil cap and try the top edge of the phone — or there may be a weak / partially shielded field.");
     } else {
       twirlSet("off", delta);
       setStatus("status-off","Not energized","Field is at background level — no sign this coil is powered. Confirm there's a call for the valve before condemning the coil.");
@@ -1676,8 +1680,12 @@ var nativeCoil=null, nativeListener=null, coilWatchdog=null;
 function startCoil(){
   if(running) return;
   var Cap=window.Capacitor;
+  if(Cap && Cap.isNativePlatform && Cap.isNativePlatform() && !(Cap.Plugins && Cap.Plugins.Magnetometer) && typeof Cap.registerPlugin==="function"){
+    try{ Cap.Plugins=Cap.Plugins||{}; Cap.Plugins.Magnetometer=Cap.registerPlugin("Magnetometer"); }catch(e){}
+  }
   if(Cap && Cap.Plugins && Cap.Plugins.Magnetometer){
     nativeCoil=Cap.Plugins.Magnetometer; running=true; lastMag=null;
+    var srcEl=$("coilSource"); if(srcEl) srcEl.textContent="Sensor: native magnetometer (live µT)";
     baseline=null; calibrating=true; calibSamples=[]; calibStart=Date.now();
     twirlStart(); twirlSet("listen",null);
     setStatus("status-off","Calibrating…","Sampling the background field — hold the phone away from the coil, motor, or steel for a moment.");
@@ -1752,6 +1760,8 @@ function startOrientationFallback(){
     if(h===null||h===undefined) return;
     orientSamples.push(h); if(orientSamples.length>30) orientSamples.shift();
     $("fieldTotal").textContent="n/a";
+    var rawEl2=$("coilRaw"); if(rawEl2) rawEl2.textContent="compass only, no µT";
+    var srcEl2=$("coilSource"); if(srcEl2) srcEl2.textContent="Sensor: compass fallback, native plugin not loaded";
     $("fieldAxes").textContent="heading "+fmt(h,0)+"°";
     $("fieldDelta").textContent="—";
     setStatus("status-weak","Limited mode — compass only","This browser gives compass heading, not field strength in µT, so there's no live µT readout. Move the phone slowly onto the coil: a heading that swings or won't settle near the coil suggests a field — confirm with a meter or the screwdriver-pull check below.");
@@ -1764,6 +1774,13 @@ function startOrientationFallback(){
   window.addEventListener("deviceorientation", orientHandler, true);
   running=true;
 }
+var recalBtn=$("coilRecal");
+if(recalBtn) recalBtn.addEventListener("click",function(){
+  baseline=null; calibrating=true; calibSamples=[]; calibStart=Date.now();
+  $("fieldBase").textContent="—"; $("fieldDelta").textContent="—";
+  setStatus("status-off","Calibrating…","Hold the phone away from the coil or magnet while it samples, then press it flat to the coil.");
+  if(!running) startCoil();
+});
 function stopCoil(){
   if(nativeCoil){ try{nativeCoil.stop();}catch(e){} if(nativeListener&&nativeListener.remove)nativeListener.remove(); nativeCoil=null; nativeListener=null; }
   if(coilWatchdog){clearTimeout(coilWatchdog);coilWatchdog=null;}
