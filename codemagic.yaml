@@ -690,8 +690,12 @@ workflows:
       - name: Increment build number
         script: |
           cd "$APP_DIR/ios/App"
-          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 51 ]; then NEXT_BUILD_NUMBER=51; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
         script: |
           xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
@@ -757,8 +761,12 @@ workflows:
       - name: Increment build number
         script: |
           cd "$APP_DIR/ios/App"
-          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 22 ]; then NEXT_BUILD_NUMBER=22; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
         script: |
           xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
