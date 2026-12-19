@@ -33,11 +33,12 @@ workflows:
           keychain initialize
           openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
           keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
       - name: Use profiles
         script: |
-          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
       - name: Increment build number
         script: |
           cd "$APP_DIR/ios/App"
@@ -49,7 +50,7 @@ workflows:
           agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -91,14 +92,15 @@ workflows:
           keychain initialize
           openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
           keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
       - name: Use profiles
         script: |
-          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
       - name: Build ipa
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -140,14 +142,15 @@ workflows:
           keychain initialize
           openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
           keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
       - name: Use profiles
         script: |
-          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
       - name: Build ipa
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -535,11 +538,12 @@ workflows:
           keychain initialize
           openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
           keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
       - name: Use profiles
         script: |
-          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
       - name: Increment build number
         script: |
           cd "$APP_DIR/ios/App"
@@ -551,7 +555,7 @@ workflows:
           agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -594,11 +598,12 @@ workflows:
           keychain initialize
           openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
           keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
       - name: Use profiles
         script: |
-          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
       - name: Increment build number
         script: |
           cd "$APP_DIR/ios/App"
@@ -610,7 +615,7 @@ workflows:
           agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -652,14 +657,15 @@ workflows:
           keychain initialize
           openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
           keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
       - name: Use profiles
         script: |
-          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
       - name: Build ipa
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
