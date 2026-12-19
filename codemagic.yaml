@@ -842,7 +842,7 @@ workflows:
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
           case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
           NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
-          if [ "$NEXT_BUILD_NUMBER" -lt 1 ]; then NEXT_BUILD_NUMBER=1; fi
+          if [ "$NEXT_BUILD_NUMBER" -lt 2 ]; then NEXT_BUILD_NUMBER=2; fi
           echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
           agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
