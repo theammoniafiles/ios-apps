@@ -798,7 +798,7 @@ workflows:
       vars:
         APP_DIR: "caro-app"
         BUNDLE_ID: "com.theammoniafiles.caro"
-        APP_STORE_APPLE_ID: ""
+        APP_STORE_APPLE_ID: "0"
         XCODE_WORKSPACE: "caro-app/ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
     scripts:
