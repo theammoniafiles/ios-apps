@@ -778,13 +778,9 @@ workflows:
         auth: integration
         submit_to_testflight: true
 
-  # CARO: bundle ID com.theammoniafiles.caro and profile
-  # profiles/TAF_CARO_App_Store.mobileprovision created via ASC API
-  # Dec 18, 2026. No App Store Connect app record exists yet and the
-  # ASC API cannot create app records, so APP_STORE_APPLE_ID stays
-  # empty until the app is created in the App Store Connect web UI;
-  # fill it in then. Until then the build-number step falls back to
-  # the floor below and TestFlight publishing cannot succeed.
+  # CARO: bundle ID com.theammoniafiles.caro, App Store Connect
+  # Apple ID 6849406819 (record created Dec 18, 2026), profile
+  # profiles/TAF_CARO_App_Store.mobileprovision.b64.
   caro:
     name: CARO
     instance_type: mac_mini_m2
@@ -798,7 +794,7 @@ workflows:
       vars:
         APP_DIR: "caro-app"
         BUNDLE_ID: "com.theammoniafiles.caro"
-        APP_STORE_APPLE_ID: "0"
+        APP_STORE_APPLE_ID: "6849406819"
         XCODE_WORKSPACE: "caro-app/ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
     scripts:
