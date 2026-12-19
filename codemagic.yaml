@@ -12,6 +12,7 @@ workflows:
       vars:
         APP_DIR: "mlt-app"
         BUNDLE_ID: "com.theammoniafiles.mlt"
+        APP_STORE_APPLE_ID: "6835437998"
         XCODE_WORKSPACE: "mlt-app/ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
     scripts:
@@ -37,6 +38,15 @@ workflows:
       - name: Use profiles
         script: |
           xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
         script: |
           xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
@@ -504,6 +514,7 @@ workflows:
       vars:
         APP_DIR: "boilers-app"
         BUNDLE_ID: "com.theammoniafiles.boilers"
+        APP_STORE_APPLE_ID: "6835439670"
         XCODE_WORKSPACE: "boilers-app/ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
     scripts:
@@ -529,6 +540,15 @@ workflows:
       - name: Use profiles
         script: |
           xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
         script: |
           xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
@@ -553,6 +573,7 @@ workflows:
       vars:
         APP_DIR: "rca-app"
         BUNDLE_ID: "com.theammoniafiles.rca"
+        APP_STORE_APPLE_ID: "6835440737"
         XCODE_WORKSPACE: "rca-app/ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
     scripts:
@@ -578,6 +599,15 @@ workflows:
       - name: Use profiles
         script: |
           xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj" --warn-only
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
         script: |
           xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
@@ -693,7 +723,7 @@ workflows:
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
           case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
           NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
-          if [ "$NEXT_BUILD_NUMBER" -lt 51 ]; then NEXT_BUILD_NUMBER=51; fi
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
           echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
           agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
@@ -764,7 +794,7 @@ workflows:
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
           case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
           NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
-          if [ "$NEXT_BUILD_NUMBER" -lt 22 ]; then NEXT_BUILD_NUMBER=22; fi
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
           echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
           agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
@@ -843,6 +873,361 @@ workflows:
           case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
           NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
           if [ "$NEXT_BUILD_NUMBER" -lt 2 ]; then NEXT_BUILD_NUMBER=2; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
+      - name: Build ipa
+        script: |
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  planner:
+    name: Planner Action Items
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: taf-asc
+    environment:
+      xcode: latest
+      groups:
+        - signing
+      vars:
+        APP_DIR: "planner-app"
+        BUNDLE_ID: "com.theammoniafiles.planner"
+        APP_STORE_APPLE_ID: "6834987445"
+        XCODE_WORKSPACE: "planner-app/ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          cd "$APP_DIR"
+          npm ci
+      - name: Sync Capacitor iOS project
+        script: |
+          cd "$APP_DIR"
+          npx cap sync ios
+      - name: Install CocoaPods dependencies
+        script: |
+          cd "$APP_DIR/ios/App"
+          pod install
+      - name: Install signing certificate and profiles
+        script: |
+          keychain initialize
+          openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
+          keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          base64 --decode < profiles/TAF_Planner_App_Store.mobileprovision.b64 > "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Planner_App_Store.mobileprovision"
+          cp "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Planner_App_Store.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          test -s "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Planner_App_Store.mobileprovision"
+          security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Planner_App_Store.mobileprovision" | grep -q "com.theammoniafiles.planner"
+      - name: Use profiles
+        script: |
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: Signing diagnostics
+        script: |
+          xcodebuild -version || true
+          security find-identity -v -p codesigning || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          ls -la "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" || true
+          grep -E "CODE_SIGN|DEVELOPMENT_TEAM|PROVISIONING_PROFILE" "$APP_DIR/ios/App/App.xcodeproj/project.pbxproj" || true
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
+      - name: Build ipa
+        script: |
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  projects:
+    name: Project Manager Tracker
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: taf-asc
+    environment:
+      xcode: latest
+      groups:
+        - signing
+      vars:
+        APP_DIR: "projects-app"
+        BUNDLE_ID: "com.theammoniafiles.projects"
+        APP_STORE_APPLE_ID: "6834991913"
+        XCODE_WORKSPACE: "projects-app/ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          cd "$APP_DIR"
+          npm ci
+      - name: Sync Capacitor iOS project
+        script: |
+          cd "$APP_DIR"
+          npx cap sync ios
+      - name: Install CocoaPods dependencies
+        script: |
+          cd "$APP_DIR/ios/App"
+          pod install
+      - name: Install signing certificate and profiles
+        script: |
+          keychain initialize
+          openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
+          keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          base64 --decode < profiles/TAF_Projects_App_Store.mobileprovision.b64 > "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Projects_App_Store.mobileprovision"
+          cp "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Projects_App_Store.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          test -s "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Projects_App_Store.mobileprovision"
+          security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Projects_App_Store.mobileprovision" | grep -q "com.theammoniafiles.projects"
+      - name: Use profiles
+        script: |
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: Signing diagnostics
+        script: |
+          xcodebuild -version || true
+          security find-identity -v -p codesigning || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          ls -la "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" || true
+          grep -E "CODE_SIGN|DEVELOPMENT_TEAM|PROVISIONING_PROFILE" "$APP_DIR/ios/App/App.xcodeproj/project.pbxproj" || true
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
+      - name: Build ipa
+        script: |
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  cmrp:
+    name: CMRP Practice Exam
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: taf-asc
+    environment:
+      xcode: latest
+      groups:
+        - signing
+      vars:
+        APP_DIR: "cmrp-app"
+        BUNDLE_ID: "com.theammoniafiles.cmrp"
+        APP_STORE_APPLE_ID: "6834990619"
+        XCODE_WORKSPACE: "cmrp-app/ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          cd "$APP_DIR"
+          npm ci
+      - name: Sync Capacitor iOS project
+        script: |
+          cd "$APP_DIR"
+          npx cap sync ios
+      - name: Install CocoaPods dependencies
+        script: |
+          cd "$APP_DIR/ios/App"
+          pod install
+      - name: Install signing certificate and profiles
+        script: |
+          keychain initialize
+          openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
+          keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          base64 --decode < profiles/TAF_CMRP_App_Store.mobileprovision.b64 > "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_CMRP_App_Store.mobileprovision"
+          cp "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_CMRP_App_Store.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          test -s "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_CMRP_App_Store.mobileprovision"
+          security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_CMRP_App_Store.mobileprovision" | grep -q "com.theammoniafiles.cmrp"
+      - name: Use profiles
+        script: |
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: Signing diagnostics
+        script: |
+          xcodebuild -version || true
+          security find-identity -v -p codesigning || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          ls -la "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" || true
+          grep -E "CODE_SIGN|DEVELOPMENT_TEAM|PROVISIONING_PROFILE" "$APP_DIR/ios/App/App.xcodeproj/project.pbxproj" || true
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
+      - name: Build ipa
+        script: |
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  training:
+    name: Ammonia Operator Handbook
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: taf-asc
+    environment:
+      xcode: latest
+      groups:
+        - signing
+      vars:
+        APP_DIR: "training-app"
+        BUNDLE_ID: "com.theammoniafiles.training"
+        APP_STORE_APPLE_ID: "6834990931"
+        XCODE_WORKSPACE: "training-app/ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          cd "$APP_DIR"
+          npm ci
+      - name: Sync Capacitor iOS project
+        script: |
+          cd "$APP_DIR"
+          npx cap sync ios
+      - name: Install CocoaPods dependencies
+        script: |
+          cd "$APP_DIR/ios/App"
+          pod install
+      - name: Install signing certificate and profiles
+        script: |
+          keychain initialize
+          openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
+          keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          base64 --decode < profiles/TAF_Training_App_Store.mobileprovision.b64 > "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Training_App_Store.mobileprovision"
+          cp "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Training_App_Store.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          test -s "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Training_App_Store.mobileprovision"
+          security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_Training_App_Store.mobileprovision" | grep -q "com.theammoniafiles.training"
+      - name: Use profiles
+        script: |
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: Signing diagnostics
+        script: |
+          xcodebuild -version || true
+          security find-identity -v -p codesigning || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          ls -la "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" || true
+          grep -E "CODE_SIGN|DEVELOPMENT_TEAM|PROVISIONING_PROFILE" "$APP_DIR/ios/App/App.xcodeproj/project.pbxproj" || true
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
+      - name: Build ipa
+        script: |
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  psm:
+    name: PSM Compliance Tracker
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: taf-asc
+    environment:
+      xcode: latest
+      groups:
+        - signing
+      vars:
+        APP_DIR: "psm-app"
+        BUNDLE_ID: "com.theammoniafiles.psm"
+        APP_STORE_APPLE_ID: "6834990229"
+        XCODE_WORKSPACE: "psm-app/ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          cd "$APP_DIR"
+          npm ci
+      - name: Sync Capacitor iOS project
+        script: |
+          cd "$APP_DIR"
+          npx cap sync ios
+      - name: Install CocoaPods dependencies
+        script: |
+          cd "$APP_DIR/ios/App"
+          pod install
+      - name: Install signing certificate and profiles
+        script: |
+          keychain initialize
+          openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
+          keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/"
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          base64 --decode < profiles/TAF_PSM_App_Store.mobileprovision.b64 > "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_PSM_App_Store.mobileprovision"
+          cp "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_PSM_App_Store.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          test -s "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_PSM_App_Store.mobileprovision"
+          security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_PSM_App_Store.mobileprovision" | grep -q "com.theammoniafiles.psm"
+      - name: Use profiles
+        script: |
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: Signing diagnostics
+        script: |
+          xcodebuild -version || true
+          security find-identity -v -p codesigning || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          ls -la "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" || true
+          grep -E "CODE_SIGN|DEVELOPMENT_TEAM|PROVISIONING_PROFILE" "$APP_DIR/ios/App/App.xcodeproj/project.pbxproj" || true
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 53 ]; then NEXT_BUILD_NUMBER=53; fi
           echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
           agvtool new-version -all $NEXT_BUILD_NUMBER
       - name: Build ipa
