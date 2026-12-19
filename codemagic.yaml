@@ -777,3 +777,85 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  # CARO: bundle ID com.theammoniafiles.caro and profile
+  # profiles/TAF_CARO_App_Store.mobileprovision created via ASC API
+  # Dec 18, 2026. No App Store Connect app record exists yet and the
+  # ASC API cannot create app records, so APP_STORE_APPLE_ID stays
+  # empty until the app is created in the App Store Connect web UI;
+  # fill it in then. Until then the build-number step falls back to
+  # the floor below and TestFlight publishing cannot succeed.
+  caro:
+    name: CARO
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: taf-asc
+    environment:
+      xcode: latest
+      groups:
+        - signing
+      vars:
+        APP_DIR: "caro-app"
+        BUNDLE_ID: "com.theammoniafiles.caro"
+        APP_STORE_APPLE_ID: ""
+        XCODE_WORKSPACE: "caro-app/ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+    scripts:
+      - name: Decode CARO icon and splash
+        script: |
+          base64 --decode < caro-app/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png.b64 > caro-app/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+          for n in splash-2732x2732.png splash-2732x2732-1.png splash-2732x2732-2.png; do base64 --decode < caro-app/ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732.png.b64 > "caro-app/ios/App/App/Assets.xcassets/Splash.imageset/$n"; done
+      - name: Install npm dependencies
+        script: |
+          cd "$APP_DIR"
+          npm ci
+      - name: Sync Capacitor iOS project
+        script: |
+          cd "$APP_DIR"
+          npx cap sync ios
+      - name: Install CocoaPods dependencies
+        script: |
+          cd "$APP_DIR/ios/App"
+          pod install
+      - name: Install signing certificate and profiles
+        script: |
+          keychain initialize
+          openssl enc -d -aes-256-cbc -pbkdf2 -in signing/dist.p12.enc -out /tmp/dist.p12 -k "$CERT_PASSWORD"
+          keychain add-certificates --certificate /tmp/dist.p12 --certificate-password "$CERT_PASSWORD"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          cp profiles/*.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/" 2>/dev/null || true
+          cp profiles/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/" 2>/dev/null || true
+          base64 --decode < profiles/TAF_CARO_App_Store.mobileprovision.b64 > "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_CARO_App_Store.mobileprovision"
+          cp "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_CARO_App_Store.mobileprovision" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"
+          test -s "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_CARO_App_Store.mobileprovision"
+          security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/TAF_CARO_App_Store.mobileprovision" | grep -q "com.theammoniafiles.caro"
+      - name: Use profiles
+        script: |
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: Signing diagnostics
+        script: |
+          xcodebuild -version || true
+          security find-identity -v -p codesigning || true
+          ls -la "$HOME/Library/MobileDevice/Provisioning Profiles" || true
+          ls -la "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" || true
+          grep -E "CODE_SIGN|DEVELOPMENT_TEAM|PROVISIONING_PROFILE" "$APP_DIR/ios/App/App.xcodeproj/project.pbxproj" || true
+      - name: Increment build number
+        script: |
+          cd "$APP_DIR/ios/App"
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST_BUILD_NUMBER" in ''|*[!0-9]*) LATEST_BUILD_NUMBER=0 ;; esac
+          NEXT_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+          if [ "$NEXT_BUILD_NUMBER" -lt 1 ]; then NEXT_BUILD_NUMBER=1; fi
+          echo "Latest TestFlight build: $LATEST_BUILD_NUMBER, using build number: $NEXT_BUILD_NUMBER"
+          agvtool new-version -all $NEXT_BUILD_NUMBER
+      - name: Build ipa
+        script: |
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --verbose --disable-xcpretty
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

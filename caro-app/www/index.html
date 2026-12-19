@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>CARO Exam Trainer</title>
+<style>
+:root{
+  --bg:#fff6ec; --bg2:#ffeedd; --panel:#ffffff; --panel2:#fffaf4; --line:#f0d7bd;
+  --ink:#2b1608; --muted:#7a5a40; --faint:#a07c5c;
+  --orange:#f2620f; --orange2:#ff8a2a; --red:#d92b1f; --amber:#ffb020;
+  --good:#177a4c; --goodbg:#e2f4e9; --bad:#c22418; --badbg:#fde7e3; --warnbg:#fff3d6;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,#fff1df 0%,var(--bg) 320px,#fffaf3 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:780px;margin:0 auto;padding:14px 16px 8px}
+.hero{border-radius:22px;padding:20px 18px 16px;margin:2px 0 14px;color:#fff;background:linear-gradient(135deg,#ff8a2a 0%,#f2620f 45%,#d92b1f 100%);box-shadow:0 14px 30px rgba(217,43,31,.28)}
+.hero .kicker{font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;opacity:.92}
+.hero h1{font-size:30px;line-height:1.08;margin:6px 0 6px;font-weight:900;letter-spacing:.2px}
+.hero p{margin:0;font-size:14px;line-height:1.45;opacity:.96;max-width:560px}
+.hero .credit{margin-top:12px;font-size:12.5px;font-weight:700;opacity:.95}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px;box-shadow:0 8px 22px rgba(146,64,14,.10)}
+.card h2{margin:0 0 10px;font-size:17px;font-weight:850}
+.card h3{margin:14px 0 8px;font-size:15px;font-weight:800}
+.card h3:first-child{margin-top:0}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+.tiny{font-size:12px;color:var(--faint);line-height:1.5}
+.disclaimer{font-size:12.5px;color:var(--faint);line-height:1.55;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff4e6;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.1;color:#c2410c}
+.stat span{font-size:12px;color:var(--muted)}
+.ready{display:flex;align-items:center;gap:16px}
+.ring{width:104px;height:104px;flex:0 0 104px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--orange) calc(var(--p)*1%),#f6e2cb 0)}
+.ring i{width:80px;height:80px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.ring b{font-size:24px;line-height:1;color:#c2410c}
+.ring span{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.bar-row{margin:10px 0}
+.bar-row .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;gap:10px}
+.bar-row .lab b{font-weight:700}
+.bar-track{height:10px;background:#fbeedc;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--orange),var(--red));border-radius:99px;min-width:0;transition:width .35s ease}
+.btn{display:inline-block;border:0;border-radius:13px;padding:13px 16px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--orange2),var(--red));box-shadow:0 8px 18px rgba(217,43,31,.25);text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:#fff;color:#c2410c;border:1.5px solid #f3b27a;box-shadow:none}
+.btn.ghost{background:#fff4e6;color:#9a4a12;border:1px solid var(--line);box-shadow:none}
+.btn.small-btn{padding:9px 12px;font-size:13.5px;border-radius:11px}
+.btn[disabled]{opacity:.45;box-shadow:none}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1 1 150px}
+.mode{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px;margin:0 0 10px;color:var(--ink)}
+.mode:active{border-color:var(--orange)}
+.mode .ic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:linear-gradient(135deg,#ffb020,#f2620f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.mode b{display:block;font-size:15.5px;margin-bottom:3px}
+.mode span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+.mode .go{margin-left:auto;color:var(--orange);font-weight:900;font-size:19px;align-self:center}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#fff0dd;border:1px solid #f3cf9f;color:#9a4a12;font-size:11.5px;font-weight:800;letter-spacing:.3px}
+.pill.good{background:var(--goodbg);border-color:#a9dcc0;color:var(--good)}
+.pill.bad{background:var(--badbg);border-color:#f2b3ab;color:var(--bad)}
+.pill.warn{background:var(--warnbg);border-color:#f0d48a;color:#8a6108}
+select,input[type=text]{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-family:inherit}
+label.f{display:block;font-size:13px;font-weight:800;color:#9a4a12;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.6px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.qtext{font-size:17.5px;font-weight:750;line-height:1.45;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin:0 0 10px;font-size:15px;line-height:1.45;color:var(--ink)}
+.opt .lt{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#fff0dd;color:#c2410c;font-weight:900;align-items:center;justify-content:center;margin-right:10px;font-size:13px;vertical-align:middle}
+.opt.picked{border-color:var(--orange);background:#fff6ea}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt[disabled]{opacity:1}
+.explain{border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.55;margin-top:4px}
+.explain.good{background:var(--goodbg);border:1px solid #a9dcc0}
+.explain.bad{background:var(--badbg);border:1px solid #f2b3ab}
+.explain b{display:block;margin-bottom:4px}
+.flash{perspective:1200px;margin:6px 0 14px}
+.flash-inner{position:relative;min-height:270px;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.face.front{background:linear-gradient(150deg,#ff8a2a,#d92b1f);color:#fff;box-shadow:0 14px 28px rgba(217,43,31,.28)}
+.face.back{background:#fff;border:2px solid #f3b27a;transform:rotateY(180deg);box-shadow:0 14px 28px rgba(146,64,14,.14)}
+.face .tag{font-size:11.5px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.face .big{font-size:21px;font-weight:800;line-height:1.4}
+.face .ans{font-size:16.5px;line-height:1.55;font-weight:600}
+.face .hint{margin-top:16px;font-size:12.5px;opacity:.85}
+.lesson-body p{font-size:15px;line-height:1.65;margin:0 0 12px}
+.lesson-body ul{margin:0 0 12px;padding-left:20px}
+.lesson-body li{font-size:14.5px;line-height:1.6;margin-bottom:6px}
+.trap{background:var(--warnbg);border:1px solid #f0d48a;border-radius:14px;padding:13px 14px;margin:12px 0}
+.trap b{color:#8a6108}
+table.ref{width:100%;border-collapse:collapse;font-size:14px}
+table.ref th,table.ref td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;line-height:1.4}
+table.ref th{color:#9a4a12;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+table.ref td.num,table.ref th.num{text-align:right;font-variant-numeric:tabular-nums}
+.formula{background:#fff4e6;border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:0 0 10px}
+.formula b{display:block;font-size:15px;margin-bottom:3px;color:#c2410c}
+.formula span{font-size:13.5px;color:var(--muted);line-height:1.5;display:block}
+.navgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0}
+.navgrid button{padding:8px 0;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--muted)}
+.navgrid button.answered{background:#ffe3c2;color:#9a4a12;border-color:#f3b27a}
+.navgrid button.flagged{outline:2px solid var(--red);outline-offset:-2px}
+.navgrid button.current{background:linear-gradient(135deg,var(--orange2),var(--red));color:#fff;border-color:transparent}
+.timer{font-size:22px;font-weight:900;color:#c2410c;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red)}
+.day{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.day:last-child{border-bottom:0}
+.day input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--orange);margin-top:2px}
+.day b{display:block;font-size:15px;margin-bottom:3px}
+.day span{font-size:13.5px;color:var(--muted);line-height:1.5;display:block}
+.day.done b{color:var(--good)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,250,243,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabbar .row{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.tabbar button{background:none;border:0;padding:6px 2px;border-radius:11px;color:var(--faint);font-size:11px;font-weight:800}
+.tabbar button .tic{display:block;font-size:19px;line-height:1.15;font-weight:900}
+.tabbar button.on{color:#d92b1f;background:#ffe9d2}
+.hidden{display:none!important}
+.review-q{border-top:1px solid var(--line);padding:13px 0}
+.review-q:first-of-type{border-top:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:60;background:#2b1608;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.3);max-width:88vw;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabbar" id="tabbar"></nav>
+<div id="toast" class="toast hidden"></div>
+<script>
+"use strict";
+/* CARO Exam Trainer. Phone only study aid. All progress stays in localStorage on this device.
+   No account, no server, no analytics, no tracking. Export happens only when the user taps export. */
+var DOMAINS=[
+ "Refrigeration Fundamentals",
+ "Compressors",
+ "Evaporators and Air Units",
+ "Condensers and Heat Rejection",
+ "Vessels, Piping, Valves and Controls",
+ "Lubrication and Oil Systems",
+ "Electrical, Motors and Instrumentation",
+ "Ammonia Safety and Emergency Response",
+ "PSM, RMP and Compliance",
+ "Operations, Troubleshooting and Maintenance"
+];
+var LESSONS=[
+{d:0,t:"Refrigeration Fundamentals and the Ammonia Cycle",mins:30,
+intro:"Every CARO question about a machine is really a question about the cycle underneath it. Master saturation, superheat, subcooling and compression ratio and the rest of the exam gets much easier.",
+secs:[
+["The vapor compression cycle","Four steps repeat in every ammonia plant. The evaporator boils liquid ammonia at low pressure and absorbs heat from the space or product. The compressor squeezes that vapor to a higher pressure and temperature. The condenser rejects heat outdoors and turns vapor back into liquid. The expansion device drops the liquid pressure so it can boil cold again. Nothing is consumed. Ammonia only carries heat from where it is not wanted to where it can be rejected."],
+["Saturation rules the plant","Where liquid and vapor ammonia sit together, pressure and temperature are locked together. That pair is called saturation. At about 15.7 psig, ammonia boils near 0 degrees F. At about 139.8 psig it condenses near 80 degrees F. Raise the pressure and the boiling point rises with it. This is why a suction gauge is also a thermometer for the evaporator, and why head pressure tells you the condensing temperature."],
+["Superheat and subcooling","Superheat is vapor temperature above the saturation temperature at that pressure. A direct expansion coil is usually controlled to a modest superheat at its outlet so liquid does not reach the compressor. Subcooling is liquid temperature below saturation at that pressure. Subcooled liquid resists flashing in the liquid line, so more of it arrives at the expansion valve as useful liquid. Know which side of the system each one lives on. Superheat is a vapor idea. Subcooling is a liquid idea."],
+["Capacity, ratio and why suction pressure matters","One ton of refrigeration removes 12,000 Btu per hour. Compressor capacity falls as suction pressure falls, because each stroke or rotor pocket moves a fixed volume of thinner vapor, so less mass moves per minute. Compression ratio is discharge pressure divided by suction pressure, and both must be absolute pressure in psia, never gauge pressure. High ratio cuts volumetric efficiency, raises discharge temperature and eats capacity."]]
+,points:["Saturation ties pressure to temperature wherever liquid and vapor coexist.","Superheat protects the compressor from liquid. Subcooling protects liquid feed from flashing.","Compression ratio uses absolute pressure on both sides.","Lower suction pressure means thinner vapor, less mass flow and less capacity.","Ammonia carries heat. It is not burned or used up in the cycle."],
+traps:["Using psig in a compression ratio. Add about 14.7 to both gauges first.","Calling warm liquid superheated. Liquid below saturation is subcooled.","Assuming a colder room only needs a colder coil. Coil temperature difference drives frost and humidity too."]},
+{d:1,t:"Compressors: Recip, Screw, Vane and Booster Duty",mins:35,
+intro:"The compressor is the heart of the plant and a favorite exam topic. Know how each type moves gas, how it unloads, and what hurts it.",
+secs:[
+["Reciprocating compressors","A recip uses pistons, suction valves and discharge valves. Vapor enters on the down stroke, the suction valves close, the piston compresses the vapor, then the discharge valves open. Capacity is commonly stepped by unloading cylinders, holding suction valves open so those cylinders pump nothing. Variable speed drives also trim capacity. A recip has no slide valve. Slide valves belong to screw compressors. Clearance volume at the top of the stroke is why volumetric efficiency falls as compression ratio climbs."],
+["Rotary screw compressors","A screw uses meshing male and female rotors. Oil injected into the rotors seals clearances, cools the gas and lubricates bearings. Capacity is controlled by a slide valve that changes the effective length of the rotors, and many machines also adjust volume ratio with a slide stop. An economizer port can accept vapor at intermediate pressure for extra capacity and liquid subcooling. The oil separator and its coalescing elements are part of the compressor package, not an afterthought."],
+["Boosters, vanes and two stage systems","On a two stage system, low stage boosters compress vapor from the coldest loads up to an intercooler, and high stage machines take it from there to the condenser. Splitting the lift keeps ratio per machine reasonable at low temperature. Rotary vane machines have served as boosters on many ammonia plants. Centrifugal machines suit very large loads and can surge at low flow. Match the machine to the lift and the load, not to habit."],
+["What damages compressors","Liquid slugging is the classic killer. Liquid does not compress, so a slug can break valves, rods, rotors and gaskets. Floodback, foaming oil, low oil pressure, high discharge temperature, dirty oil and running against a closed discharge valve all do real damage. Minimum suction superheat at the compressor, sound oil management and working protective cutouts are cheap insurance compared with a rebuild."]]
+,points:["Recip unloaders hold suction valves open. Screw capacity uses a slide valve.","Oil in a screw seals, cools and lubricates. Separator health is compressor health.","Two stage duty splits the lift through an intercooler.","Liquid slugging breaks parts because liquid cannot be compressed.","High compression ratio raises discharge temperature and lowers efficiency."],
+traps:["Crediting a recip rack with a slide valve. That is a screw part.","Starting a compressor against a closed discharge valve.","Ignoring discharge temperature trend. It warns about ratio, cooling and valve health."]},
+{d:2,t:"Evaporators, Air Units and Defrost",mins:30,
+intro:"Evaporators do the useful cooling. The exam tests feed methods, frost, defrost and why a coil that looks fine can still starve a room.",
+secs:[
+["Ways to feed a coil","A direct expansion coil feeds through an expansion valve that controls superheat at the coil outlet, often with a distributor for even circuit feed. A flooded coil stays full of boiling liquid and returns wet vapor to a surge drum. A liquid recirculation system pumps more liquid than boils off, commonly several times the boil off rate, and the excess returns with the vapor. Flooded and recirculated coils run a wet surface and strong heat transfer, but they need level control, pumps and a vessel to separate liquid from vapor."],
+["Air units, frost and airflow","Fans move room air across the coil. Frost is frozen moisture from that air. A light frost layer is normal on a cold coil, but heavy frost chokes airflow, insulates the surface and raises the temperature difference the plant must run. Blocked returns, stacked product against the unit, dead fan motors and iced drain pans all show up as a warm room long before the compressor is at fault. Check air first, then refrigerant."],
+["Defrost methods","Hot gas defrost sends discharge vapor into the coil to melt frost from inside. Water defrost sprays water over the coil. Electric defrost uses heaters. Air defrost simply stops refrigeration and lets room air melt a coil that runs above freezing. Every method needs a termination control, drip time so melt water leaves the pan, and a fan delay so warm wet air is not blown into the room at restart."],
+["Defrost safety and pressure shock","A coil full of hot gas at condensing pressure must be equalized gently before it opens back to suction, or liquid and vapor can hammer the piping and flood the suction. Defrost relief, proper valve sequencing and slow opening of the suction stop valve matter. Hydraulic shock in ammonia piping has ruptured lines. Treat defrost valve order as a safety procedure, not a preference."]]
+,points:["Direct expansion controls superheat. Flooded and recirculated coils run wet and need separation.","Heavy frost blocks air and insulates the coil. Airflow checks come early.","Defrost needs termination, drip time and fan delay to work well.","Equalize a hot gas defrosted coil before reopening it to suction.","A warm room is often an air problem before it is a compressor problem."],
+traps:["Running fans during hot gas defrost and blowing heat into the room.","Skipping drip time, then freezing melt water into the pan and coil.","Blaming the expansion valve before checking frost, fans and product stacking."]},
+{d:3,t:"Condensers, Cooling Towers and Head Pressure",mins:30,
+intro:"Heat rejected at the condenser is the heat removed from the rooms plus the heat of compression. Head pressure control ties energy, capacity and defrost together.",
+secs:[
+["Evaporative condensers","An evaporative condenser sprays water over a coil while fans pull air through it. Evaporation does most of the cooling, so performance follows outdoor wet bulb temperature more than dry bulb temperature. Basin water quality decides scale, corrosion and biological growth. Drift eliminators limit water loss. In cold weather, basin heaters, fan control and water management keep the unit from freezing itself solid."],
+["Air cooled and water cooled options","Air cooled condensers reject heat to outdoor air with fans and no water, which suits small or water short plants but gives higher condensing temperature on hot days. Shell and tube water cooled condensers pair with a cooling tower. Tower range is the temperature drop across the tower. Approach is how close the leaving water gets to wet bulb temperature. A widening approach at the same load points to fouling, poor airflow or water distribution trouble."],
+["Head pressure control","Floating head pressure down in cool weather saves compressor energy, because the compressor lifts against less pressure. There is a floor. Expansion valves need pressure difference to feed, hot gas defrost needs pressure and temperature to melt frost, and some oil systems need discharge pressure to move oil. Good control floats head pressure as low as the plant allows, not as low as the weather allows."],
+["Noncondensables and purging","Air and other noncondensable gases collect in the condenser and receiver. They add their own partial pressure on top of ammonia pressure, so head pressure reads high for the actual condensing temperature and capacity suffers. An automatic purger draws a sample, refrigerates it to condense ammonia out, and vents the remaining gas. Rising head pressure with normal water and air conditions should make you think about air in the system."]]
+,points:["Evaporative condenser performance follows wet bulb temperature.","Tower range is water temperature drop. Approach compares leaving water with wet bulb.","Float head pressure for savings, but respect feed, defrost and oil minimums.","Noncondensables raise head pressure without raising condensing temperature.","Water treatment controls scale, corrosion and biological growth."],
+traps:["Judging an evaporative condenser by dry bulb temperature alone.","Floating head pressure so low that coils starve and defrost fails.","Chasing high head pressure with fan changes when air is in the system."]},
+{d:4,t:"Vessels, Piping, Valves and Controls",mins:35,
+intro:"Vessels store and separate. Piping moves ammonia safely. Valves decide where it can go. This lesson ties the hardware together.",
+secs:[
+["Receivers, accumulators and intercoolers","A high pressure receiver stores liquid ammonia at condensing pressure and feeds the liquid line. Its outlet stop valve is commonly called the king valve. A low pressure receiver, accumulator or surge drum separates liquid from vapor on the suction side so the compressor draws dry vapor. An intercooler sits between stages, desuperheats booster discharge and can subcool liquid heading to low temperature loads. Level indication, high level alarms and relief protection belong on these vessels."],
+["Piping material and layout","Ammonia piping is steel. Ammonia attacks copper, brass, bronze and zinc bearing alloys, so those metals do not belong in ammonia service. Suction lines are pitched and trapped with oil return in mind, and vertical risers need enough vapor velocity to carry oil up. Liquid lines need subcooling and modest pressure drop, or liquid flashes to vapor before the expansion valve and the coil starves. Insulation needs a sealed vapor barrier or moisture reaches cold steel and corrodes it under the insulation."],
+["Valve types and jobs","Gate and ball valves suit full open or full closed service. Globe valves throttle but add pressure drop. Check valves prevent reverse flow and reverse rotation of idle machines. Solenoid valves open and close liquid feed on a control signal, and large ones are pilot operated. Pressure regulating valves hold an evaporator pressure, limit crankcase pressure after defrost, or maintain a minimum condensing pressure. Know the job before you judge the valve."],
+["Relief protection","Pressure vessels and trapped liquid sections need relief protection sized and set for the equipment design pressure. Dual relief valves with a three way changeover valve let one relief stay in service while the other is removed for testing or replacement. Relief discharge goes to a safe location away from people and air intakes. A section of liquid ammonia trapped between closed valves can build dangerous pressure as it warms, which is why hydrostatic relief and careful isolation matter."]]
+,points:["High pressure receiver stores liquid. Suction side vessels protect the compressor from liquid.","Ammonia service means steel. Copper bearing alloys are attacked.","Liquid line flashing starves coils. Subcooling and low pressure drop prevent it.","Dual relief with a changeover valve keeps protection in service during relief work.","Trapped liquid warming between closed valves can burst piping."],
+traps:["Putting a brass or copper part in ammonia service because it fits.","Throttling with a gate valve and wearing its seats.","Closing valves around a liquid full section with no relief path."]}
+,
+{d:5,t:"Lubrication and Oil Systems",mins:30,
+intro:"Oil is a working fluid in an ammonia plant, not just a lubricant. It seals, cools, carries heat and causes trouble when it ends up in the wrong place.",
+secs:[
+["Oil and ammonia do not mix","Unlike many halocarbon systems, ammonia and mineral oil are largely immiscible. Oil that leaves the compressor tends to separate and collect at low points: evaporators, suction traps, vessel bottoms and drain pots. Oil logging in a coil coats the inside surface, hurts heat transfer and can starve the compressor. Plants drain oil from low points on a schedule, often through an oil still or drain pot that boils off ammonia before the oil is removed."],
+["Separators and coalescing elements","A screw compressor package pushes discharge gas through an oil separator vessel, then coalescing elements strip fine oil mist from the gas. Rising pressure drop across the elements means they are loading up or damaged. Oil carryover past a tired separator shows up as oil logging downstream and falling oil level at the machine. Separator level, element condition and oil return lines deserve the same attention as the rotors."],
+["Oil pressure, cooling and temperature","A recip relies on net oil pressure, meaning oil pump discharge pressure above crankcase pressure, to feed bearings. A differential oil pressure switch protects the machine when that margin collapses. Screw oil is cooled by liquid injection, a thermosiphon oil cooler or an external cooler, depending on design. Oil that runs too hot thins out and breaks down. Oil that runs too cold can be too thick to flow and separate well. Follow the manufacturer range for the machine in front of you."],
+["Crankcase heaters, migration and foaming","When a compressor sits idle, ammonia vapor migrates toward the coldest point, often the crankcase, and dissolves into the oil. On startup the pressure drop boils that ammonia out and the oil foams, which can pump oil out of the crankcase and starve bearings. A crankcase heater keeps idle oil warm enough to limit migration. Foaming, a jumping sight glass and oil pressure trips right after startup point at migration."]]
+,points:["Ammonia and oil are largely immiscible. Oil collects at low points and must be drained.","Coalescing elements strip oil mist. Rising pressure drop means trouble.","Net oil pressure is pump pressure above crankcase pressure.","Crankcase heaters limit refrigerant migration and startup foaming.","Oil logging hurts heat transfer and can starve the compressor."],
+traps:["Assuming oil returns on its own like a miscible halocarbon system.","Draining oil from a pressurized point without the plant procedure and protective gear.","Ignoring separator pressure drop until carryover logs the coils."]},
+{d:6,t:"Electrical, Motors and Instrumentation",mins:30,
+intro:"Operators do not need to be electricians, but they must read motors, controls and instruments well enough to run safely and describe trouble clearly.",
+secs:[
+["Motor basics operators use","Nameplate full load amps, voltage, phase and service factor describe what a motor can do. Locked rotor current at startup is several times running current, which is why starting method matters on large machines. Across the line, part winding, wye delta, soft starters and variable frequency drives all limit or manage inrush in different ways. A variable frequency drive also gives smooth capacity control, and it can protect the motor when it is set up correctly."],
+["Protective devices and faults","Overload relays, current sensing trips, phase loss protection and ground fault protection each guard against a different failure. Single phasing a three phase motor makes it draw heavy current in the remaining legs and overheat fast. Voltage imbalance does similar damage at smaller scale. Repeated trips are information. Resetting a trip without finding the cause turns a warning into a burned motor."],
+["Instruments and signals","Pressure transducers commonly send a 4 to 20 milliamp signal, where 4 milliamps is a live zero that proves the loop is intact. Temperature sensors include resistance temperature detectors and thermistors. A compound gauge reads pressure above atmosphere and vacuum below it. Gauge pressure plus about 14.7 gives absolute pressure at sea level. Calibrated instruments make logs worth reading. A drifting suction transducer can make a healthy plant look sick."],
+["Lockout, tagout and stored energy","Before work on driven equipment, isolate electrical energy, lock it, tag it and verify zero energy by trying the start control and testing where required. Refrigeration equipment also stores energy as pressure, trapped liquid, hot surfaces and rotating inertia. Lockout on an ammonia compressor means thinking about suction and discharge isolation and trapped sections, not only the disconnect switch."]]
+,points:["Full load amps and service factor come from the motor nameplate.","Starting current is several times running current. Starting method matters.","A 4 to 20 milliamp loop uses 4 milliamps as a live zero.","Single phasing overheats a three phase motor quickly.","Lockout covers pressure and trapped liquid, not only electricity."],
+traps:["Resetting overload trips repeatedly without finding the cause.","Treating gauge pressure as absolute pressure in ratio math.","Locking out the disconnect and ignoring trapped ammonia pressure."]},
+{d:7,t:"Ammonia Safety and Emergency Response",mins:35,
+intro:"Ammonia warns you with its odor at low concentration and injures eyes and lungs at high concentration. Respect both facts and know the numbers.",
+secs:[
+["Exposure numbers worth memorizing","Ammonia odor is detectable around 5 parts per million for most people. The OSHA permissible exposure limit is 50 parts per million as an 8 hour time weighted average. NIOSH sets a short term exposure limit of 35 parts per million over 15 minutes. The immediately dangerous to life or health value is 300 parts per million. Above that level, entry requires proper respiratory protection such as self contained breathing apparatus and trained responders. An escape respirator is for getting out, never for going in."],
+["How ammonia hurts and first aid","Ammonia is corrosive to moist tissue. Eyes, skin and airways are the targets. Flush eyes and skin with large amounts of clean water for at least 15 minutes, remove contaminated clothing and get medical care. Move an exposed person to fresh air. Do not try to neutralize ammonia on skin with another chemical. Water, fresh air and medical help are the answer. Safety showers and eyewash stations must be reachable, tested and never blocked."],
+["Behavior of a release","Ammonia vapor is lighter than air and tends to rise once it warms, but a cold dense cloud from a liquid release can hug the ground at first. Ammonia mixes readily with water, which is why fog streams can knock down vapor and why moist tissue is attacked. Ammonia can burn in a narrow concentration range in air, roughly 15 to 28 percent, far above levels people can tolerate, so toxicity is the practical hazard in most releases. Move upwind and uphill where the site plan directs, and account for people at the muster point."],
+["Detection, ventilation and shutdown","Machinery rooms use ammonia detection tied to alarms and ventilation. Common practice alarms early at low parts per million so operators can investigate before conditions become dangerous, and emergency ventilation runs at higher concentration. Know your plant setpoints, your emergency shutdown locations, remote king valve shutoff where fitted, and the order your site plan wants valves closed. Never reenter a cloud to save equipment."]]
+,points:["Odor near 5 ppm. OSHA limit 50 ppm over 8 hours. IDLH 300 ppm.","Flush with water at least 15 minutes and get medical care.","Escape respirators are for escape only. Entry needs proper breathing apparatus.","Cold ammonia cloud can hug the ground before it warms and rises.","Know detection alarms, ventilation, shutdowns and muster points before you need them."],
+traps:["Trusting odor alone. Fatigue dulls smell and high concentration overwhelms fast.","Reentering a release area for tools, valves or pride.","Using an escape respirator to go investigate a leak."]},
+{d:8,t:"PSM, RMP and Compliance Basics",mins:30,
+intro:"Process safety rules exist because ammonia plants hold enough energy and inventory to hurt people beyond the fence line. Operators keep these programs alive every shift.",
+secs:[
+["Thresholds and who regulates what","OSHA Process Safety Management, 29 CFR 1910.119, applies to a process with 10,000 pounds or more of anhydrous ammonia. EPA Risk Management Program, 40 CFR Part 68, also uses a 10,000 pound threshold for ammonia and looks outward at community impact. General duty obligations can apply even below those thresholds. ANSI and IIAR standards cover design, inspection, testing, maintenance and operation of ammonia systems, and ASHRAE Standard 15 covers safety in machinery rooms and occupied spaces. Ammonia refrigerant classification is B2L under ASHRAE Standard 34."],
+["The elements operators touch","Operating procedures, training, mechanical integrity, management of change, prestartup safety review, hot work permits, incident investigation and employee participation all depend on operator honesty. A procedure that does not match the plant must be flagged and fixed through the system, not quietly worked around. A change to piping, controls, setpoints or staffing can be a management of change item even when it looks small."],
+["Mechanical integrity in daily life","Inspection, testing and maintenance of vessels, relief valves, piping, compressors, detectors and safety controls must follow the plant program and recognized standards such as the IIAR inspection and maintenance guidance. Relief valves are tested or replaced on the interval the program sets, commonly five years. Deficiencies get documented, prioritized and closed. Running with a known failed safety device and no plan is how small findings become incidents."],
+["Documentation and audits","Logs, rounds sheets, calibration records, training records and audit findings are evidence the program works. Write what you saw, with numbers and times. Process hazard analysis revalidation and compliance audits run on set cycles, commonly five years for hazard analysis revalidation and three years for compliance audits under PSM. Auditors read the paper trail. Make it true and make it complete."]]
+,points:["PSM and RMP thresholds for anhydrous ammonia are both 10,000 pounds.","IIAR and ASHRAE standards guide design, operation and machinery room safety.","Small changes can still require management of change review.","Relief valve testing or replacement commonly runs on a five year interval.","True, complete records are part of process safety, not paperwork for its own sake."],
+traps:["Assuming a plant below threshold has no safety obligations.","Working around a wrong procedure instead of getting it corrected.","Treating a setpoint change as too small to review."]},
+{d:9,t:"Operations, Troubleshooting and Maintenance",mins:35,
+intro:"Good operators read trends, change one thing at a time and prove the cause before they swap parts. This lesson is the daily craft.",
+secs:[
+["Rounds, logs and trends","Useful rounds record suction and discharge pressure and temperature, oil pressure and temperature, motor amps, vessel levels, room temperatures and condenser conditions. One reading is a snapshot. A trend is a diagnosis. Rising discharge temperature at the same load, creeping head pressure, falling oil level or a room that needs colder suction every week all tell a story before anything trips."],
+["Charging, pump down and evacuation","Charging, pump down and opening a system follow written procedures with protective gear and a second person aware of the work. Air and moisture must be removed from an opened section by evacuation before it returns to service, because air raises head pressure and moisture attacks the system. Nitrogen is used for pressure testing and purging where the procedure calls for it. Oxygen must never be used to pressure test refrigeration equipment."],
+["Troubleshooting by system","Work from the load to the machine. A warm room: check product load, doors, fans, frost and coil feed before condemning the compressor. High head pressure: check condenser water, airflow, wet bulb, fouling and noncondensables. Low suction: check load, feed valves, strainers and capacity control. Liquid floodback: check superheat control, level control, defrost return and load swings. Prove each step with a gauge, a temperature or a sight glass."],
+["Maintenance that prevents failures","Oil analysis, vibration checks, coupling alignment, belt condition, bearing temperatures, thermography of electrical gear and ultrasonic leak checks catch failures while they are still cheap. Clean strainers, sound insulation with a sealed vapor barrier and labeled valves with an up to date valve chart all pay for themselves during the first midnight problem. Maintenance history belongs in the record so the next operator inherits knowledge, not mystery."]]
+,points:["Trends diagnose. Single readings only describe a moment.","Check air, frost and feed before condemning a compressor.","Air in the system raises head pressure. Evacuate opened sections properly.","Never pressure test refrigeration equipment with oxygen.","Prove the cause with instruments before swapping parts."],
+traps:["Changing three things at once, then learning nothing from the result.","Adding refrigerant to fix a warm room caused by frost or dead fans.","Skipping evacuation after opening a section because the job feels small."]}
+];
+var CARDS=[
+[0,"What is saturation in an ammonia system?","The condition where liquid and vapor coexist, so pressure and temperature are locked together by the ammonia pressure temperature relationship."],
+[0,"Define superheat.","Vapor temperature minus the saturation temperature at that same pressure. It proves vapor has been heated past boiling."],
+[0,"Define subcooling.","Saturation temperature at liquid pressure minus actual liquid temperature. It proves liquid is cooler than its boiling point at that pressure."],
+[0,"How many Btu per hour is one ton of refrigeration?","12,000 Btu per hour."],
+[0,"Write the compression ratio formula.","Discharge absolute pressure divided by suction absolute pressure. Add about 14.7 psi to each gauge reading first."],
+[0,"Ammonia boils at what temperature at atmospheric pressure?","About minus 28 degrees F."],
+[0,"Why does compressor capacity fall as suction pressure falls?","Each stroke or rotor pocket moves a fixed volume of thinner vapor, so less mass and less refrigeration effect move per minute."],
+[0,"What does the expansion device do?","It drops liquid pressure so the ammonia can boil at the cold evaporator temperature, and it meters flow to the coil."],
+[0,"Where is heat rejected and where is it absorbed?","Absorbed in the evaporator from the cooled space. Rejected at the condenser to air or water outdoors."],
+[1,"How does a recip compressor unload cylinders?","Unloaders hold suction valves open so those cylinders move no net gas, giving capacity steps."],
+[1,"Which compressor type uses a slide valve?","The rotary screw compressor. A recip has no slide valve."],
+[1,"Name three jobs of oil inside a screw compressor.","It seals rotor clearances, cools the gas and lubricates bearings and rotors."],
+[1,"What is an economizer port on a screw?","An intermediate pressure inlet that accepts vapor from an economizer vessel, adding capacity and subcooling liquid to the evaporators."],
+[1,"What does a booster compressor discharge into on a two stage system?","The intercooler, where high stage machines take the vapor onward to the condenser."],
+[1,"What is liquid slugging and why is it destructive?","Liquid ammonia reaching the compressor. Liquid cannot be compressed, so valves, rods, rotors and gaskets can break."],
+[1,"What happens to recip volumetric efficiency as compression ratio rises?","It falls. Clearance gas reexpands and leaves less room for fresh suction vapor."],
+[1,"What can happen if a centrifugal compressor runs at very low flow?","Surge, a violent flow reversal that can damage the machine."],
+[1,"Why does high discharge temperature worry an operator?","It signals high ratio, poor cooling or valve trouble, and it breaks down oil and damages compressor parts."],
+[2,"How is a direct expansion coil controlled?","An expansion valve meters liquid to hold a set superheat at the coil outlet."],
+[2,"What is liquid recirculation overfeed?","Pumping more liquid to coils than boils off, commonly several times the boil off rate, with the excess returning to a surge vessel."],
+[2,"Why does heavy frost hurt a coil twice?","It insulates the surface and chokes airflow, so capacity falls from both directions."],
+[2,"Name four defrost methods.","Hot gas, water, electric heat and air defrost on coils running above freezing."],
+[2,"What three controls finish a good defrost?","Termination control, drip time and fan delay at restart."],
+[2,"Why equalize a coil after hot gas defrost?","To bring coil pressure down gently before opening to suction and avoid liquid hammer and floodback."],
+[2,"First checks for a warm room with a running plant?","Doors and product load, fan operation, frost condition and coil feed, before blaming the compressor."],
+[2,"What does a distributor do on a direct expansion coil?","It splits liquid feed evenly among the coil circuits."],
+[2,"What is a surge drum on a flooded system?","A vessel that separates liquid from vapor so the compressor draws dry vapor while the coil stays wet."],
+[3,"Evaporative condenser performance follows which outdoor temperature?","Wet bulb temperature, because evaporation does most of the cooling."],
+[3,"Define cooling tower range.","The temperature drop of the water as it passes through the tower."],
+[3,"Define cooling tower approach.","Leaving water temperature minus outdoor wet bulb temperature."],
+[3,"Why float head pressure down in cool weather?","The compressor lifts against less pressure, so energy use falls."],
+[3,"Name three limits on floating head pressure.","Expansion valve pressure difference, hot gas defrost pressure and oil system needs."],
+[3,"What do noncondensable gases do to head pressure?","They add partial pressure, so head pressure reads high for the true condensing temperature."],
+[3,"What does an automatic purger vent?","Noncondensable gas, after refrigerating the sample to condense ammonia back out of it."],
+[3,"What three water problems does treatment control?","Scale, corrosion and biological growth."],
+[3,"Heat rejected at the condenser equals what?","Heat absorbed in the evaporators plus the heat of compression."],
+[4,"What does a high pressure receiver store?","Liquid ammonia at condensing pressure, ready to feed the liquid line."],
+[4,"What is the king valve?","The main liquid outlet stop valve at the high pressure receiver."],
+[4,"What piping material belongs in ammonia service?","Steel. Ammonia attacks copper, brass, bronze and zinc bearing alloys."],
+[4,"Why does liquid flash in a liquid line?","Pressure drop or heat gain brings liquid to its boiling point before the expansion valve, forming vapor that starves the coil."],
+[4,"Gate and ball valves suit what service?","Full open or full closed isolation, not throttling."],
+[4,"What does a check valve prevent?","Reverse flow, including reverse rotation of an idle compressor."],
+[4,"Why dual relief valves with a changeover valve?","One relief stays in service protecting the vessel while the other is removed for test or replacement."],
+[4,"What happens to liquid trapped between closed valves as it warms?","It expands and can build pressure high enough to rupture piping. Trapped sections need relief protection."],
+[4,"What does an intercooler do besides join two stages?","It desuperheats booster discharge and can subcool liquid heading to low temperature loads."],
+[5,"Are ammonia and mineral oil miscible?","No. They are largely immiscible, so oil separates and collects at low points."],
+[5,"Where does oil logging usually collect?","Evaporators, suction traps, vessel bottoms and drain pots."],
+[5,"What strips fine oil mist from screw discharge gas?","Coalescing elements in the oil separator."],
+[5,"Rising pressure drop across coalescing elements means what?","Elements are loading up or damaged and need attention before carryover grows."],
+[5,"Define net oil pressure on a recip.","Oil pump discharge pressure minus crankcase pressure. Bearings live on that difference."],
+[5,"Name three screw oil cooling methods.","Liquid injection, thermosiphon oil cooler and external oil cooler."],
+[5,"What does a crankcase heater prevent?","Refrigerant migration into idle oil, which causes foaming and oil loss at startup."],
+[5,"What is an oil still or drain pot for?","Boiling ammonia out of collected oil so the oil can be drained safely by procedure."],
+[5,"Oil logging in a coil hurts performance how?","It coats the inside surface, cutting heat transfer, and it can starve the compressor of oil."],
+[6,"What does motor full load amps tell you?","The current the motor draws at rated load, from the nameplate."],
+[6,"Locked rotor current compared with running current?","Several times higher, which is why starting method matters on large motors."],
+[6,"Name four motor starting or control methods.","Across the line, part winding, wye delta, soft starter and variable frequency drive."],
+[6,"What signal range do pressure transducers commonly send?","4 to 20 milliamps, with 4 milliamps as a live zero proving the loop is intact."],
+[6,"What does a compound gauge read?","Pressure above atmosphere and vacuum below atmosphere."],
+[6,"Convert gauge pressure to absolute pressure at sea level.","Add about 14.7 psi."],
+[6,"What does single phasing do to a three phase motor?","Remaining legs draw heavy current and the motor overheats quickly."],
+[6,"Lockout on a compressor must cover what besides electricity?","Trapped pressure and liquid, hot surfaces and rotating inertia."],
+[6,"Why is resetting a trip without diagnosis dangerous?","The trip is a warning. Resetting blindly can turn a fault into a burned motor or worse."],
+[7,"At about what concentration can most people smell ammonia?","About 5 parts per million."],
+[7,"OSHA permissible exposure limit for ammonia?","50 parts per million as an 8 hour time weighted average."],
+[7,"NIOSH short term exposure limit for ammonia?","35 parts per million over 15 minutes."],
+[7,"Ammonia IDLH value?","300 parts per million, immediately dangerous to life or health."],
+[7,"First aid for ammonia in the eyes or on skin?","Flush with large amounts of clean water for at least 15 minutes, remove contaminated clothing and get medical care."],
+[7,"What is an escape respirator for?","Escaping a release only. Never for entering or investigating one."],
+[7,"Ammonia vapor compared with air once warm?","Lighter than air, so it tends to rise. A cold liquid release cloud can hug the ground at first."],
+[7,"Ammonia flammable range in air, roughly?","About 15 to 28 percent by volume, far above tolerable exposure, so toxicity is the practical hazard."],
+[7,"Which way do you move from a release?","Upwind, following the site plan to the muster point for accountability."],
+[8,"OSHA PSM threshold for anhydrous ammonia?","10,000 pounds in a process, under 29 CFR 1910.119."],
+[8,"EPA RMP threshold for ammonia?","10,000 pounds, under 40 CFR Part 68."],
+[8,"Which standards guide ammonia system design and operation?","ANSI and IIAR standards, with ASHRAE Standard 15 for machinery room and occupied space safety."],
+[8,"Ammonia refrigerant classification under ASHRAE Standard 34?","B2L."],
+[8,"What is management of change?","A formal review of changes to equipment, procedures, setpoints or staffing before the change is made."],
+[8,"Common relief valve test or replacement interval?","Five years, per the plant mechanical integrity program and recognized guidance."],
+[8,"PSM compliance audit cycle?","At least every three years."],
+[8,"Process hazard analysis revalidation cycle?","At least every five years."],
+[8,"A procedure does not match the plant. Correct move?","Flag it and get it corrected through the system. Do not quietly work around it."],
+[9,"Why log trends instead of single readings?","A trend shows direction and rate, which is what diagnoses trouble before a trip."],
+[9,"Warm room, plant running. First checks?","Load and doors, fans, frost and coil feed before condemning the compressor."],
+[9,"High head pressure checklist, first pass?","Condenser water and airflow, wet bulb, fouling and noncondensable gas."],
+[9,"Why evacuate an opened section before return to service?","To remove air and moisture. Air raises head pressure and moisture attacks the system."],
+[9,"Which gas must never pressure test refrigeration equipment?","Oxygen. Use nitrogen where the procedure calls for a test gas."],
+[9,"Floodback suspects, name four.","Superheat control failure, level control trouble, defrost return and sudden load swing."],
+[9,"Name four predictive maintenance tools.","Oil analysis, vibration checks, thermography and ultrasonic leak detection."],
+[9,"Why change one thing at a time when troubleshooting?","So the result teaches you the cause instead of hiding it."],
+[9,"What proves a diagnosis?","A gauge, temperature, level or sight glass reading that matches the theory, not a swapped part and hope."]
+];
+var QUESTIONS=[
+[0,"On an ammonia system where liquid and vapor sit together in a receiver, raising the pressure will do what to the saturation temperature?",["Raise it","Lower it","Leave it unchanged","Make it equal to room temperature"],"Saturation pressure and temperature move together. Higher pressure means a higher boiling and condensing temperature."],
+[0,"Suction vapor at the compressor measures 18 degrees F while saturation at suction pressure is 0 degrees F. What is the suction superheat?",["18 degrees F","0 degrees F","Minus 18 degrees F","It cannot be found from these readings"],"Superheat is vapor temperature minus saturation temperature at that pressure, so 18 minus 0 equals 18 degrees F."],
+[0,"Liquid leaving a condenser measures 78 degrees F while saturation at condensing pressure is 86 degrees F. The liquid is best described as what?",["Subcooled by 8 degrees F","Superheated by 8 degrees F","Saturated with no margin","Flashed to vapor"],"Liquid cooler than saturation at its pressure is subcooled, here by 86 minus 78, or 8 degrees F."],
+[0,"A plant removes 360,000 Btu per hour from its freezers. How many tons of refrigeration is that?",["30 tons","36 tons","3 tons","300 tons"],"One ton is 12,000 Btu per hour. 360,000 divided by 12,000 equals 30 tons."],
+[0,"Suction gauge reads 15.3 psig and discharge gauge reads 165.3 psig at sea level. What is the compression ratio?",["6 to 1","10.8 to 1","11 to 1","180 to 1"],"Add 14.7 to both gauges. Suction is 30 psia and discharge is 180 psia, so the ratio is 180 divided by 30, or 6 to 1."],
+[0,"Why must compression ratio be figured with absolute pressure instead of gauge pressure?",["Gauge pressure ignores atmospheric pressure acting on the gas","Gauge pressure is only for liquids","Absolute pressure is always lower","Compressors respond to gauge pressure only"],"The gas feels total pressure. Ratio math needs psia on both sides or the answer is badly wrong at low suction pressure."],
+[0,"As evaporating temperature drops on the same compressor, capacity generally does what?",["Falls, because suction vapor is thinner","Rises, because colder vapor is denser","Stays the same at all temperatures","Doubles for each 10 degrees F drop"],"Lower suction pressure means lower vapor density. The machine moves a fixed volume, so mass flow and capacity fall."],
+[0,"In the vapor compression cycle, where does ammonia absorb the heat that cools the room?",["In the evaporator as it boils","In the condenser as it condenses","In the expansion valve as pressure drops","In the compressor as it is squeezed"],"Boiling in the evaporator absorbs latent heat from the space. The condenser rejects that heat plus heat of compression."],
+[0,"What happens to liquid ammonia as it passes through an expansion valve into a low pressure coil?",["Part of it flashes to vapor and the mixture drops to coil saturation temperature","All of it stays liquid and warms up","It condenses into a solid","It gains pressure and subcooling"],"The pressure drop flashes a portion of the liquid. That flash cools the remaining liquid to the new saturation temperature."],
+[0,"A direct expansion coil is controlled to hold superheat at its outlet mainly to accomplish what?",["Keep liquid from reaching the compressor while using the coil well","Raise head pressure","Subcool the liquid line","Defrost the coil automatically"],"Outlet superheat proves the refrigerant fully boiled inside the coil, protecting the compressor from liquid floodback."],
+[0,"Which statement about latent heat in an ammonia evaporator is correct?",["Boiling absorbs a large amount of heat with little temperature change","Boiling releases heat into the room","Latent heat only matters in the condenser","Temperature must rise sharply while liquid boils"],"Phase change absorbs latent heat at nearly constant saturation temperature. That is the useful cooling effect."],
+[0,"Head pressure rises on a warm day while suction pressure holds steady. Compression ratio will do what?",["Increase","Decrease","Stay exactly the same","Become negative"],"Ratio is discharge absolute over suction absolute. Higher discharge pressure with steady suction means higher ratio."],
+[0,"Ammonia at atmospheric pressure boils at about which temperature?",["Minus 28 degrees F","32 degrees F","0 degrees F","212 degrees F"],"Anhydrous ammonia boils near minus 28 degrees F at atmospheric pressure, which is why cold systems can run near or below atmospheric pressure."],
+[0,"A coil saturation temperature of 20 degrees F serving a 35 degree F room gives roughly what temperature difference?",["15 degrees F","55 degrees F","5 degrees F","35 degrees F"],"Temperature difference is room temperature minus coil saturation temperature, 35 minus 20, or 15 degrees F."],
+[0,"Why does excessive temperature difference across a coil cause trouble in a cooler?",["It pulls more moisture from the air, frosting the coil and drying product","It stops ammonia from boiling","It lowers head pressure too far","It makes oil miscible with ammonia"],"A much colder coil surface condenses and freezes more moisture, building frost and dehydrating stored product."],
+[0,"Which pair correctly matches the term with the side of the system where it is measured?",["Superheat in vapor, subcooling in liquid","Superheat in liquid, subcooling in vapor","Both only in the receiver","Both only at the compressor discharge"],"Superheat describes vapor above saturation. Subcooling describes liquid below saturation."],
+[1,"On a reciprocating ammonia compressor, cylinder unloaders reduce capacity by doing what?",["Holding suction valves open on unloaded cylinders","Moving a slide valve along the rotors","Closing the discharge valve partway","Draining oil from the crankcase"],"Recip unloaders hold suction valves open so those cylinders pump no net gas. Slide valves belong to screw compressors."],
+[1,"A parallel rack of reciprocating compressors stages capacity by unloading cylinders and cycling machines. Which capacity device does this rack not have?",["A slide valve","Suction valve unloaders","Variable speed drive control","Cylinder unloading steps"],"Slide valves are screw compressor parts. Recip racks stage with unloaders, machine cycling and drives."],
+[1,"Oil injected into a rotary screw compressor performs which set of jobs?",["Seals clearances, cools gas and lubricates","Only lubricates bearings","Replaces the need for a separator","Acts as the refrigerant"],"Screw oil seals rotor clearances, absorbs heat of compression and lubricates. The separator then removes it from discharge gas."],
+[1,"The slide valve on a screw compressor controls capacity by changing what?",["The effective length of the rotors doing compression","The motor voltage","The condenser water flow","The suction strainer size"],"Moving the slide valve changes how much of the rotor length traps and compresses gas, trimming capacity smoothly."],
+[1,"On a two stage ammonia system, booster compressors discharge vapor to what?",["The intercooler","Directly to the evaporative condenser","The high pressure receiver","The liquid line"],"Boosters lift vapor from low temperature loads to intercooler pressure. High stage machines finish the lift to the condenser."],
+[1,"Why split a low temperature lift across two stages instead of one machine?",["Each stage runs a lower compression ratio with better efficiency and discharge temperature","Two stages remove the need for oil","One stage cannot use ammonia","Intercoolers eliminate defrost"],"Splitting the lift keeps ratio per machine reasonable, improving volumetric efficiency and controlling discharge temperature."],
+[1,"Liquid slugging damages a compressor mainly because liquid ammonia does what under compression?",["Refuses to compress, so pressure spikes break parts","Burns inside the cylinder","Turns into oil","Expands to fill the crankcase"],"Liquid is nearly incompressible. A slug creates destructive pressure spikes in valves, rods, rotors and gaskets."],
+[1,"As compression ratio climbs on a recip, volumetric efficiency falls chiefly because of what?",["Clearance gas reexpanding at the start of each suction stroke","Oil becoming miscible","Suction valves freezing shut","The motor speeding up"],"High pressure gas left in clearance volume reexpands before fresh vapor can enter, cutting the effective stroke."],
+[1,"A screw compressor economizer port accepts vapor at what pressure?",["Intermediate pressure between suction and discharge","Full discharge pressure","Atmospheric pressure","Below suction pressure"],"Economizer vapor enters partway through compression at intermediate pressure, boosting capacity and subcooling liquid."],
+[1,"Rising pressure drop across oil separator coalescing elements most likely means what?",["Elements are loading up or damaged","Oil level is too low in the receiver","Suction superheat is too high","The condenser is oversized"],"Loaded or damaged coalescing elements restrict gas flow and allow more oil carryover downstream."],
+[1,"A centrifugal refrigeration compressor running at very low flow risks what condition?",["Surge with flow reversal","Liquid slugging of pistons","Slide valve sticking","Cylinder unloading failure"],"Centrifugal machines surge at low flow, with violent pressure and flow oscillation that can damage internals."],
+[1,"Starting a compressor with its discharge stop valve closed will most likely cause what?",["Rapid pressure rise, relief lifting or machine damage","Better oil return","Lower discharge temperature","Automatic capacity increase"],"The machine compresses into a blocked outlet. Pressure climbs fast and protective devices or parts give way."],
+[1,"High discharge temperature on a recip at normal suction conditions should make an operator suspect what first?",["High ratio, discharge valve trouble or poor cooling","Too much subcooling","Excess condenser water flow","A clean suction strainer"],"Discharge temperature tracks ratio and machine health. Leaking discharge valves and cooling trouble push it up."],
+[1,"Rotary vane compressors in ammonia plants have commonly served in which duty?",["Booster duty on low temperature systems","Only as air compressors","As liquid pumps","As condenser fans"],"Vane machines have a long history as boosters lifting vapor to intercooler pressure."],
+[1,"Variable speed drive control on a recip rack helps capacity control by doing what?",["Trimming machine speed smoothly between unloading steps","Replacing suction valves","Eliminating oil pressure needs","Raising compression ratio"],"Drive speed trims capacity continuously, filling gaps between cylinder unloading steps and machine staging."],
+[1,"Minimum suction superheat at the compressor inlet is maintained mainly to prevent what?",["Liquid floodback reaching the machine","Oil from separating","Head pressure from floating","Frost on the evaporator"],"A margin of superheat at the machine proves vapor is dry before compression, guarding against floodback and slugging."],
+[2,"A flooded evaporator differs from a direct expansion coil in that the flooded coil does what?",["Stays full of boiling liquid and returns wet vapor to a separator","Controls superheat at its outlet","Needs no liquid level control anywhere","Runs with dry tube walls"],"Flooded coils run wet for strong heat transfer. A surge drum or accumulator separates liquid before the compressor."],
+[2,"Liquid recirculation pumps commonly circulate how much liquid compared with what boils off?",["Several times the boil off rate","Exactly the boil off rate","Half the boil off rate","No liquid, only vapor"],"Overfeed of several times boil off keeps circuits wet and sweeps oil and vapor back to the surge vessel."],
+[2,"Heavy frost on an air unit coil reduces capacity by which two effects?",["Insulating the surface and choking airflow","Raising suction pressure and oil flow","Subcooling liquid and warming the room","Increasing fan speed and heat transfer"],"Frost is an insulator and an air blockage. Both effects cut coil capacity."],
+[2,"During hot gas defrost, evaporator fans should normally be what?",["Off, so heat stays in the coil","Running at full speed","Reversed at full speed","Cycling every minute"],"Fans off keep defrost heat in the coil instead of blowing it into the room and slowing the melt."],
+[2,"Fan delay after defrost prevents what problem?",["Warm wet air being blown into the room at restart","Coil pressure equalizing","Melt water draining","Frost forming next cycle"],"Fan delay lets the coil pull back down and drain before fans move air, protecting room temperature and product."],
+[2,"Drip time in a defrost cycle allows what to happen?",["Melt water to drain from coil and pan before refrigeration restarts","Hot gas to reach full pressure","Oil to return to the compressor","Fans to clear frost by wind"],"Without drip time, standing melt water refreezes on the coil and in the pan at restart."],
+[2,"Why must a hot gas defrosted coil be equalized before its suction valve opens fully?",["To avoid liquid hammer and a floodback surge into suction","To raise room temperature","To charge the coil with oil","To test the relief valve"],"A coil at condensing pressure opened suddenly to suction can hammer piping and slug the suction header."],
+[2,"A freezer room warms up while compressors run loaded. Which check comes first?",["Fans, frost, doors and product stacking at the air units","Replace the compressor","Add ammonia to the receiver","Raise head pressure"],"Air side trouble is common and quick to prove. Check airflow and frost before condemning machinery."],
+[2,"A distributor on a direct expansion coil serves what purpose?",["Splitting liquid feed evenly among circuits","Separating oil from vapor","Controlling head pressure","Draining defrost water"],"Even circuit feed keeps the whole coil working and superheat control stable."],
+[2,"Air defrost is suitable only when the coil normally runs at what condition?",["Above freezing, so room air can melt frost","Far below zero degrees F","At condensing pressure","With fans removed"],"Air defrost relies on room air above freezing to melt frost while refrigeration to that coil stops."],
+[2,"Water defrost on a low temperature coil requires special care because spray water can do what?",["Freeze in the pan and drain if drainage and timing are poor","Dissolve ammonia piping","Raise compression ratio","Stop oil separation"],"Water defrost works well with sound drainage, but standing water refreezes and blocks pans and drains."],
+[2,"Product stacked tight against an air unit return causes what?",["Starved airflow, poor cooling and uneven room temperature","Higher compressor capacity","Better defrost","Lower frost formation"],"Blocked returns choke the air circuit. The coil cannot cool air that cannot reach it."],
+[2,"A coil that frosts heavily on one end only most likely has what problem?",["Uneven liquid feed or airflow across the coil","Too much subcooling","Excess condenser capacity","A relief valve lifting"],"Patchy frost points to maldistribution of refrigerant or air across the coil face."],
+[2,"Electric defrost heaters are protected and controlled mainly to prevent what?",["Overheating the coil and room while still clearing frost","Oil migration","Suction pressure rising","Water treatment failure"],"Heater termination controls end defrost when the coil is clear, limiting heat into the space."],
+[2,"Why does a surge drum protect the compressor on a flooded system?",["It separates liquid from vapor so suction draws dry vapor","It stores hot gas for defrost","It filters oil from liquid","It raises suction pressure"],"Separation in the drum keeps liquid out of the suction line while coils stay flooded."],
+[2,"Defrost termination control ends defrost based on what?",["Coil temperature or pressure showing frost is cleared","Room humidity alone","Compressor oil level","Condenser basin level"],"Termination sensing proves the coil warmed enough to clear frost, then the cycle moves to drip and restart."],
+[3,"Evaporative condenser capacity on a given day is governed most by which outdoor condition?",["Wet bulb temperature","Dry bulb temperature alone","Wind direction alone","Barometric pressure alone"],"Evaporation does the cooling, so wet bulb temperature sets the limit."],
+[3,"Cooling tower range is defined as what?",["Water temperature drop across the tower","Leaving water minus wet bulb","Fan speed range","Basin level swing"],"Range is entering water temperature minus leaving water temperature."],
+[3,"Cooling tower approach is defined as what?",["Leaving water temperature minus wet bulb temperature","Entering minus leaving water temperature","Condensing minus suction temperature","Approach of the maintenance crew"],"Approach shows how close the tower gets water to the wet bulb limit. Widening approach signals fouling or airflow trouble."],
+[3,"Floating head pressure down in cool weather saves energy because the compressor does what?",["Lifts vapor against a lower discharge pressure","Runs fewer hours automatically","Moves thinner suction vapor","Stops needing oil"],"Lower condensing pressure means less lift and less power for the same refrigeration."],
+[3,"Floating head pressure too low can starve evaporators because expansion valves need what?",["Enough pressure difference to feed liquid","Hot gas for defrost only","Oil pressure from the condenser","Vacuum in the liquid line"],"Expansion devices feed on pressure difference. Starve that difference and coils run dry."],
+[3,"Noncondensable gas in a condenser raises head pressure by what mechanism?",["Adding its partial pressure on top of ammonia saturation pressure","Dissolving in oil","Freezing on the coil","Blocking the king valve"],"Total pressure is the sum of partial pressures. Air adds pressure without adding condensing temperature."],
+[3,"An automatic purger removes noncondensables by first doing what to the sample?",["Refrigerating it to condense ammonia out","Heating it to boil oil","Filtering it through charcoal only","Compressing it to discharge pressure"],"Chilling the sample condenses ammonia back to liquid, leaving mostly air to vent."],
+[3,"Heat rejected at the condenser equals which sum?",["Evaporator heat absorbed plus heat of compression","Suction heat minus oil heat","Room load only","Fan motor heat only"],"Energy balances. Everything absorbed plus compressor work leaves at the condenser."],
+[3,"Scale on evaporative condenser tubes mainly causes what?",["Poor heat transfer and higher condensing temperature","Lower head pressure","Better water distribution","Oil carryover"],"Scale insulates the tube wall, forcing higher condensing temperature for the same load."],
+[3,"Basin water treatment in an evaporative condenser controls which three problems?",["Scale, corrosion and biological growth","Superheat, subcooling and ratio","Frost, floodback and slugging","Oil logging, migration and foaming"],"Treatment chemistry manages mineral scale, metal corrosion and biological fouling including Legionella risk."],
+[3,"In freezing weather, an evaporative condenser needs protection against what?",["Ice damaging the basin, coil and water distribution","Excess subcooling only","Ammonia boiling too fast","Fans running too efficiently"],"Basin heaters, fan control and water management prevent freeze damage in cold weather."],
+[3,"An air cooled condenser is often chosen where what is limited?",["Water supply or water treatment capacity","Electric power","Ammonia charge","Roof space only"],"Air cooled units trade higher condensing temperature for zero water use."],
+[3,"Drift eliminators on an evaporative condenser limit what loss?",["Water droplets carried out with the exhaust air","Ammonia vapor loss","Oil mist from the separator","Heat through the basin walls"],"Drift eliminators strip entrained droplets from leaving air, saving water and chemicals."],
+[3,"Head pressure high, condenser fans and water proven good, wet bulb normal. Next suspect?",["Noncondensable gas in the system","Too much subcooling","Clean tubes","Low room load"],"Air in the system raises pressure without raising condensing temperature. Check purging and recent openings."],
+[3,"Hot gas defrost performance suffers when head pressure floats too low because defrost needs what?",["Enough pressure and temperature to melt frost in the coil","Vacuum in the coil","Oil in the hot gas line","Fans running during defrost"],"Hot gas must arrive hot and at pressure to melt frost in a reasonable time."],
+[3,"A widening tower approach at the same load and wet bulb points to what?",["Fouling, poor airflow or bad water distribution","Improved tower performance","Lower room load","Excess purge operation"],"Approach widens when the tower cannot transfer heat as well as it should."],
+[4,"On a standard single stage ammonia system, the high pressure receiver stores what?",["Liquid ammonia at condensing pressure","Low pressure vapor from the coils","Oil drained from evaporators","Hot gas for defrost"],"The high pressure receiver holds liquid at condensing pressure and feeds the liquid line through the king valve."],
+[4,"The king valve is located where?",["At the liquid outlet of the high pressure receiver","On the compressor discharge","In the condenser basin","On the oil separator drain"],"King valve is the main liquid stop valve leaving the high pressure receiver."],
+[4,"Ammonia piping and fittings must be steel because ammonia attacks which metals?",["Copper, brass, bronze and zinc bearing alloys","Stainless steel only","Cast iron only","Aluminum in all cases"],"Ammonia corrodes copper bearing alloys. Steel is the standard material for ammonia service."],
+[4,"Liquid flashing in the liquid line before the expansion valve causes what symptom?",["A starved coil with poor capacity","Excess liquid at the compressor","Higher oil pressure","Better defrost"],"Vapor bubbles in the liquid line cut liquid feed, so the coil runs dry and capacity falls."],
+[4,"Which valve type is best suited to throttling service in ammonia piping?",["Globe valve","Gate valve","Check valve","Relief valve"],"Globe valves throttle with controlled pressure drop. Gate and ball valves suit isolation duty."],
+[4,"A check valve in a compressor discharge line prevents what?",["Reverse flow and reverse rotation when the machine stops","Oil separation","Suction superheat","Condenser fouling"],"Check valves stop high pressure gas flowing backward through an idle machine."],
+[4,"Dual relief valves with a three way changeover valve exist so that what can happen safely?",["One relief can be removed for service while the other still protects the vessel","Both reliefs can be closed at once","Relief pressure can be doubled","The vessel can run without relief protection"],"The changeover keeps one relief in service at all times, even during relief testing or replacement."],
+[4,"A liquid full pipe section trapped between two closed valves warms up in the sun. The danger is what?",["Thermal expansion building pressure enough to rupture the pipe","Ammonia turning to water","Oil separating from ammonia","Vacuum collapsing the pipe"],"Trapped liquid expands with temperature and has nowhere to go. Such sections need hydrostatic relief protection."],
+[4,"An evaporator pressure regulating valve holds what condition?",["A minimum evaporator pressure and temperature","Maximum head pressure","Oil pressure","Receiver level"],"The regulator throttles suction vapor to keep coil pressure, and therefore coil temperature, from falling too low."],
+[4,"A crankcase pressure regulator protects the compressor motor after defrost by doing what?",["Limiting suction pressure rise so motor load stays in bounds","Raising head pressure","Draining oil automatically","Closing the king valve"],"After defrost, warm high pressure vapor can overload the motor. The regulator caps crankcase pressure during pull down."],
+[4,"Large liquid solenoid valves are commonly pilot operated because what is true?",["A small pilot solenoid uses line pressure to move the main valve","Direct solenoids need no power","Pilot valves need no pressure difference","Ammonia cannot pass a direct valve"],"Pilot operation lets a small coil control a large valve using system pressure difference."],
+[4,"Suction line pitching and trapping in ammonia piping mainly serve what purpose?",["Oil return toward the compressor or drain points","Raising suction pressure","Stopping defrost water","Reducing insulation cost"],"Oil separates from ammonia vapor, so piping layout must help oil drain or be carried back."],
+[4,"Vertical suction risers need enough vapor velocity mainly to accomplish what?",["Carry oil up the riser","Prevent frost","Raise superheat","Stop liquid flashing"],"Slow vapor lets oil fall back and log in the riser. Velocity entrains oil upward."],
+[4,"Insulation on cold ammonia piping needs a sealed vapor barrier to prevent what?",["Moisture reaching cold steel and corroding it under insulation","Ammonia escaping through steel","Oil from separating","Fans from icing"],"Wet insulation hides corrosion under insulation, a known piping failure mode."],
+[4,"Relief valve discharge piping must terminate where?",["At a safe location away from people and air intakes","Inside the machinery room near the floor","Into the condenser basin","Into the suction header"],"Relief discharge goes where a release cannot expose people or be drawn back into the building."],
+[4,"A vessel nameplate maximum allowable working pressure tells the operator what?",["The design pressure limit relief settings and operation must respect","The normal operating pressure to run every day","The oil charge","The motor horsepower"],"Nameplate design pressure anchors relief set pressure and safe operating limits."],
+[5,"Ammonia and mineral oil in a refrigeration system are best described as what?",["Largely immiscible, so oil separates and collects at low points","Fully miscible at all temperatures","Chemically bonded","Identical in density"],"Oil does not dissolve and travel with ammonia like many halocarbon systems. It logs where gravity takes it."],
+[5,"Oil logging in an evaporator coil hurts performance by doing what?",["Coating tube walls and cutting heat transfer","Raising suction superheat usefully","Improving liquid distribution","Lowering frost formation"],"An oil film insulates the inside of the coil and can also starve the compressor."],
+[5,"Coalescing elements in a screw oil separator remove what from discharge gas?",["Fine oil mist","Liquid ammonia","Noncondensable gas","Water vapor only"],"Coalescing elements capture oil aerosol so discharge gas leaves nearly oil free."],
+[5,"Net oil pressure on a recip is calculated how?",["Oil pump discharge pressure minus crankcase pressure","Discharge pressure minus suction pressure","Oil pressure plus head pressure","Crankcase pressure alone"],"Bearings are fed by the difference between pump pressure and crankcase pressure."],
+[5,"A differential oil pressure switch trips a recip when what happens?",["Net oil pressure stays too low for too long","Head pressure floats down","Suction superheat rises","Receiver level falls"],"The switch protects bearings when oil feed margin collapses, allowing a short delay at startup."],
+[5,"Which method is not a common screw oil cooling approach?",["Chilling oil with room air through an open crankcase","Liquid injection cooling","Thermosiphon oil cooler","External oil cooler with water or glycol"],"Screw oil cooling uses liquid injection, thermosiphon or external coolers. Open crankcase air cooling is not a method."],
+[5,"Crankcase heaters on idle compressors prevent what startup problem?",["Refrigerant migration into oil causing foaming at startup","Excess head pressure","Condenser freezing","Defrost failure"],"Warm idle oil holds less dissolved ammonia, so startup foaming and oil pump out are reduced."],
+[5,"Oil foaming in the sight glass right after startup most likely indicates what?",["Ammonia boiling out of the oil as crankcase pressure fell","Too much subcooling","A clean oil filter","Normal oil separation"],"Dissolved ammonia flashes out of oil at startup when migration was allowed during idle time."],
+[5,"An oil still or drain pot is used to do what before oil removal?",["Boil ammonia out of collected oil","Add ammonia to oil","Cool oil below freezing","Filter water from oil"],"The still drives ammonia out of drained oil so removal follows procedure safely."],
+[5,"Falling compressor oil level with oil found logging in coils points first to what?",["Separator or coalescing element trouble causing carryover","Too much crankcase heat","Excess condenser water","Low wet bulb temperature"],"Carryover past a tired separator moves oil downstream where it logs instead of returning."],
+[5,"Oil that runs far above the manufacturer temperature range will do what?",["Thin out, lubricate poorly and break down faster","Seal rotors better forever","Become miscible with ammonia","Raise compressor capacity"],"Hot oil loses viscosity and oxidizes, shortening bearing and rotor life."],
+[5,"Draining oil from a pressurized low point must follow what?",["The written plant procedure with protective gear and awareness of ammonia release","Whatever shortcut saves time","A rule to open the valve fully and fast","No procedure if the amount looks small"],"Oil drains can release ammonia. Procedure, protective gear and a second aware person are required."],
+[5,"Oil analysis on a compressor can reveal what before failure?",["Wear metals, moisture, acidity and viscosity change","Room temperature trends","Condenser approach","Relief valve set pressure"],"Oil samples trend internal wear and contamination while the machine still runs."],
+[5,"In a thermosiphon oil cooler, cooling is provided by what?",["Boiling liquid ammonia circulated by density difference","Condenser basin water sprayed on oil","Room air fans","Discharge gas expansion"],"Liquid ammonia boils in the cooler and returns as vapor to a thermosiphon vessel, driven by density difference."],
+[5,"Liquid injection oil cooling on a screw controls discharge temperature by doing what?",["Injecting liquid ammonia that evaporates and absorbs compression heat","Flooding the suction line","Cooling the motor windings","Subcooling the receiver"],"Injected liquid evaporates inside the machine, absorbing heat. Injection must be controlled to avoid liquid damage."],
+[5,"Why do flooded ammonia systems need scheduled oil draining at low points?",["Separated oil collects there and will not return on its own","Oil evaporates with ammonia","Draining raises capacity directly","Oil turns into refrigerant over time"],"Immiscible oil settles at low points. Scheduled draining keeps coils clean and compressor oil inventory right."],
+[6,"Motor nameplate full load amps describes what?",["Current draw at rated load and voltage","Starting current","Current with one phase lost","Control circuit current"],"Full load amps is the rated running current used for overload settings and load checks."],
+[6,"Locked rotor current at motor startup is typically what compared with running current?",["Several times higher","About equal","Half of running current","Zero until full speed"],"Starting inrush is several times full load current, which is why starting method matters."],
+[6,"A variable frequency drive on a compressor motor provides which benefit besides starting control?",["Smooth capacity control by speed","Elimination of oil needs","Higher compression ratio at all loads","Removal of overload protection"],"Drive speed trims capacity continuously and can protect the motor when configured correctly."],
+[6,"Single phasing a running three phase motor causes what?",["Heavy current in remaining legs and rapid overheating","Normal operation at lower speed","Lower winding temperature","Automatic safe shutdown in all cases"],"Losing one phase overloads the remaining windings. Phase protection should trip the motor."],
+[6,"A 4 to 20 milliamp pressure transmitter reads 4 milliamps at what condition?",["The bottom of its range, proving the loop is alive","A broken wire","Full scale pressure","Half scale pressure"],"Four milliamps is a live zero. Zero milliamps means a dead loop, not zero pressure."],
+[6,"A compound pressure gauge can read which conditions?",["Pressure above atmosphere and vacuum below atmosphere","Only absolute pressure","Temperature and pressure together","Oil level and pressure"],"Compound gauges span vacuum through positive gauge pressure, common on suction service."],
+[6,"Suction gauge reads 0 psig at sea level. Absolute suction pressure is about what?",["14.7 psia","0 psia","29.9 psia","7 psia"],"Gauge zero equals atmospheric pressure, about 14.7 psia at sea level."],
+[6,"Repeated overload trips on a fan motor should lead the operator to do what?",["Find and correct the cause before further resets","Install a larger overload setting","Bypass the overload","Reset faster each time"],"Trips are warnings. Defeating protection converts a fault into equipment damage or fire risk."],
+[6,"Voltage imbalance across a three phase motor mainly causes what?",["Uneven winding heating and reduced motor life","Better efficiency","Lower starting current","Higher service factor"],"Small voltage imbalance creates large current imbalance and hot windings."],
+[6,"Lockout and tagout on an ammonia compressor must address which stored energies?",["Electrical, trapped pressure and liquid, heat and rotation","Only the disconnect switch","Only suction pressure","Only motor heat"],"Refrigeration equipment stores energy in pressure and trapped liquid as well as electricity."],
+[6,"Before opening a motor terminal box for inspection, the safe sequence includes what?",["Isolate, lock, tag and verify absence of voltage","Open first, then find the disconnect","Trust the control switch position","Remove fuses after touching terminals"],"Zero energy verification protects against wrong disconnects and backfeeds."],
+[6,"A resistance temperature detector measures temperature by what change?",["Electrical resistance of its sensing element","Pressure of a sealed bulb","Milliamps from a thermocouple junction alone","Color change of a strip"],"Resistance temperature detectors change resistance predictably with temperature."],
+[6,"A drifting suction pressure transducer can cause what plant symptom?",["Capacity control hunting or wrong staging decisions","Oil becoming miscible","Condenser scale forming","Relief valves lifting"],"Controls believe the signal. A false suction reading drives wrong loading and staging."],
+[6,"Service factor on a motor nameplate indicates what?",["Allowed overload margin above rated horsepower under stated conditions","Starting torque multiple","Insulation temperature alone","Bearing life in years"],"Service factor is a limited overload allowance, not a target for continuous operation."],
+[6,"Soft starters reduce mechanical and electrical stress by doing what?",["Ramping voltage up during starting","Reversing phases","Adding capacitance to the line","Running the motor on direct current"],"Soft starters ramp voltage to limit inrush current and torque shock."],
+[6,"Ground fault protection on a motor circuit trips when current does what?",["Leaks to ground outside the intended path","Exceeds full load amps slightly","Flows in all three phases evenly","Drops at startup"],"Ground fault devices detect leakage current that signals insulation failure."],
+[7,"Most people can smell ammonia at about what concentration?",["5 parts per million","300 parts per million","50 percent","1 part per billion"],"Odor threshold is near 5 parts per million, well below exposure limits, giving early warning."],
+[7,"The OSHA permissible exposure limit for ammonia is what?",["50 parts per million over an 8 hour average","5 parts per million over 8 hours","300 parts per million over 8 hours","No limit exists"],"OSHA sets 50 parts per million as an 8 hour time weighted average."],
+[7,"The NIOSH short term exposure limit for ammonia is what?",["35 parts per million over 15 minutes","300 parts per million over 15 minutes","5 parts per million over 15 minutes","500 parts per million over 15 minutes"],"NIOSH short term limit is 35 parts per million averaged over 15 minutes."],
+[7,"The immediately dangerous to life or health value for ammonia is what?",["300 parts per million","50 parts per million","35 parts per million","5 parts per million"],"At 300 parts per million, entry requires proper respiratory protection and trained responders."],
+[7,"Ammonia splashed in the eyes requires what first aid?",["Flush with clean water at least 15 minutes and get medical care","Neutralize with a weak acid","Rub the eyes to clear them","Wait for tearing to clear it"],"Water flushing and medical care are the response. Never neutralize chemicals on tissue."],
+[7,"An escape respirator may be used for which task?",["Escaping a release area","Entering to close a valve","Investigating a strong leak","Working a full shift in low concentration"],"Escape respirators are rated for escape only. Entry requires proper breathing apparatus."],
+[7,"A cold dense ammonia cloud from a liquid release may first do what?",["Hug the ground before warming and rising","Rise straight up instantly","Sink into drains and vanish","Turn into water vapor"],"Cold vapor can be denser than air at first, even though warm ammonia vapor is lighter than air."],
+[7,"Ammonia flammable range in air is roughly what?",["15 to 28 percent by volume","1 to 5 percent by volume","50 to 90 percent by volume","Ammonia cannot burn at any concentration"],"Ammonia burns only in a narrow high range, so toxicity is the practical hazard in most releases."],
+[7,"During a release, personnel should move in which direction relative to wind?",["Upwind, following the site plan to muster","Downwind to stay ahead of the cloud","Toward the machinery room","Wherever the nearest door leads"],"Upwind movement avoids the cloud. Muster accountability confirms everyone is out."],
+[7,"Ammonia attacks which body tissues most directly?",["Moist eyes, skin and airways","Dry hair and nails only","Bones","Teeth enamel only"],"Ammonia reacts with moisture in tissue, causing corrosive burns to eyes, skin and lungs."],
+[7,"Safety shower and eyewash stations must be what?",["Reachable, tested and never blocked","Locked to prevent misuse","Located only in offices","Used only after paperwork"],"Seconds matter in eye exposure. Stations must be accessible and proven working."],
+[7,"Machinery room ammonia detection commonly triggers what responses as concentration rises?",["Alarms first, then emergency ventilation at higher concentration","Sprinklers and foam","Compressor loading","Defrost initiation"],"Detection warns early and starts emergency ventilation before conditions become dangerous. Know your plant setpoints."],
+[7,"Why is odor alone not a safe measure of ammonia concentration?",["Smell fatigues and high concentration overwhelms the senses","Ammonia has no odor","Odor only appears above IDLH","Noses measure parts per million accurately"],"Olfactory fatigue makes odor unreliable. Instruments measure concentration."],
+[7,"Water fog on an ammonia vapor release helps because ammonia does what?",["Mixes readily with water, so fog knocks down vapor","Burns in water","Freezes on contact with water","Becomes oil in water"],"Ammonia is highly soluble in water. Fog streams absorb vapor and protect responders."],
+[7,"Reentering a strong release area to close a valve without proper protection is what?",["Prohibited. Life safety comes before equipment","Expected of the senior operator","Safe if you hold your breath","Safe with an escape respirator"],"No valve is worth a life. Remote shutdowns and trained responders with breathing apparatus handle entry."],
+[7,"Contaminated clothing after ammonia exposure should be what?",["Removed while flushing skin with water","Left on to protect skin","Neutralized with vinegar first","Dried with compressed air"],"Remove contaminated clothing during flushing so ammonia does not keep burning skin."],
+[8,"OSHA Process Safety Management applies to an ammonia process at what inventory?",["10,000 pounds or more of anhydrous ammonia","100 pounds or more","1,000,000 pounds or more","Any amount with no threshold"],"The PSM threshold quantity for anhydrous ammonia is 10,000 pounds under 29 CFR 1910.119."],
+[8,"EPA Risk Management Program threshold for ammonia is what?",["10,000 pounds","500 pounds","100,000 pounds","No threshold"],"RMP also uses 10,000 pounds for ammonia and focuses on offsite community impact."],
+[8,"A plant below PSM and RMP thresholds still has which obligation?",["General duty to operate safely and follow recognized standards","No safety obligations at all","Only tax obligations","Only insurance obligations"],"General duty and recognized industry standards apply regardless of threshold status."],
+[8,"ANSI and IIAR standards for ammonia systems cover which areas?",["Design, inspection, testing, maintenance and operation","Only bookkeeping","Only truck routing","Only office safety"],"IIAR standards guide the full life of an ammonia system from design through operation."],
+[8,"ASHRAE Standard 15 addresses what subject?",["Safety in refrigeration systems, including machinery rooms","Motor efficiency ratings","Water treatment chemistry","Forklift operation"],"Standard 15 covers refrigeration safety, machinery rooms, detection and ventilation."],
+[8,"Ammonia refrigerant classification under ASHRAE Standard 34 is what?",["B2L","A1","B3","A2L"],"Ammonia is B2L, higher toxicity with lower flammability."],
+[8,"Management of change review is required when what happens?",["Equipment, procedures, setpoints or staffing change in a covered process","Only when a new building is built","Only after an incident","Never for setpoint changes"],"Changes that look small, including setpoints, can affect process safety and need review."],
+[8,"A written operating procedure does not match the actual plant. The operator should do what?",["Flag it for correction through the system and follow safe direction","Quietly work around it forever","Rewrite it alone without review","Ignore procedures entirely"],"Procedures must match reality. The correction path keeps training and audits honest."],
+[8,"Relief valves in ammonia service are commonly tested or replaced on what interval?",["Five years, per the mechanical integrity program","Every week","Every 25 years","Never, if they look clean"],"Five year relief service is common recognized practice under the plant program."],
+[8,"PSM compliance audits are required at least how often?",["Every three years","Every ten years","Only after a release","Monthly"],"Compliance audits run at least every three years under PSM."],
+[8,"Process hazard analysis revalidation is required at least how often?",["Every five years","Every year","Every twenty years","Only at startup"],"Hazard analysis revalidation runs at least every five years."],
+[8,"Mechanical integrity programs cover which equipment?",["Vessels, relief devices, piping, compressors, detectors and safety controls","Only office equipment","Only forklifts","Only lighting"],"Mechanical integrity keeps pressure equipment and safety devices inspected, tested and maintained."],
+[8,"Hot work permits in a process area exist to control what?",["Ignition sources and fire risk during welding, cutting and grinding","Overtime hours","Room temperature","Defrost timing"],"Hot work control prevents fires where flammables, insulation and process equipment meet."],
+[8,"Prestartup safety review is performed when?",["Before starting a new or significantly modified process","After the first incident","Only during audits","At retirement of equipment"],"The review confirms construction, procedures, training and safeguards before startup."],
+[8,"Employee participation in PSM means operators do what?",["Help develop procedures, hazard reviews and program decisions","Only sign attendance sheets","Stay out of safety decisions","Write regulations"],"Operators who run the process help shape the program that governs it."],
+[8,"Incident investigation after a near miss serves what purpose?",["Finding causes and fixing systems before someone is hurt","Assigning blame only","Closing the plant permanently","Replacing training"],"Near misses are free lessons. Investigation turns them into corrective action."],
+[9,"Why are trend logs more valuable than single readings?",["Trends show direction and rate of change before a trip","Single readings are always wrong","Trends replace gauges","Logs are only for auditors"],"A creeping discharge temperature or head pressure trend diagnoses trouble early."],
+[9,"A freezer warms while compressors run loaded and suction pressure is normal. First checks?",["Air unit fans, frost, doors and product stacking","Replace compressor valves","Add ammonia charge","Raise relief settings"],"Normal suction with a warm room points at the air side or coil feed first."],
+[9,"High head pressure with clean condenser, good water and normal wet bulb suggests what?",["Noncondensable gas in the system","Excess subcooling","Low room load","Too much oil in coils"],"Air adds partial pressure. Check purging and whether the system was recently opened."],
+[9,"Low suction pressure with warm rooms and starved coils suggests what?",["Feed restriction, closed valves or capacity control trouble","Excess liquid feed","Condenser fouling","Too many fans running"],"Starved coils pull suction down. Check liquid feed, strainers, solenoids and expansion devices."],
+[9,"Liquid floodback to a compressor can result from which condition?",["Expansion valve overfeeding or level control failure","Excess superheat","Clean suction strainer","Low head pressure alone"],"Overfeed, level trouble, defrost return and load swings can send liquid toward the machine."],
+[9,"Before returning an opened ammonia section to service, evacuation removes what?",["Air and moisture","Oil from coils","Ammonia charge","Insulation vapor"],"Air raises head pressure and moisture attacks the system. Evacuation clears both."],
+[9,"Which gas must never be used to pressure test refrigeration equipment?",["Oxygen","Nitrogen","Dry air by procedure where allowed","Helium for leak testing"],"Oxygen with oil and pressure can explode. Nitrogen is the standard test gas by procedure."],
+[9,"Changing three settings at once during troubleshooting causes what problem?",["Nobody learns which change fixed or worsened the fault","Faster diagnosis","Better logs","Lower energy use"],"One change at a time, with readings before and after, proves cause."],
+[9,"Adding refrigerant charge to fix a warm room caused by heavy frost will do what?",["Fail to fix airflow and may overcharge the system","Melt the frost","Clean the coil","Raise fan speed"],"Frost is an air and defrost problem. Charge cannot fix blocked airflow."],
+[9,"Short cycling of a compressor most often points to what?",["Control settings, load swings or protective trips cycling the machine","Perfect operation","Excess oil","Clean condenser tubes"],"Short cycling wears starters and motors. Find whether controls, load or protection drive it."],
+[9,"A suction strainer plugging up will show what symptom?",["Pressure drop across the strainer and starved compressor capacity","Higher oil pressure","Better coil feed","Lower discharge temperature always"],"A plugged strainer throttles suction vapor and cuts capacity."],
+[9,"Oil analysis trending wear metals rising over months indicates what?",["Internal wear progressing before failure","Normal break in forever","Water treatment success","Relief valve health"],"Rising wear metals warn of bearing or surface damage while repair can still be planned."],
+[9,"Thermography of electrical panels finds what kind of trouble?",["Hot connections and overloaded components before failure","Ammonia leaks","Oil logging","Frost patterns"],"Infrared scans reveal heating from loose or overloaded electrical connections."],
+[9,"A labeled valve chart and updated piping diagram matter most when?",["During a midnight emergency isolation","Only during audits","Never, memory is enough","Only for new construction"],"Emergency isolation depends on knowing which valve does what, fast and correctly."],
+[9,"Compressor oil level falling steadily with no external leak suggests what?",["Oil carryover logging downstream in coils and vessels","Oil evaporating into ammonia","Gauge error in all cases","Normal consumption to ignore"],"Separated oil collects downstream. Check separator performance and drain low points."],
+[9,"The best proof of a troubleshooting theory is what?",["Instrument readings that match the theory before and after the fix","A replaced part and hope","Seniority of the person guessing","How fast the work was done"],"Gauges, temperatures, levels and sight glasses prove cause. Parts swapping without proof wastes money."]
+];
+var SAT=[[-40,-4.3],[-30,-0.8],[-20,3.6],[-10,9.0],[0,15.7],[10,23.9],[20,33.6],[30,45.2],[40,59.0],[50,75.0],[60,93.7],[70,115.1],[80,139.8],[90,167.8],[100,199.6],[110,235.3],[120,275.3]];
+var PLAN=[
+["Day 1","Fundamentals first","Read Lesson 1. Flip every Fundamentals card. Take 20 mixed practice questions and note your misses."],
+["Day 2","Compressors","Read Lesson 2. Drill recip unloaders against screw slide valve until it is automatic. 20 compressor questions."],
+["Day 3","Evaporators and defrost","Read Lesson 3. Walk a defrost sequence in your head from pump down to fan delay. 20 questions."],
+["Day 4","Condensers and head pressure","Read Lesson 4. Practice wet bulb, range and approach. 20 questions plus saturation drills."],
+["Day 5","Vessels, piping and valves","Read Lesson 5. Say out loud why ammonia piping is steel and where the king valve sits. 20 questions."],
+["Day 6","Oil systems","Read Lesson 6. Trace oil from separator to drain pot. 20 questions. Review every card marked still learning."],
+["Day 7","Halfway check","Take the timed 50 question exam. Study the domain breakdown, not just the score. Rest your eyes after."],
+["Day 8","Electrical and instruments","Read Lesson 7. Practice gauge to absolute conversions and compression ratio drills. 20 questions."],
+["Day 9","Safety numbers","Read Lesson 8. Memorize 5, 35, 50 and 300 parts per million and what each one means. 20 questions."],
+["Day 10","PSM and RMP","Read Lesson 9. Lock in both 10,000 pound thresholds and the audit cycles. 20 questions."],
+["Day 11","Operations and troubleshooting","Read Lesson 10. Work warm room, high head pressure and floodback cases out loud. 20 questions."],
+["Day 12","Weak area attack","Run weak area practice twice. Flip only cards still marked learning. Reread the lesson behind your weakest domain."],
+["Day 13","Full dress rehearsal","Take the timed 100 question exam in one sitting. Review every miss and write the rule behind it."],
+["Day 14","Light review and rest","Flip mastered cards once, scan the reference sheet, check your readiness, then stop early and sleep."]];
+var KEY="caroTrainerV1";
+function freshState(){var d={};for(var i=0;i<10;i++)d[i]={seen:0,correct:0};
+ return {lessons:{},cards:{},dom:d,answered:0,correct:0,exams:[],plan:{},drills:{done:0,correct:0}};}
+var S=freshState();
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.dom)S=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pct(a,b){return b?Math.round(100*a/b):0;}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");setTimeout(function(){t.classList.add("hidden");},2600);}
+var view="home", lessonIdx=0;
+var practice=null, exam=null, drill=null;
+var cardDeck=[], cardPos=0, cardFlipped=false, cardFilter="all";
+var TABS=[["home","⌂","Home"],["learn","▤","Learn"],["cards","▦","Cards"],["practice","✎","Practice"],["exams","◷","Exams"],["more","☰","More"]];
+function renderTabs(){document.getElementById("tabbar").innerHTML='<div class="row">'+TABS.map(function(t){
+ var on=(view===t[0]||(t[0]==="learn"&&view==="lesson")||(t[0]==="practice"&&(view==="quiz"||view==="drill"))||(t[0]==="exams"&&(view==="exam"||view==="examResult"))||(t[0]==="more"&&["plan","reference","progress"].indexOf(view)>=0));
+ return '<button class="'+(on?"on":"")+'" onclick="go(\''+t[0]+'\')"><span class="tic">'+t[1]+'</span>'+t[2]+'</button>';}).join("")+"</div>";}
+function go(v){if(exam&&view==="exam"&&v!=="exam"){if(!confirm("Leave the exam in progress? Your answers in this attempt will be lost."))return;stopTimer();exam=null;}
+ view=v;window.scrollTo(0,0);render();}
+function cardsMastered(){var n=0;for(var k in S.cards)if(S.cards[k]==="know")n++;return n;}
+function lessonsDone(){var n=0;for(var k in S.lessons)if(S.lessons[k])n++;return n;}
+function bestExam(){var b=0;S.exams.forEach(function(e){if(e.score>b)b=e.score;});return b;}
+function readiness(){var acc=S.answered?pct(S.correct,S.answered):0;
+ var accPart=S.answered>=40?acc:Math.round(acc*Math.min(1,S.answered/40));
+ var cardPart=pct(cardsMastered(),CARDS.length);
+ var lessonPart=pct(lessonsDone(),LESSONS.length);
+ var examPart=S.exams.length?bestExam():accPart;
+ var total=Math.round(accPart*0.35+cardPart*0.20+lessonPart*0.15+examPart*0.30);
+ return {total:total,acc:acc,accPart:accPart,cardPart:cardPart,lessonPart:lessonPart,examPart:examPart};}
+function weakDomains(){var arr=DOMAINS.map(function(name,i){var d=S.dom[i];return {i:i,name:name,seen:d.seen,acc:d.seen?pct(d.correct,d.seen):null};});
+ return arr.filter(function(x){return x.seen>=3;}).sort(function(a,b){return a.acc-b.acc;});}
+function domainBars(){return DOMAINS.map(function(name,i){var d=S.dom[i];var a=d.seen?pct(d.correct,d.seen):0;
+ return '<div class="bar-row"><div class="lab"><b>'+esc(name)+'</b><span>'+(d.seen?a+"% of "+d.seen:"No data yet")+'</span></div><div class="bar-track"><div class="bar-fill" style="width:'+a+'%"></div></div></div>';}).join("");}
+function hero(){return '<div class="hero"><div class="kicker">Ammonia Operator Exam Prep</div><h1>CARO Exam Trainer</h1>'+
+ '<p>Ten blueprint lessons, '+CARDS.length+' flashcards, '+QUESTIONS.length+' practice questions and full timed exams. Built for operators who learn by doing.</p>'+
+ '<div class="credit">By The Ammonia Files. Independent study aid.</div></div>';}
+function render(){renderTabs();var el=document.getElementById("app");
+ if(view==="home")el.innerHTML=viewHome();
+ else if(view==="learn")el.innerHTML=viewLearn();
+ else if(view==="lesson")el.innerHTML=viewLesson();
+ else if(view==="cards")el.innerHTML=viewCards();
+ else if(view==="practice")el.innerHTML=viewPracticeSetup();
+ else if(view==="quiz")el.innerHTML=viewQuiz();
+ else if(view==="drill")el.innerHTML=viewDrill();
+ else if(view==="exams")el.innerHTML=viewExams();
+ else if(view==="exam")el.innerHTML=viewExam();
+ else if(view==="examResult")el.innerHTML=viewExamResult();
+ else if(view==="more")el.innerHTML=viewMore();
+ else if(view==="plan")el.innerHTML=viewPlan();
+ else if(view==="reference")el.innerHTML=viewReference();
+ else if(view==="progress")el.innerHTML=viewProgress();
+ else el.innerHTML=viewHome();}
+function viewHome(){var r=readiness();var weak=weakDomains().slice(0,3);
+ var weakHtml=weak.length?weak.map(function(w){return '<div class="bar-row"><div class="lab"><b>'+esc(w.name)+'</b><span>'+w.acc+'% of '+w.seen+'</span></div><div class="bar-track"><div class="bar-fill" style="width:'+w.acc+'%"></div></div></div>';}).join("")+
+  '<div class="btnrow"><button class="btn" onclick="startWeak()">Drill my weak areas</button></div>'
+  :'<p class="small">Answer at least a few questions in each domain and your weakest areas will show up here with a drill ready to go.</p>';
+ return hero()+
+ '<div class="card"><div class="ready"><div class="ring" style="--p:'+r.total+'"><i><b>'+r.total+'%</b><span>Ready</span></i></div>'+
+ '<div><h2>Exam readiness</h2><p class="small">Practice accuracy '+r.acc+'% across '+S.answered+' answers. Cards mastered '+cardsMastered()+' of '+CARDS.length+'. Lessons complete '+lessonsDone()+' of '+LESSONS.length+'. '+(S.exams.length?"Best exam "+bestExam()+"%.":"No timed exam yet. Take one to sharpen this number.")+'</p></div></div></div>'+
+ '<div class="card"><h2>Your numbers</h2><div class="stats">'+
+ '<div class="stat"><b>'+S.answered+'</b><span>Questions answered</span></div>'+
+ '<div class="stat"><b>'+r.acc+'%</b><span>Practice accuracy</span></div>'+
+ '<div class="stat"><b>'+cardsMastered()+'</b><span>Cards mastered</span></div>'+
+ '<div class="stat"><b>'+(S.exams.length?bestExam()+"%":"None")+'</b><span>Best timed exam</span></div></div></div>'+
+ '<div class="card"><h2>Weak areas</h2>'+weakHtml+'</div>'+
+ '<div class="card"><h2>Train</h2>'+
+ modeBtn("learn","▤","Blueprint lessons","Ten detailed lessons, one per domain, with exam traps called out.")+
+ modeBtn("cards","▦","Flashcards","Flip, grade yourself honestly, and master all "+CARDS.length+" cards.")+
+ modeBtn("practice","✎","Practice questions","Domain practice with instant explanations, plus rapid drills.")+
+ modeBtn("exams","◷","Timed exams","50 questions in 90 minutes or the full 100 questions in 3 hours.")+
+ modeBtn("plan","✓","14 day plan","A two week path from fundamentals to full dress rehearsal.")+
+ '<p class="disclaimer">Independent study aid by The Ammonia Files. Not affiliated with or endorsed by RETA or any certifying body. Always follow your plant procedures, equipment manuals and current codes. Confirm current exam format and passing standard with the certifying body.</p></div>';}
+function modeBtn(v,ic,title,sub){return '<button class="mode" onclick="go(\''+v+'\')"><span class="ic">'+ic+'</span><span><b>'+title+'</b><span>'+sub+'</span></span><span class="go">›</span></button>';}
+function viewLearn(){var h=hero()+'<div class="card"><h2>Blueprint lessons</h2><p class="small">One lesson per exam domain. Read, then prove it with cards and questions. Mark each lesson complete when you can teach it back out loud.</p></div>';
+ LESSONS.forEach(function(L,i){var done=S.lessons[i];
+  h+='<button class="mode" onclick="openLesson('+i+')"><span class="ic">'+(i+1)+'</span><span><b>'+esc(L.t)+'</b><span>'+esc(DOMAINS[L.d])+' · about '+L.mins+' minutes</span></span>'+(done?'<span class="pill good">Complete</span>':'<span class="go">›</span>')+'</button>';});
+ return h;}
+function openLesson(i){lessonIdx=i;view="lesson";window.scrollTo(0,0);render();}
+function viewLesson(){var L=LESSONS[lessonIdx];var done=S.lessons[lessonIdx];
+ var h='<div class="card lesson-body"><span class="pill">'+esc(DOMAINS[L.d])+'</span><h2 style="margin-top:10px;font-size:21px;line-height:1.25">'+esc(L.t)+'</h2><p>'+esc(L.intro)+'</p>';
+ L.secs.forEach(function(s){h+='<h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p>';});
+ h+='<h3>Must know points</h3><ul>'+L.points.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>";
+ h+='<div class="trap"><b>Exam traps</b><ul style="margin:8px 0 0;padding-left:20px">'+L.traps.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul></div>";
+ h+='<div class="btnrow"><button class="btn '+(done?"secondary":"")+'" onclick="toggleLesson()">'+(done?"Completed. Tap to undo":"Mark lesson complete")+'</button></div>';
+ h+='<div class="btnrow"><button class="btn ghost" onclick="startPractice('+L.d+',20)">Practice this domain</button><button class="btn ghost" onclick="startCards('+L.d+')">Flashcards for this domain</button></div>';
+ h+='<div class="btnrow">'+(lessonIdx>0?'<button class="btn secondary" onclick="openLesson('+(lessonIdx-1)+')">Previous lesson</button>':"")+(lessonIdx<LESSONS.length-1?'<button class="btn secondary" onclick="openLesson('+(lessonIdx+1)+')">Next lesson</button>':"")+'</div></div>';
+ return h;}
+function toggleLesson(){S.lessons[lessonIdx]=!S.lessons[lessonIdx];save();render();}
+function buildDeck(){var idx=CARDS.map(function(c,i){return i;}).filter(function(i){
+ if(cardFilter==="all")return true;
+ if(cardFilter==="learning")return S.cards[i]==="learning";
+ return CARDS[i][0]===Number(cardFilter);});
+ cardDeck=shuffle(idx);cardPos=0;cardFlipped=false;}
+function startCards(d){cardFilter=(d===undefined?"all":String(d));buildDeck();view="cards";window.scrollTo(0,0);render();}
+function setCardFilter(v){cardFilter=v;buildDeck();render();}
+function viewCards(){if(!cardDeck.length&&cardFilter==="all")buildDeck();
+ var opts='<option value="all"'+(cardFilter==="all"?" selected":"")+'>All domains</option><option value="learning"'+(cardFilter==="learning"?" selected":"")+'>Still learning only</option>'+
+  DOMAINS.map(function(n,i){return '<option value="'+i+'"'+(cardFilter===String(i)?" selected":"")+'>'+esc(n)+"</option>";}).join("");
+ var h='<div class="card"><h2>Flashcards</h2><p class="small">Mastered '+cardsMastered()+' of '+CARDS.length+'. Tap the card to flip it. Grade yourself honestly. Cards marked still learning come back in their own deck.</p>'+
+ '<label class="f" for="cardFilter">Deck</label><select id="cardFilter" onchange="setCardFilter(this.value)">'+opts+'</select></div>';
+ if(!cardDeck.length){return h+'<div class="card"><h2>Deck is empty</h2><p class="small">Nothing matches this deck yet. Mark some cards still learning or pick another domain.</p></div>';}
+ if(cardPos>=cardDeck.length){return h+'<div class="card"><h2>Deck finished</h2><p class="small">You worked through '+cardDeck.length+' cards. Mastered so far: '+cardsMastered()+' of '+CARDS.length+'.</p><div class="btnrow"><button class="btn" onclick="buildDeck();render()">Shuffle and go again</button><button class="btn secondary" onclick="setCardFilter(\'learning\')">Review still learning</button></div></div>';}
+ var ci=cardDeck[cardPos],c=CARDS[ci],state=S.cards[ci];
+ h+='<div class="qmeta"><span class="pill">Card '+(cardPos+1)+' of '+cardDeck.length+'</span><span class="pill '+(state==="know"?"good":state==="learning"?"warn":"")+'">'+(state==="know"?"Mastered":state==="learning"?"Still learning":"New card")+'</span></div>';
+ h+='<div class="flash'+(cardFlipped?" flipped":"")+'" onclick="flipCard()"><div class="flash-inner">'+
+ '<div class="face front"><div class="tag">'+esc(DOMAINS[c[0]])+'</div><div class="big">'+esc(c[1])+'</div><div class="hint">Tap to flip</div></div>'+
+ '<div class="face back"><div class="tag" style="color:#c2410c">Answer</div><div class="ans">'+esc(c[2])+'</div><div class="hint" style="color:#a07c5c">Tap to flip back</div></div>'+
+ '</div></div>';
+ h+='<div class="btnrow"><button class="btn secondary" onclick="gradeCard(\'learning\')">Still learning</button><button class="btn" onclick="gradeCard(\'know\')">I know this</button></div>';
+ h+='<div class="btnrow"><button class="btn ghost small-btn" onclick="prevCard()">Previous card</button><button class="btn ghost small-btn" onclick="buildDeck();render()">Shuffle deck</button></div>';
+ return h;}
+function flipCard(){cardFlipped=!cardFlipped;render();}
+function gradeCard(g){var ci=cardDeck[cardPos];S.cards[ci]=g;save();cardPos++;cardFlipped=false;render();}
+function prevCard(){if(cardPos>0){cardPos--;cardFlipped=false;render();}}
+function makeItem(qi){var q=QUESTIONS[qi];var opts=q[2].map(function(t,i){return {t:t,ok:i===0};});
+ return {qi:qi,dom:q[0],q:q[1],opts:shuffle(opts),exp:q[3]};}
+function recordAnswer(dom,ok){S.answered++;if(ok)S.correct++;S.dom[dom].seen++;if(ok)S.dom[dom].correct++;save();}
+function viewPracticeSetup(){var opts='<option value="mixed">Mixed, all domains</option><option value="weak">Weak areas first</option>'+
+  DOMAINS.map(function(n,i){return '<option value="'+i+'">'+esc(n)+"</option>";}).join("");
+ return '<div class="card"><h2>Practice questions</h2><p class="small">'+QUESTIONS.length+' questions across ten domains, each with an explanation. Answers shuffle every session. Every answer updates your weak area tracking.</p>'+
+ '<label class="f" for="pDom">Domain</label><select id="pDom">'+opts+'</select>'+
+ '<label class="f" for="pCount">Questions</label><select id="pCount"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option></select>'+
+ '<div class="btnrow"><button class="btn" onclick="startPracticeFromForm()">Start practice</button></div></div>'+
+ '<div class="card"><h2>Rapid drills</h2><p class="small">Ten quick questions each. Saturation, superheat math, compression ratio and safety numbers.</p>'+
+ '<div class="btnrow"><button class="btn secondary" onclick="startDrill(\'sat\')">Saturation drill</button><button class="btn secondary" onclick="startDrill(\'super\')">Superheat drill</button></div>'+
+ '<div class="btnrow"><button class="btn secondary" onclick="startDrill(\'ratio\')">Ratio drill</button><button class="btn secondary" onclick="startDrill(\'safety\')">Safety numbers drill</button></div>'+
+ '<div class="btnrow"><button class="btn" onclick="startWeak()">Weak area drill, 15 questions</button></div></div>'+
+ '<div class="card"><h2>Accuracy by domain</h2>'+domainBars()+'</div>';}
+function startPracticeFromForm(){var d=document.getElementById("pDom").value;var n=Number(document.getElementById("pCount").value);
+ if(d==="weak")return startWeak(n);
+ startPractice(d==="mixed"?null:Number(d),n);}
+function startPractice(dom,n){var pool=QUESTIONS.map(function(q,i){return i;}).filter(function(i){return dom===null||QUESTIONS[i][0]===dom;});
+ var list=shuffle(pool).slice(0,Math.min(n,pool.length)).map(makeItem);
+ practice={list:list,pos:0,picked:null,score:0,title:dom===null?"Mixed practice":DOMAINS[dom]};
+ view="quiz";window.scrollTo(0,0);render();}
+function startWeak(n){n=n||15;var weak=weakDomains().slice(0,3).map(function(w){return w.i;});
+ if(!weak.length){toast("Answer some practice first so weak areas can be found.");return startPractice(null,n);}
+ var pool=QUESTIONS.map(function(q,i){return i;}).filter(function(i){return weak.indexOf(QUESTIONS[i][0])>=0;});
+ practice={list:shuffle(pool).slice(0,Math.min(n,pool.length)).map(makeItem),pos:0,picked:null,score:0,title:"Weak area drill"};
+ view="quiz";window.scrollTo(0,0);render();}
+function quizHtml(session,kind){var item=session.list[session.pos];var letters=["A","B","C","D"];
+ var h='<div class="card"><div class="qmeta"><span class="pill">'+esc(session.title)+'</span><span class="pill">Question '+(session.pos+1)+' of '+session.list.length+'</span><span class="pill good">Score '+session.score+'</span></div>';
+ h+='<div class="bar-track" style="margin-bottom:14px"><div class="bar-fill" style="width:'+pct(session.pos,session.list.length)+'%"></div></div>';
+ h+='<span class="pill">'+esc(DOMAINS[item.dom])+'</span><div class="qtext">'+esc(item.q)+'</div>';
+ item.opts.forEach(function(o,i){var cls="opt";var dis="";
+  if(session.picked!==null){dis=" disabled";if(o.ok)cls+=" correct";else if(i===session.picked)cls+=" wrong";}
+  h+='<button class="'+cls+'"'+dis+' onclick="pickAnswer(\''+kind+'\','+i+')"><span class="lt">'+letters[i]+'</span>'+esc(o.t)+'</button>';});
+ if(session.picked!==null){var ok=item.opts[session.picked].ok;
+  h+='<div class="explain '+(ok?"good":"bad")+'"><b>'+(ok?"Correct.":"Not quite.")+'</b>'+esc(item.exp)+'</div>';
+  h+='<div class="btnrow"><button class="btn" onclick="nextQuestion(\''+kind+'\')">'+(session.pos+1>=session.list.length?"See results":"Next question")+'</button></div>';}
+ h+='<div class="btnrow"><button class="btn ghost small-btn" onclick="quitSession(\''+kind+'\')">End session</button></div></div>';
+ return h;}
+function viewQuiz(){if(!practice)return viewPracticeSetup();
+ if(practice.pos>=practice.list.length){var s=practice;
+  return '<div class="card"><h2>Session complete</h2><div class="stats"><div class="stat"><b>'+s.score+'/'+s.list.length+'</b><span>Correct</span></div><div class="stat"><b>'+pct(s.score,s.list.length)+'%</b><span>Session score</span></div><div class="stat"><b>'+pct(S.correct,S.answered)+'%</b><span>All time accuracy</span></div><div class="stat"><b>'+readiness().total+'%</b><span>Readiness</span></div></div>'+
+  '<div class="btnrow"><button class="btn" onclick="startWeak()">Drill weak areas</button><button class="btn secondary" onclick="go(\'practice\')">New practice</button></div></div>'+
+  '<div class="card"><h2>Accuracy by domain</h2>'+domainBars()+'</div>';}
+ return quizHtml(practice,"practice");}
+function pickAnswer(kind,i){var session=kind==="drill"?drill:practice;if(!session||session.picked!==null)return;
+ var item=session.list[session.pos];session.picked=i;var ok=item.opts[i].ok;if(ok)session.score++;
+ recordAnswer(item.dom,ok);
+ if(kind==="drill"){S.drills.done++;if(ok)S.drills.correct++;save();}
+ render();}
+function nextQuestion(kind){var session=kind==="drill"?drill:practice;session.pos++;session.picked=null;window.scrollTo(0,0);render();}
+function quitSession(kind){if(kind==="drill"){drill=null;view="practice";}else{practice=null;view="practice";}render();}
+function fmtTemp(t){return (t<0?"minus "+Math.abs(t):String(t))+" degrees F";}
+function drillItem(dom,q,correct,wrongs,exp){var opts=[{t:correct,ok:true}].concat(wrongs.map(function(w){return {t:w,ok:false};}));
+ return {qi:-1,dom:dom,q:q,opts:shuffle(opts),exp:exp};}
+function startDrill(type){var list=[],i;
+ if(type==="sat"){var rows=shuffle(SAT).slice(0,10);
+  rows.forEach(function(r){var offs=shuffle([10,20,30]).slice(0,3).map(function(o,k){return r[0]+(k%2?o:-o);});
+   list.push(drillItem(0,"Ammonia at about "+r[1]+" psig saturates near what temperature?",fmtTemp(r[0]),offs.map(fmtTemp),
+   "From the ammonia saturation table, "+r[1]+" psig pairs with about "+fmtTemp(r[0])+". Verify with your plant pressure temperature chart."));});}
+ else if(type==="super"){for(i=0;i<10;i++){var sat=[-20,-10,0,10,20,30][Math.floor(Math.random()*6)];var sh=[6,8,10,12,15,18,20][Math.floor(Math.random()*7)];
+   list.push(drillItem(0,"Saturation at suction pressure is "+fmtTemp(sat)+" and suction vapor measures "+fmtTemp(sat+sh)+". What is the superheat?",
+   sh+" degrees F",[(sh+5)+" degrees F",Math.max(1,sh-4)+" degrees F",(sh*2)+" degrees F"],
+   "Superheat is vapor temperature minus saturation temperature. "+(sat+sh)+" minus "+(sat<0?"minus "+Math.abs(sat):sat)+" equals "+sh+" degrees F."));}}
+ else if(type==="ratio"){var pairs=[[15.3,165.3],[0.3,135.3],[30.3,180.3],[15.3,105.3],[45.3,225.3],[0.3,75.3],[30.3,120.3],[60.3,240.3],[15.3,225.3],[45.3,165.3]];
+  shuffle(pairs).forEach(function(pr){var sAbs=pr[0]+14.7,dAbs=pr[1]+14.7,ratio=Math.round(dAbs/sAbs*10)/10;
+   list.push(drillItem(0,"Suction reads "+pr[0]+" psig and discharge reads "+pr[1]+" psig at sea level. What is the compression ratio?",
+   ratio+" to 1",[(Math.round(pr[1]/pr[0]*10)/10)+" to 1",(ratio+2)+" to 1",Math.max(1.5,ratio-1.5)+" to 1"],
+   "Add 14.7 to both gauges. "+dAbs+" psia divided by "+sAbs+" psia equals about "+ratio+" to 1."));});}
+ else{var bank=[
+  ["Most people can smell ammonia at about what concentration?","5 parts per million",["50 parts per million","300 parts per million","500 parts per million"],"Odor threshold is near 5 parts per million."],
+  ["OSHA permissible exposure limit for ammonia, 8 hour average?","50 parts per million",["5 parts per million","35 parts per million","300 parts per million"],"OSHA limit is 50 parts per million over 8 hours."],
+  ["NIOSH short term exposure limit for ammonia, 15 minutes?","35 parts per million",["5 parts per million","50 parts per million","300 parts per million"],"NIOSH short term limit is 35 parts per million over 15 minutes."],
+  ["Ammonia IDLH value?","300 parts per million",["35 parts per million","50 parts per million","1,000 parts per million"],"IDLH is 300 parts per million."],
+  ["PSM threshold for anhydrous ammonia?","10,000 pounds",["1,000 pounds","100,000 pounds","500 pounds"],"Both PSM and RMP use 10,000 pounds for ammonia."],
+  ["Eye flushing after ammonia exposure lasts at least how long?","15 minutes",["1 minute","5 minutes","Until tearing stops"],"Flush at least 15 minutes and get medical care."],
+  ["One ton of refrigeration equals what?","12,000 Btu per hour",["1,000 Btu per hour","120,000 Btu per hour","2,000 Btu per hour"],"One ton removes 12,000 Btu per hour."],
+  ["Ammonia boils at atmospheric pressure near what temperature?","Minus 28 degrees F",["0 degrees F","32 degrees F","Minus 100 degrees F"],"Boiling point is about minus 28 degrees F at atmospheric pressure."],
+  ["Common relief valve test or replacement interval?","5 years",["1 year","10 years","25 years"],"Five years is common recognized practice under the plant program."],
+  ["PSM compliance audits run at least every how long?","3 years",["1 year","5 years","10 years"],"Compliance audits run at least every three years."]];
+  shuffle(bank).forEach(function(b){var dom=/PSM|audit|Relief/.test(b[0])?8:(/ton|boils/.test(b[0])?0:7);
+   list.push(drillItem(dom,b[0],b[1],b[2],b[3]));});}
+ var titles={sat:"Saturation drill",super:"Superheat drill",ratio:"Compression ratio drill",safety:"Safety numbers drill"};
+ drill={list:list,pos:0,picked:null,score:0,title:titles[type]};
+ view="drill";window.scrollTo(0,0);render();}
+function viewDrill(){if(!drill)return viewPracticeSetup();
+ if(drill.pos>=drill.list.length){var s=drill;
+  return '<div class="card"><h2>Drill complete</h2><div class="stats"><div class="stat"><b>'+s.score+'/'+s.list.length+'</b><span>Correct</span></div><div class="stat"><b>'+pct(s.score,s.list.length)+'%</b><span>Drill score</span></div><div class="stat"><b>'+S.drills.done+'</b><span>Drill answers all time</span></div><div class="stat"><b>'+pct(S.drills.correct,S.drills.done)+'%</b><span>Drill accuracy</span></div></div>'+
+  '<div class="btnrow"><button class="btn" onclick="go(\'practice\')">More practice and drills</button><button class="btn secondary" onclick="go(\'home\')">Home</button></div></div>';}
+ return quizHtml(drill,"drill");}
+var examTimer=null, lastExam=null, reviewAll=false;
+function viewExams(){var hist=S.exams.length?S.exams.slice(-6).reverse().map(function(e){
+ return '<div class="bar-row"><div class="lab"><b>'+e.n+' question exam</b><span>'+e.score+'% · '+esc(e.date)+'</span></div><div class="bar-track"><div class="bar-fill" style="width:'+e.score+'%"></div></div></div>';}).join("")
+ :'<p class="small">No timed exams yet. Your first score becomes the baseline every later attempt tries to beat.</p>';
+ return '<div class="card"><h2>Timed exams</h2><p class="small">Balanced across all ten domains. No feedback until you submit, just like test day. Flag questions, jump around with the navigator, and watch the clock. Many candidates train to a practice target of 70 percent or better. Confirm the current official passing standard with the certifying body.</p></div>'+
+ '<button class="mode" onclick="startExam(50)"><span class="ic">50</span><span><b>Half exam</b><span>50 questions, 5 per domain, 90 minutes. A strong weekly check.</span></span><span class="go">›</span></button>'+
+ '<button class="mode" onclick="startExam(100)"><span class="ic">100</span><span><b>Full exam</b><span>100 questions, 10 per domain, 3 hours. The full dress rehearsal.</span></span><span class="go">›</span></button>'+
+ '<div class="card"><h2>Exam history</h2>'+hist+'</div>';}
+function startExam(n){var per=n/10,list=[];
+ for(var d=0;d<10;d++){var pool=QUESTIONS.map(function(q,i){return i;}).filter(function(i){return QUESTIONS[i][0]===d;});
+  list=list.concat(shuffle(pool).slice(0,per));}
+ list=shuffle(list).map(makeItem);
+ exam={list:list,answers:{},flags:{},pos:0,n:n,endsAt:Date.now()+(n===100?180:90)*60*1000,startedAt:Date.now()};
+ view="exam";window.scrollTo(0,0);render();startTimer();}
+function startTimer(){stopTimer();examTimer=setInterval(function(){if(!exam){stopTimer();return;}
+ var left=exam.endsAt-Date.now();var el=document.getElementById("examClock");
+ if(left<=0){stopTimer();toast("Time is up. Submitting your exam.");submitExam(true);return;}
+ if(el){el.textContent=fmtClock(left);el.className="timer"+(left<5*60*1000?" low":"");}},500);}
+function stopTimer(){if(examTimer){clearInterval(examTimer);examTimer=null;}}
+function fmtClock(ms){var s=Math.max(0,Math.floor(ms/1000));var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60;
+ function pad(x){return (x<10?"0":"")+x;}return h>0?h+":"+pad(m)+":"+pad(ss):pad(m)+":"+pad(ss);}
+function viewExam(){if(!exam)return viewExams();var item=exam.list[exam.pos];var letters=["A","B","C","D"];
+ var answered=Object.keys(exam.answers).length;
+ var h='<div class="card"><div class="qmeta"><span class="pill">'+exam.n+' question exam</span><span class="timer" id="examClock">'+fmtClock(exam.endsAt-Date.now())+'</span><span class="pill">'+answered+' answered</span></div>';
+ h+='<div class="bar-track" style="margin-bottom:14px"><div class="bar-fill" style="width:'+pct(answered,exam.n)+'%"></div></div>';
+ h+='<span class="pill">'+esc(DOMAINS[item.dom])+'</span><div class="qtext">'+(exam.pos+1)+'. '+esc(item.q)+'</div>';
+ item.opts.forEach(function(o,i){var cls="opt"+(exam.answers[exam.pos]===i?" picked":"");
+  h+='<button class="'+cls+'" onclick="examPick('+i+')"><span class="lt">'+letters[i]+'</span>'+esc(o.t)+'</button>';});
+ h+='<div class="btnrow"><button class="btn secondary" onclick="examMove(-1)"'+(exam.pos===0?" disabled":"")+'>Previous</button>'+
+ '<button class="btn '+(exam.flags[exam.pos]?"":"secondary")+'" onclick="examFlag()">'+(exam.flags[exam.pos]?"Flagged. Tap to clear":"Flag for review")+'</button>'+
+ '<button class="btn secondary" onclick="examMove(1)"'+(exam.pos+1>=exam.n?" disabled":"")+'>Next</button></div>';
+ h+='<h3>Question navigator</h3><div class="navgrid">'+exam.list.map(function(_,i){
+  var cls=(exam.answers[i]!==undefined?"answered ":"")+(exam.flags[i]?"flagged ":"")+(i===exam.pos?"current":"");
+  return '<button class="'+cls+'" onclick="examJump('+i+')">'+(i+1)+'</button>';}).join("")+'</div>';
+ h+='<p class="tiny">Filled squares are answered. Outlined squares are flagged. The bright square is where you are.</p>';
+ h+='<div class="btnrow"><button class="btn" onclick="submitExam(false)">Submit exam</button></div></div>';
+ return h;}
+function examPick(i){exam.answers[exam.pos]=i;render();}
+function examMove(d){exam.pos=Math.min(exam.n-1,Math.max(0,exam.pos+d));window.scrollTo(0,0);render();}
+function examJump(i){exam.pos=i;window.scrollTo(0,0);render();}
+function examFlag(){exam.flags[exam.pos]=!exam.flags[exam.pos];render();}
+function submitExam(auto){if(!exam)return;var answered=Object.keys(exam.answers).length;
+ if(!auto&&answered<exam.n){if(!confirm("You have "+(exam.n-answered)+" unanswered questions. Submit anyway?"))return;}
+ if(!auto&&answered===exam.n){if(!confirm("Submit the exam and see your score?"))return;}
+ stopTimer();var score=0;var byDom={};for(var d=0;d<10;d++)byDom[d]={seen:0,correct:0};
+ exam.list.forEach(function(item,i){var ok=exam.answers[i]!==undefined&&item.opts[exam.answers[i]].ok;
+  if(ok)score++;byDom[item.dom].seen++;if(ok)byDom[item.dom].correct++;recordAnswer(item.dom,ok);});
+ var pctScore=pct(score,exam.n);
+ var mins=Math.max(1,Math.round((Date.now()-exam.startedAt)/60000));
+ lastExam={list:exam.list,answers:exam.answers,score:score,n:exam.n,pct:pctScore,byDom:byDom,mins:mins};
+ S.exams.push({date:new Date().toDateString(),n:exam.n,score:pctScore,mins:mins});
+ if(S.exams.length>30)S.exams=S.exams.slice(-30);
+ save();exam=null;reviewAll=false;view="examResult";window.scrollTo(0,0);render();}
+function viewExamResult(){if(!lastExam)return viewExams();var e=lastExam;
+ var verdict=e.pct>=85?"Strong work. That score travels well.":e.pct>=70?"Solid. Keep drilling weak domains and that score climbs.":"Good baseline. The misses below are your study plan.";
+ var h='<div class="card"><h2>Exam result</h2><div class="ready"><div class="ring" style="--p:'+e.pct+'"><i><b>'+e.pct+'%</b><span>Score</span></i></div>'+
+ '<div><p class="small" style="font-size:15px;color:var(--ink)"><b>'+e.score+' of '+e.n+' correct</b> in about '+e.mins+' minutes.</p><p class="small">'+verdict+'</p></div></div>'+
+ '<div class="btnrow"><button class="btn" onclick="startWeak()">Drill weak areas</button><button class="btn secondary" onclick="go(\'exams\')">Back to exams</button></div></div>';
+ h+='<div class="card"><h2>Score by domain</h2>'+DOMAINS.map(function(name,d){var b=e.byDom[d];var a=pct(b.correct,b.seen);
+  return '<div class="bar-row"><div class="lab"><b>'+esc(name)+'</b><span>'+b.correct+' of '+b.seen+' · '+a+'%</span></div><div class="bar-track"><div class="bar-fill" style="width:'+a+'%"></div></div></div>';}).join("")+'</div>';
+ var missed=e.list.map(function(item,i){return {item:item,i:i};}).filter(function(x){return !(e.answers[x.i]!==undefined&&x.item.opts[e.answers[x.i]].ok);});
+ h+='<div class="card"><h2>'+(reviewAll?"Review every question":"Review your misses ("+missed.length+")")+'</h2>'+
+ '<div class="btnrow" style="margin:0 0 8px"><button class="btn ghost small-btn" onclick="reviewAll=!reviewAll;render()">'+(reviewAll?"Show misses only":"Show every question")+'</button></div>';
+ var rows=reviewAll?e.list.map(function(item,i){return {item:item,i:i};}):missed;
+ if(!rows.length)h+='<p class="small">Perfect score. Nothing missed. Take the full exam next and defend it.</p>';
+ rows.forEach(function(x){var item=x.item;var picked=e.answers[x.i];
+  var correct=item.opts.filter(function(o){return o.ok;})[0].t;
+  h+='<div class="review-q"><span class="pill">'+esc(DOMAINS[item.dom])+'</span><div class="qtext" style="font-size:16px">'+(x.i+1)+'. '+esc(item.q)+'</div>'+
+  '<p class="small">Your answer: <b>'+(picked===undefined?"No answer":esc(item.opts[picked].t))+'</b><br>Correct answer: <b>'+esc(correct)+'</b></p>'+
+  '<div class="explain '+(picked!==undefined&&item.opts[picked].ok?"good":"bad")+'">'+esc(item.exp)+'</div></div>';});
+ h+='</div>';return h;}
+function viewMore(){return hero()+'<div class="card"><h2>More tools</h2>'+
+ modeBtn("plan","✓","14 day plan","Check off each day as you finish it.")+
+ modeBtn("reference","▤","Reference sheet","Formulas, saturation table and safety numbers.")+
+ modeBtn("progress","◔","Progress and export","Your record, export by tap only, and reset.")+
+ '<p class="disclaimer">This app works fully on your phone. No account, no server, no analytics and no tracking. Progress lives only in this app on this device until you choose to export it.</p></div>';}
+function viewPlan(){var done=0;PLAN.forEach(function(_,i){if(S.plan[i])done++;});
+ var h='<div class="card"><h2>14 day plan</h2><p class="small">'+done+' of 14 days checked off. About an hour a day beats a panicked weekend. Adjust the order to your shift, keep the sequence of ideas.</p>'+
+ '<div class="bar-track"><div class="bar-fill" style="width:'+pct(done,14)+'%"></div></div>';
+ PLAN.forEach(function(d,i){h+='<div class="day'+(S.plan[i]?" done":"")+'"><input type="checkbox" '+(S.plan[i]?"checked":"")+' onchange="togglePlan('+i+')" aria-label="'+esc(d[0])+' complete"/><div><b>'+esc(d[0])+' · '+esc(d[1])+'</b><span>'+esc(d[2])+'</span></div></div>';});
+ h+='<div class="btnrow"><button class="btn secondary" onclick="go(\'learn\')">Open lessons</button><button class="btn" onclick="go(\'exams\')">Timed exams</button></div></div>';
+ return h;}
+function togglePlan(i){S.plan[i]=!S.plan[i];save();render();}
+function viewReference(){
+ var formulas=[
+ ["Compression ratio","Discharge absolute pressure divided by suction absolute pressure. Add about 14.7 psi to each gauge reading at sea level."],
+ ["Superheat","Vapor temperature minus saturation temperature at that pressure."],
+ ["Subcooling","Saturation temperature at liquid pressure minus liquid temperature."],
+ ["Tons of refrigeration","Btu per hour divided by 12,000."],
+ ["Heat rejected at condenser","Heat absorbed in evaporators plus heat of compression."],
+ ["Net oil pressure, recip","Oil pump discharge pressure minus crankcase pressure."],
+ ["Tower range","Entering water temperature minus leaving water temperature."],
+ ["Tower approach","Leaving water temperature minus outdoor wet bulb temperature."],
+ ["Coefficient of performance","Useful refrigeration effect divided by work input, in matching units. Higher is better."]];
+ var h='<div class="card"><h2>Formulas that earn points</h2>'+formulas.map(function(f){
+  return '<div class="formula"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>';}).join("")+'</div>';
+ h+='<div class="card"><h2>Ammonia saturation table</h2><p class="small">Approximate values for study. Verify against your plant pressure temperature chart before operating equipment.</p><table class="ref"><tr><th>Temperature</th><th class="num">Pressure</th><th class="num">Absolute</th></tr>'+
+ SAT.map(function(r){return '<tr><td>'+fmtTemp(r[0])+'</td><td class="num">'+r[1]+' psig</td><td class="num">'+(Math.round((r[1]+14.7)*10)/10)+' psia</td></tr>';}).join("")+'</table></div>';
+ h+='<div class="card"><h2>Safety and compliance numbers</h2><table class="ref">'+
+ [["Odor threshold","About 5 parts per million"],
+  ["NIOSH short term limit, 15 minutes","35 parts per million"],
+  ["OSHA limit, 8 hour average","50 parts per million"],
+  ["IDLH","300 parts per million"],
+  ["Eye and skin flushing","At least 15 minutes with clean water"],
+  ["PSM threshold, anhydrous ammonia","10,000 pounds"],
+  ["RMP threshold, ammonia","10,000 pounds"],
+  ["Relief valve service interval","Commonly 5 years by program"],
+  ["PSM compliance audit","At least every 3 years"],
+  ["Hazard analysis revalidation","At least every 5 years"],
+  ["Ammonia classification","B2L under ASHRAE Standard 34"],
+  ["Piping material","Steel. Ammonia attacks copper bearing alloys"]]
+  .map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>';}).join("")+'</table>'+
+ '<p class="disclaimer">Reference values are study aids. Plant procedures, equipment manuals and current codes govern real work.</p></div>';
+ return h;}
+function progressText(){var r=readiness();var lines=[];
+ lines.push("CARO Exam Trainer progress");
+ lines.push("Exported "+new Date().toDateString());
+ lines.push("By The Ammonia Files");
+ lines.push("");
+ lines.push("Readiness: "+r.total+" percent");
+ lines.push("Questions answered: "+S.answered);
+ lines.push("Practice accuracy: "+r.acc+" percent");
+ lines.push("Flashcards mastered: "+cardsMastered()+" of "+CARDS.length);
+ lines.push("Lessons complete: "+lessonsDone()+" of "+LESSONS.length);
+ lines.push("Drill answers: "+S.drills.done+" at "+pct(S.drills.correct,S.drills.done)+" percent");
+ lines.push("");
+ lines.push("Accuracy by domain");
+ DOMAINS.forEach(function(name,i){var d=S.dom[i];lines.push(name+": "+(d.seen?pct(d.correct,d.seen)+" percent of "+d.seen:"no data yet"));});
+ lines.push("");
+ lines.push("Timed exams");
+ if(S.exams.length)S.exams.forEach(function(e){lines.push(e.date+": "+e.n+" questions, "+e.score+" percent, about "+e.mins+" minutes");});
+ else lines.push("None taken yet.");
+ lines.push("");
+ var planDone=0;PLAN.forEach(function(_,i){if(S.plan[i])planDone++;});
+ lines.push("14 day plan: "+planDone+" of 14 days checked off");
+ return lines.join("\n");}
+function viewProgress(){var r=readiness();
+ return '<div class="card"><h2>Progress</h2><div class="stats">'+
+ '<div class="stat"><b>'+r.total+'%</b><span>Readiness</span></div>'+
+ '<div class="stat"><b>'+S.answered+'</b><span>Answers</span></div>'+
+ '<div class="stat"><b>'+cardsMastered()+'/'+CARDS.length+'</b><span>Cards mastered</span></div>'+
+ '<div class="stat"><b>'+lessonsDone()+'/'+LESSONS.length+'</b><span>Lessons done</span></div></div>'+
+ '<h3>Accuracy by domain</h3>'+domainBars()+'</div>'+
+ '<div class="card"><h2>Export your progress</h2><p class="small">Export happens only when you tap. Nothing leaves this phone on its own. Download a text file, share it, or copy it to paste anywhere.</p>'+
+ '<div class="btnrow"><button class="btn" onclick="exportDownload()">Download text file</button><button class="btn secondary" onclick="exportShare()">Share or copy</button></div></div>'+
+ '<div class="card"><h2>Privacy</h2><p class="small">Phone only by design. No account, no server, no analytics and no tracking. Progress is stored in this app on this device. Deleting the app deletes the progress.</p>'+
+ '<div class="btnrow"><button class="btn ghost" onclick="resetProgress()">Reset all progress</button></div></div>';}
+function exportDownload(){var blob=new Blob([progressText()],{type:"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="caro-progress.txt";
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+ toast("Progress file created.");}
+function exportShare(){var text=progressText();
+ if(navigator.share){navigator.share({title:"CARO Exam Trainer progress",text:text}).catch(function(){});return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Progress copied. Paste it anywhere.");},function(){toast("Copy was blocked on this device.");});return;}
+ toast("Sharing is not available here. Use the download button.");}
+function resetProgress(){if(!confirm("Reset all progress on this device? Lessons, cards, scores and exam history will be cleared."))return;
+ S=freshState();save();practice=null;drill=null;lastExam=null;buildDeck();toast("Progress reset. Fresh start.");render();}
+buildDeck();
+render();
+</script>
+</body>
+</html>
