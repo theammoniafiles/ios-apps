@@ -2,6 +2,12 @@
   "appId": "com.theammoniafiles.mlt",
   "appName": "MLT I Training",
   "webDir": "www",
+  "server": {
+    "allowNavigation": []
+  },
+  "cordova": {
+    "accessOrigins": []
+  },
   "android": {
     "zoomEnabled": true
   }

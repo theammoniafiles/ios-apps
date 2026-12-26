@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
 <title>Weekly Planner</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
   --bg:#0c1626; --bg2:#101f36; --panel:#15263f; --panel2:#1a2f4d; --line:#2a4060;
@@ -147,7 +145,7 @@ textarea.ta{min-height:110px;resize:vertical;line-height:1.5}
     <div class="privacy">
       <div class="lock" aria-hidden="true">🔒</div>
       <div><strong>Private — stays on this phone</strong>
-      <p>Everything you type is stored only on this device. No account, no sign-in, no upload, no sharing. Nothing leaves this phone unless you tap “Download Excel report” yourself and send the file.</p></div>
+      <p>Everything you type is stored only on this device. No account, no sign-in, no upload. Nothing leaves this phone unless you tap “Download Excel report” yourself and choose where to send the file.</p></div>
     </div>
 
     <div class="card rem-card" id="dueTodayCard">
@@ -195,7 +193,7 @@ textarea.ta{min-height:110px;resize:vertical;line-height:1.5}
       <h2 style="margin-bottom:6px">Weekly Report</h2>
       <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">Downloads a real Excel workbook (.xlsx) of this whole week — one sheet per section: Projects, To Do, Completed, Reach Out To, Follow Up, Assets, Plan the Day, Supervisors, Monthly, Quarterly, Annual, Key Results and Notes.</p>
       <button class="btn primary" id="exportBtn">⬇ Download Excel report (.xlsx)</button>
-      <div class="hint">Filename includes the week date. The file is created on this phone — nothing is sent anywhere. If the Excel library can't load (no connection), you'll get a CSV of this week's to-dos instead.</div>
+      <div class="hint">Filename includes the week date. The file is created on this phone, fully offline — nothing is sent anywhere unless you choose where to send it.</div>
     </div>
   </section>
 
@@ -310,9 +308,9 @@ function blankWeek(){
   };
 }
 var DEFAULT_GROUPS=[
-  {name:"Self",color:"#2f7fc4"},{name:"Norman",color:"#7ac74f"},{name:"Ben",color:"#e05252"},
-  {name:"Garrett",color:"#f2991f"},{name:"All",color:"#8e44ad"},{name:"Purchasing Agent",color:"#f2d705"},
-  {name:"JASON",color:"#7ea6d8"},{name:"Food Safety",color:"#f2991f"}
+  {name:"Self",color:"#2f7fc4"},{name:"Supervisor 1",color:"#7ac74f"},{name:"Supervisor 2",color:"#e05252"},
+  {name:"Supervisor 3",color:"#f2991f"},{name:"All",color:"#8e44ad"},{name:"Purchasing",color:"#f2d705"},
+  {name:"Supervisor 4",color:"#7ea6d8"},{name:"Safety",color:"#f2991f"}
 ];
 var DEFAULT_KEYS=["Safety Audit","HACCP","Sanitation Audit","Plant Audit","Schedule Completion"];
 
@@ -385,7 +383,7 @@ function renderPlan(){
   var total=0, done=0;
   w.plan.forEach(function(it){
     var row=document.createElement("div"); row.className="plan-row";
-    var html='<input type="text" value="'+esc(it.task)+'" placeholder="Task — e.g. Daily schedule review 1:30 PM"><div class="plan-days">';
+    var html='<input type="text" value="'+esc(it.task)+'" placeholder="Task — e.g. Team check in"><div class="plan-days">';
     for(var d=0;d<7;d++){ html+='<label class="daycb"><input type="checkbox" data-day="'+d+'" '+(it.days[d]?"checked":"")+' aria-label="Day '+(d+1)+'"></label>'; total++; if(it.days[d])done++; }
     html+='<button class="delbtn" aria-label="Delete row">×</button></div>';
     row.innerHTML=html;
@@ -601,7 +599,7 @@ document.querySelectorAll(".tabbar button").forEach(function(btn){
   });
 });
 
-/* ---------- export: real Excel workbook (.xlsx), CSV fallback ---------- */
+/* ---------- export: real Excel workbook (.xlsx) built on device, CSV fallback ---------- */
 function downloadBlob(blob, filename){
   if(window.__plannerNativeDownload){ window.__plannerNativeDownload(blob, filename); return; }
   var a=document.createElement("a");
@@ -610,45 +608,115 @@ function downloadBlob(blob, filename){
   document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
 }
-function aoaSheet(rows, widths){
-  var ws=XLSX.utils.aoa_to_sheet(rows);
-  if(widths) ws["!cols"]=widths.map(function(n){return {wch:n};});
-  return ws;
+/*__LOCAL_XLSX_START__*/
+/* Built-in offline Excel (.xlsx) writer. No library, no network, no links:
+   an .xlsx file is a ZIP of XML parts, written here with stored (uncompressed)
+   entries and inline strings. The http strings below are OOXML namespace
+   identifiers required by the file format; they are never fetched. */
+function xmlEsc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,""); }
+function colName(n){ var s=""; n=n+1; while(n>0){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; }
+function sheetXml(rows, widths){
+  var cols="";
+  if(widths&&widths.length){ cols="<cols>"+widths.map(function(w,i){ return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'; }).join("")+"</cols>"; }
+  var body=rows.map(function(row,r){
+    var cells=row.map(function(v,c){
+      if(v==null||v==="") return "";
+      return '<c r="'+colName(c)+(r+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(v)+"</t></is></c>";
+    }).join("");
+    return '<row r="'+(r+1)+'">'+cells+"</row>";
+  }).join("");
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+cols+"<sheetData>"+body+"</sheetData></worksheet>";
 }
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){ CRC_TABLE=[]; for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); CRC_TABLE[n]=c>>>0; } }
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++) crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  var enc=new TextEncoder(), chunks=[], central=[], offset=0;
+  function u16(v){ return [v&0xFF,(v>>>8)&0xFF]; }
+  function u32(v){ return [v&0xFF,(v>>>8)&0xFF,(v>>>16)&0xFF,(v>>>24)&0xFF]; }
+  files.forEach(function(f){
+    var name=enc.encode(f.name), data=enc.encode(f.text), crc=crc32(data);
+    var head=[].concat(u32(0x04034B50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    chunks.push(new Uint8Array(head),name,data);
+    var cen=[].concat(u32(0x02014B50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+    central.push(new Uint8Array(cen),name);
+    offset+=head.length+name.length+data.length;
+  });
+  var cenSize=central.reduce(function(a,c){return a+c.length;},0);
+  var end=new Uint8Array([].concat(u32(0x06054B50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cenSize),u32(offset),u16(0)));
+  var all=chunks.concat(central,[end]);
+  var total=all.reduce(function(a,c){return a+c.length;},0), out=new Uint8Array(total), pos=0;
+  all.forEach(function(c){ out.set(c,pos); pos+=c.length; });
+  return out;
+}
+function buildXlsx(sheets, title, author){
+  var files=[];
+  var overrides=sheets.map(function(sh,i){ return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("");
+  files.push({name:"[Content_Types].xml",text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+    +'<Default Extension="xml" ContentType="application/xml"/>'
+    +'<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+    +overrides
+    +'<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'});
+  files.push({name:"_rels/.rels",text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+    +'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'});
+  var sheetTags=sheets.map(function(sh,i){
+    var nm=String(sh.name||("Sheet"+(i+1))).replace(/[\[\]:*?\/\\]/g," ").slice(0,31);
+    return '<sheet name="'+xmlEsc(nm)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';
+  }).join("");
+  files.push({name:"xl/workbook.xml",text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheetTags+"</sheets></workbook>"});
+  var rels=sheets.map(function(sh,i){ return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'; }).join("");
+  files.push({name:"xl/_rels/workbook.xml.rels",text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+rels+"</Relationships>"});
+  sheets.forEach(function(sh,i){ files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",text:sheetXml(sh.rows,sh.widths)}); });
+  files.push({name:"docProps/core.xml",text:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+    +"<dc:title>"+xmlEsc(title||"")+"</dc:title><dc:creator>"+xmlEsc(author||"")+"</dc:creator></cp:coreProperties>"});
+  return zipStore(files);
+}
+/*__LOCAL_XLSX_END__*/
 function datedRows(items){
   return items.filter(function(t){return (t.text||"").trim();}).map(function(t){ return [t.text, t.due?fmtDate(t.due):""]; });
 }
-function buildWorkbook(){
-  var w=week();
-  var wb=XLSX.utils.book_new();
-  wb.Props={ Title:"Weekly Planner — Week of "+fmtDate(currentWeek), Author:store.name||"" };
+function buildSheets(){
+  var w=week(), sheets=[];
+  function add(name, rows, widths){ sheets.push({name:name, rows:rows, widths:widths}); }
   var projRows=[["Done","Project"]].concat(w.projects.filter(function(p){return p.text.trim();}).map(function(p){ return [p.done?"X":"", p.text]; }));
-  XLSX.utils.book_append_sheet(wb, aoaSheet(projRows,[6,60]), "Projects");
-  XLSX.utils.book_append_sheet(wb, aoaSheet([["To-Do","Due Date"]].concat(datedRows(w.todos.filter(function(t){return !t.done;}))),[60,14]), "To Do");
-  XLSX.utils.book_append_sheet(wb, aoaSheet([["Completed To-Do","Due Date"]].concat(datedRows(w.todos.filter(function(t){return t.done;}))),[60,14]), "Completed");
-  XLSX.utils.book_append_sheet(wb, aoaSheet([["Reach Out To","Due Date"]].concat(datedRows(w.reach)),[60,14]), "Reach Out To");
-  XLSX.utils.book_append_sheet(wb, aoaSheet([["Follow Up","Due Date"]].concat(datedRows(w.follow)),[60,14]), "Follow Up");
+  add("Projects", projRows, [6,60]);
+  add("To Do", [["To-Do","Due Date"]].concat(datedRows(w.todos.filter(function(t){return !t.done;}))), [60,14]);
+  add("Completed", [["Completed To-Do","Due Date"]].concat(datedRows(w.todos.filter(function(t){return t.done;}))), [60,14]);
+  add("Reach Out To", [["Reach Out To","Due Date"]].concat(datedRows(w.reach)), [60,14]);
+  add("Follow Up", [["Follow Up","Due Date"]].concat(datedRows(w.follow)), [60,14]);
   var assetRows=[["Asset","Notes"]].concat(w.assets.filter(function(a){return (a.name||"").trim()||(a.notes||"").trim();}).map(function(a){ return [a.name||"", a.notes||""]; }));
-  XLSX.utils.book_append_sheet(wb, aoaSheet(assetRows,[30,60]), "Assets");
+  add("Assets", assetRows, [30,60]);
   var planRows=[["Task","M","T","W","H","F","S","S"]].concat(w.plan.filter(function(p){return p.task.trim();}).map(function(p){
     return [p.task].concat(p.days.map(function(d){return d?"X":"";}));
   }));
-  XLSX.utils.book_append_sheet(wb, aoaSheet(planRows,[44,5,5,5,5,5,5,5]), "Plan the Day");
+  add("Plan the Day", planRows, [44,5,5,5,5,5,5,5]);
   var supRows=[["Group","Done","To-Do"]];
   store.groups.forEach(function(g){
     gItems(g.id).filter(function(t){return t.text.trim();}).forEach(function(t){ supRows.push([g.name||"", t.done?"X":"", t.text]); });
   });
-  XLSX.utils.book_append_sheet(wb, aoaSheet(supRows,[22,6,60]), "Supervisors");
+  add("Supervisors", supRows, [22,6,60]);
   function recSheet(name, items){
     var rows=[[name+" Item","Due"]].concat(items.filter(function(t){return (t.text||"").trim();}).map(function(t){ return [t.text, t.due||""]; }));
-    XLSX.utils.book_append_sheet(wb, aoaSheet(rows,[50,26]), name);
+    add(name, rows, [50,26]);
   }
   recSheet("Monthly", store.monthly); recSheet("Quarterly", store.quarterly); recSheet("Annual", store.annual);
   var keyRows=[["Metric","Target / Actual"]].concat(store.keys.filter(function(k){return (k.metric||"").trim()||(k.value||"").trim();}).map(function(k){ return [k.metric||"", k.value||""]; }));
-  XLSX.utils.book_append_sheet(wb, aoaSheet(keyRows,[34,50]), "Key Results");
+  add("Key Results", keyRows, [34,50]);
   var noteRows=[["Week beginning", fmtLong(currentWeek)],["Name", store.name||""],["",""],["Notes", w.notes||""],["",""],["Level 3 Notes", w.notes3||""]];
-  XLSX.utils.book_append_sheet(wb, aoaSheet(noteRows,[18,90]), "Notes");
-  return wb;
+  add("Notes", noteRows, [18,90]);
+  return sheets;
 }
 function csvCell(s){ s=(s==null?"":String(s)); return /[",\n]/.test(s)? '"'+s.replace(/"/g,'""')+'"' : s; }
 function downloadCSVFallback(){
@@ -659,14 +727,12 @@ function downloadCSVFallback(){
     lines.push([csvCell(t.text), t.done?"Completed":"Open", t.due?fmtDate(t.due):""].join(","));
   });
   downloadBlob(new Blob([lines.join("\r\n")],{type:"text/csv"}), "weekly-planner-"+currentWeek+"-todos.csv");
-  var t=document.getElementById("toast"); t.textContent="Excel library offline — saved a CSV of your to-dos instead";
+  var t=document.getElementById("toast"); t.textContent="Excel export failed — saved a CSV of your to-dos instead";
   t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); t.textContent="Saved on this phone"; },2600);
 }
 function doExport(){
-  if(typeof XLSX==="undefined" || !XLSX.utils || !XLSX.write){ downloadCSVFallback(); return; }
   try{
-    var wb=buildWorkbook();
-    var out=XLSX.write(wb,{bookType:"xlsx", type:"array"});
+    var out=buildXlsx(buildSheets(), "Weekly Planner — Week of "+fmtDate(currentWeek), store.name||"");
     downloadBlob(new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), "weekly-planner-"+currentWeek+".xlsx");
   }catch(e){ downloadCSVFallback(); }
 }
@@ -677,8 +743,7 @@ renderAll();
 })();
 </script>
 <script>
-/* Weekly Planner native notification bridge.
-   Injected at packaging time into the native (Capacitor) builds only.
+/* Weekly Planner native notification bridge (Capacitor builds).
    Schedules a daily 7:00 AM on-device local notification summarising
    due-today + overdue items from the planner data (localStorage key
    weekly-planner-v1). No server, no push, no data leaves the phone.
@@ -782,9 +847,8 @@ setInterval(schedule, 5*60*1000);
 </script>
 
 <script>
-/* Weekly Planner native export bridge.
-   Injected at packaging time into the native (Capacitor) builds only.
-   In the installed iPhone/Android app a plain <a download> click does
+/* Weekly Planner native export bridge (Capacitor builds).
+   In the installed iPhone/Android app a plain browser download click does
    nothing, so the app's downloadBlob() hands the file to this hook
    instead: the file is written to the device's Documents folder and the
    system share sheet is opened, so it can be saved to Files, emailed,

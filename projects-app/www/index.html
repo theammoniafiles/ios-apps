@@ -6,9 +6,6 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>Project Manager</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Mono:wght@500;600&display=swap" rel="stylesheet" />
     <style>
       :root{
         --bg:#081120;
@@ -41,7 +38,7 @@
           linear-gradient(180deg, var(--bg-2), var(--bg) 320px);
         background-color:var(--bg);
         color:var(--ink);
-        font-family:"Barlow", system-ui, -apple-system, sans-serif;
+        font-family:system-ui, -apple-system, "Segoe UI", sans-serif;
         font-size:16px;
         line-height:1.45;
         min-height:100vh;
@@ -72,7 +69,7 @@
       .emblem .g-bar:nth-child(2){ width:100%; background:#7fb3e8; }
       .emblem .g-bar:nth-child(3){ width:55%; background:#f0a13a; }
       .topbar h1{
-        margin:0; font-family:"Barlow Semi Condensed", sans-serif;
+        margin:0; font-family:system-ui, -apple-system, "Segoe UI", sans-serif;
         font-size:22px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
       }
       .topbar .sub{ font-size:12.5px; color:var(--ink-dim); margin-top:-2px; }
@@ -82,12 +79,12 @@
       .view.active{ display:block; }
 
       h2.sec{
-        font-family:"Barlow Semi Condensed", sans-serif; font-size:19px; font-weight:600;
+        font-family:system-ui, -apple-system, "Segoe UI", sans-serif; font-size:19px; font-weight:600;
         letter-spacing:.05em; text-transform:uppercase; margin:26px 0 10px;
         display:flex; align-items:center; gap:10px;
       }
       h2.sec:first-child{ margin-top:4px; }
-      h2.sec .count{ font-size:13px; color:var(--ink-faint); letter-spacing:0; text-transform:none; font-family:"Barlow",sans-serif; }
+      h2.sec .count{ font-size:13px; color:var(--ink-faint); letter-spacing:0; text-transform:none; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; }
       .hint{ color:var(--ink-dim); font-size:14px; }
       .disclaimer{
         margin-top:30px; padding:12px 14px; border:1px solid var(--frost-line);
@@ -121,7 +118,7 @@
       .bar > i.over{ background:linear-gradient(90deg, #b3372c, var(--red)); }
       .bar > i.warn{ background:linear-gradient(90deg, #a8741f, var(--amber)); }
       .bar-label{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink-dim); margin-top:6px; }
-      .bar-label .pct{ font-family:"Barlow Mono", monospace; font-weight:600; color:var(--ink); }
+      .bar-label .pct{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-weight:600; color:var(--ink); }
       .flag-overdue{ color:var(--red); font-weight:600; }
       .flag-soon{ color:var(--amber); font-weight:600; }
       .flag-ok{ color:var(--green); font-weight:600; }
@@ -199,7 +196,7 @@
         border:1px solid var(--frost-line); border-bottom:none;
         border-radius:20px 20px 0 0; padding:20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
       }
-      .sheet h3{ margin:0 0 16px; font-family:"Barlow Semi Condensed",sans-serif; font-size:21px; font-weight:600; letter-spacing:.03em; }
+      .sheet h3{ margin:0 0 16px; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; font-size:21px; font-weight:600; letter-spacing:.03em; }
       .sheet .btn-row{ display:flex; gap:10px; margin-top:6px; }
       .sheet .btn-row .btn{ flex:1; }
       @media (min-width:640px){ .sheet-back{ align-items:center; } .sheet{ border-radius:20px; border-bottom:1px solid var(--frost-line); } }
@@ -229,8 +226,8 @@
       }
       .forecast-kv{ display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:10px; }
       .forecast-kv .k{ font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
-      .forecast-kv .v{ font-family:"Barlow Mono", monospace; font-size:16.5px; font-weight:600; margin-top:1px; }
-      .forecast-sub{ font-size:12.5px; color:var(--ink-dim); margin-top:2px; font-family:"Barlow", sans-serif; font-weight:400; }
+      .forecast-kv .v{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:16.5px; font-weight:600; margin-top:1px; }
+      .forecast-sub{ font-size:12.5px; color:var(--ink-dim); margin-top:2px; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; font-weight:400; }
       select.quarter-picker{ min-height:50px; font-size:17px; font-weight:600; }
 
       /* ---------- detail view ---------- */
@@ -244,7 +241,7 @@
       .chip-nav button.active{ color:#fff; background:var(--steel-deep); border-color:rgba(160,210,255,.5); }
       .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px; }
       .stat{ background:var(--frost); border:1px solid var(--frost-line); border-radius:12px; padding:12px; }
-      .stat .v{ font-family:"Barlow Mono", monospace; font-size:20px; font-weight:600; }
+      .stat .v{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:20px; font-weight:600; }
       .stat .k{ font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.06em; font-weight:600; margin-top:2px; }
       .add-row{ margin:4px 0 18px; }
 
@@ -276,7 +273,7 @@
         opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; max-width:88vw; text-align:center;
       }
       .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
-      .money{ font-family:"Barlow Mono", monospace; }
+      .money{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
       .strike{ text-decoration:line-through; color:var(--ink-faint); }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
     </style>
@@ -893,7 +890,7 @@
           "<div class='forecast-sub'>Capital " + money(r.capital.remaining) + " · Expense " + money(r.expense.remaining) + "</div></div>" +
           "<div><div class='k'>Projected total at completion</div><div class='v" + (r.over ? " over-budget" : "") + "'>" + money(r.projectedTotal) + "</div>" +
           "<div class='forecast-sub'>Capital " + money(r.capital.projectedTotal) + " · Expense " + money(r.expense.projectedTotal) + "</div></div>" +
-          "<div><div class='k'>Projected completion</div><div class='v' style='font-family:Barlow,sans-serif; font-size:15.5px;'>" + (r.projectedCompletion ? fmtDate(r.projectedCompletion) : "—") + "</div></div>" +
+          "<div><div class='k'>Projected completion</div><div class='v' style='font-family:system-ui,-apple-system,sans-serif; font-size:15.5px;'>" + (r.projectedCompletion ? fmtDate(r.projectedCompletion) : "—") + "</div></div>" +
           "</div>" +
           (r.over ? "<div class='over-flag'>⚠ Projected to go over budget — " + overBits.join(" · ") + "</div>" : "") +
           "</div>";
@@ -1229,7 +1226,7 @@
     function openProjectForm(id) {
       var p = id ? getProject(id) : null;
       openSheet("<h3>" + (p ? "Edit project" : "New project") + "</h3>" +
-        field("Project name", "<input type='text' id='pfName' placeholder='e.g. Line 2 stuffer install' value='" + esc(p ? p.name : "") + "'>") +
+        field("Project name", "<input type='text' id='pfName' placeholder='e.g. Equipment upgrade project' value='" + esc(p ? p.name : "") + "'>") +
         field("Description", "<textarea id='pfDesc' placeholder='Scope, equipment, why it matters'>" + esc(p ? p.description : "") + "</textarea>") +
         field("Project type", "<select id='pfType'>" + TYPES.map(function (t) {
           return "<option " + (p && p.type === t ? "selected" : "") + ">" + t + "</option>";
@@ -1269,7 +1266,7 @@
       var t = tid ? p.tasks.filter(function (x) { return x.id === tid; })[0] : null;
       var owners = p.team.map(function (m) { return m.name; });
       openSheet("<h3>" + (t ? "Edit task" : "Add task") + "</h3>" +
-        field("Task title", "<input type='text' id='tfTitle' placeholder='e.g. Set anchor bolts for new oven' value='" + esc(t ? t.title : "") + "'>") +
+        field("Task title", "<input type='text' id='tfTitle' placeholder='e.g. Set anchor bolts for new equipment' value='" + esc(t ? t.title : "") + "'>") +
         field("Owner", "<input type='text' id='tfOwner' list='ownerList' placeholder='Name — pick from roster or type' value='" + esc(t ? t.owner : "") + "'>" +
           "<datalist id='ownerList'>" + owners.map(function (o) { return "<option value='" + esc(o) + "'>"; }).join("") + "</datalist>") +
         "<div class='f-row'>" +
